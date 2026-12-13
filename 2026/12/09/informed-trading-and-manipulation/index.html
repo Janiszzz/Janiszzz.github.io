@@ -1,0 +1,751 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="dark"><head>
+  
+  <meta charset="utf-8">
+  <meta name="hexo-theme" content="https://github.com/xaoxuu/hexo-theme-stellar/tree/2.0.0" theme-name="Stellar" theme-version="2.0.0">
+  
+  
+  <meta name="generator" content="Hexo 8.1.2">
+  <meta http-equiv="x-dns-prefetch-control" content="on">
+  
+  <meta name="renderer" content="webkit">
+  <meta name="force-rendering" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+  <meta name="HandheldFriendly" content="True">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000">
+  <meta name="theme-color" content="#f9fafb">
+  <title data-stellar-page-meta="">订单流中的信息、流动性与收益预测：市场微观结构与实证资产定价文献综述 - Janiszzz's Blog</title>
+  <script data-stellar-script="core">
+    (function () {
+      var key = 'stellar:v2:leftbar-state';
+      var fallback = "expanded";
+      try {
+        var value = localStorage.getItem(key);
+        document.documentElement.dataset.leftbarState = value === 'collapsed' || value === 'expanded' ? value : fallback;
+      } catch (error) {
+        document.documentElement.dataset.leftbarState = fallback;
+      }
+    })();
+  </script>
+
+  <meta name="description" content="围绕订单流信息度量、流动性提供者报价竞争、价格冲击分解、异常交易风险识别与横截面及日内收益预测，系统梳理从Kyle与PIN模型到2026年的25篇代表性学术文献。" data-stellar-page-meta="">
+<meta property="og:type" content="article" data-stellar-page-meta="">
+<meta property="og:title" content="订单流中的信息、流动性与收益预测：市场微观结构与实证资产定价文献综述" data-stellar-page-meta="">
+<meta property="og:url" content="http://janiszzz.github.io/2026/12/09/informed-trading-and-manipulation/" data-stellar-page-meta="">
+<meta property="og:site_name" content="Janiszzz's Blog" data-stellar-page-meta="">
+<meta property="og:description" content="围绕订单流信息度量、流动性提供者报价竞争、价格冲击分解、异常交易风险识别与横截面及日内收益预测，系统梳理从Kyle与PIN模型到2026年的25篇代表性学术文献。" data-stellar-page-meta="">
+<meta property="og:locale" content="zh_CN" data-stellar-page-meta="">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/23077509?v=4" data-stellar-page-meta="">
+<meta property="article:author" content="Janiszzz" data-stellar-page-meta="">
+<meta property="article:published_time" content="2026-12-09T06:00:00.000Z" data-stellar-page-meta="">
+<meta property="article:modified_time" content="2026-12-09T15:55:00.000Z" data-stellar-page-meta="">
+<meta property="article:tag" content="价格冲击" data-stellar-page-meta="">
+<meta property="article:tag" content="市场微观结构" data-stellar-page-meta="">
+<meta property="article:tag" content="知情交易" data-stellar-page-meta="">
+<meta property="article:tag" content="订单流" data-stellar-page-meta="">
+<meta property="article:tag" content="资产定价" data-stellar-page-meta="">
+<meta name="twitter:card" content="summary" data-stellar-page-meta="">
+<meta name="twitter:image" content="https://avatars.githubusercontent.com/u/23077509?v=4" data-stellar-page-meta=""><meta name="twitter:title" content="订单流中的信息、流动性与收益预测：市场微观结构与实证资产定价文献综述" data-stellar-page-meta="">
+  
+  
+  <meta name="keywords" content="知情交易,订单流,市场微观结构,价格冲击,资产定价" data-stellar-page-meta="">
+
+  <!-- feed -->
+  
+
+  <link rel="preload" href="/css/main.css?v=2.0.0" as="style">
+  <link rel="stylesheet" href="/css/main.css?v=2.0.0">
+  <style>:root{--text-loading:"正在加载";--text-loading-error:"加载失败，请稍后重试。"}</style>
+
+
+  
+
+  
+
+  <script type="application/ld+json" data-stellar-page-meta="">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Janiszzz","sameAs":[],"image":"https://avatars.githubusercontent.com/u/23077509?v=4"},"dateCreated":"2026-12-09T14:00:00+08:00","dateModified":"2026-12-09T23:55:00+08:00","datePublished":"2026-12-09T14:00:00+08:00","description":"成交量放大与价格上行既可能反映基本面私有信息的逐步纳入，也可能源于流动性冲击或注意力驱动的短期失衡。本文面向金融数学与量化金融研究者，梳理25篇市场微观结构与实证资产定价文献，逐篇交代原始数据、指标构造、实证分组或回归设计及核心定价结论。","headline":"订单流中的信息、流动性与收益预测：市场微观结构与实证资产定价文献综述","mainEntityOfPage":{"@type":"WebPage","@id":"http://janiszzz.github.io/2026/12/09/informed-trading-and-manipulation/"},"publisher":{"@type":"Organization","name":"Janiszzz","sameAs":[],"image":"https://avatars.githubusercontent.com/u/23077509?v=4","logo":{"@type":"ImageObject","url":"https://avatars.githubusercontent.com/u/23077509?v=4"}},"url":"http://janiszzz.github.io/2026/12/09/informed-trading-and-manipulation/","image":["https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg"],"keywords":"知情交易, 订单流, 市场微观结构, 价格冲击, 资产定价","thumbnailUrl":"https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg"}</script>
+  
+
+  <link rel="stylesheet" href="/css/stellar-icons.css?v=7c185ad1a9a79674">
+  <link rel="preload" as="script" href="/js/stellar-icons.js?v=39c6ac17e854ffe2">
+  
+  
+</head>
+<body data-page-type="content" data-page-layout="post" data-article-style="tech"><div data-stellar-runtime-region="" id="site-cover" class="site-cover"></div><div class="site-shell" id="start" data-regions="leftbar rightbar"><div class="site-workspace">
+<aside data-stellar-runtime-region="" id="leftbar-region" class="site-region site-region--leftbar" data-region="leftbar" aria-label="Leftbar"><div class="site-region__surface ui-surface"><div class="site-region__decoration" aria-hidden="true"></div><div class="site-region__viewport"><header class="site-region__header site-region__zone site-region__zone--top">
+    <div class="widget-instance widget-instance--brand" data-widget-id="leftbar:fixed:brand" data-presentation="leftbar" data-leftbar-rail="">
+<header class="brand-header brand-header--regular brand-header--site"><div class="brand-wrap"><a class="brand-image brand-image--avatar" href="/"><img no-lazy="" src="https://avatars.githubusercontent.com/u/23077509?v=4" alt="" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;"></a><a class="brand-title" href="/"><div class="brand-name">Janiszzz's Blog</div><div class="brand-tagline cap">2026Ver. | 用产出对抗孤独。</div></a></div><div class="brand-search">
+
+<div class="ui-collection" data-layout="list" data-variant="nav" data-density="auto">
+  
+    
+<button class="ui-collection__item ui-interactive card-hover card-hover--spotlight search-trigger has-hover-surface" type="button" title="搜索" aria-label="搜索" data-shell-action="open-search" data-search-instance="leftbar-brand-search" data-search-domain="blog" data-search-domain-label="博客" data-search-domain-blog="true">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Adapted from Google Material Icons by Material Design Authors - https://github.com/material-icons/material-icons/blob/master/LICENSE --><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3M3 13h3M3 18h8M16.83 13.83l3.76 3.76"></path><circle cx="14" cy="11" r="4"></circle></g></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">搜索</span>
+      
+      
+    </span>
+  
+  <kbd class="search-shortcut" aria-hidden="true">⌘K</kbd>
+
+  
+</button>
+
+  
+</div>
+
+
+</div></header>
+</div>
+  </header>
+  <div class="site-region__body site-region__zone site-region__zone--body">
+    <div class="widget-instance widget-instance--menu" data-widget-id="leftbar:fixed:menu" data-presentation="leftbar" data-leftbar-rail="">
+
+
+<nav class="menu dis-select">
+<div class="ui-collection" data-layout="grid" data-variant="icon" data-density="auto" style="--ui-columns:4">
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-active is-themed" href="/" title="博客" aria-current="page" style="--item-theme:#4db6ac;" aria-label="博客">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M5.87868 2.87868C5 3.75736 5 5.17157 5 8V16C5 18.8284 5 20.2426 5.87868 21.1213C6.75736 22 8.17157 22 11 22H13C15.8284 22 17.2426 22 18.1213 21.1213C19 20.2426 19 18.8284 19 16V8C19 5.17157 19 3.75736 18.1213 2.87868C17.2426 2 15.8284 2 13 2H11C8.17157 2 6.75736 2 5.87868 2.87868ZM8.25 17C8.25 16.5858 8.58579 16.25 9 16.25H12C12.4142 16.25 12.75 16.5858 12.75 17C12.75 17.4142 12.4142 17.75 12 17.75H9C8.58579 17.75 8.25 17.4142 8.25 17ZM9 12.25C8.58579 12.25 8.25 12.5858 8.25 13C8.25 13.4142 8.58579 13.75 9 13.75H15C15.4142 13.75 15.75 13.4142 15.75 13C15.75 12.5858 15.4142 12.25 15 12.25H9ZM8.25 9C8.25 8.58579 8.58579 8.25 9 8.25H15C15.4142 8.25 15.75 8.58579 15.75 9C15.75 9.41421 15.4142 9.75 15 9.75H9C8.58579 9.75 8.25 9.41421 8.25 9Z" clip-rule="evenodd"></path><path d="M5.23525 4.05811C5 4.94139 5 6.17689 5 7.99985V15.9999C5 17.8229 5 19.0584 5.23527 19.9417L5 19.9238C4.02491 19.8279 3.36857 19.6111 2.87868 19.1212C2 18.2425 2 16.8283 2 13.9999V9.99991C2 7.17148 2 5.75726 2.87868 4.87859C3.36857 4.3887 4.02491 4.17194 5 4.07602L5.23525 4.05811Z" opacity=".5"></path><path d="M18.7646 19.9417C18.9999 19.0584 18.9999 17.8229 18.9999 15.9999V7.99985C18.9999 6.17689 18.9999 4.94139 18.7647 4.05811L18.9999 4.07602C19.975 4.17194 20.6314 4.3887 21.1212 4.87859C21.9999 5.75726 21.9999 7.17148 21.9999 9.99991V13.9999C21.9999 16.8283 21.9999 18.2425 21.1212 19.1212C20.6314 19.6111 19.975 19.8279 18.9999 19.9238L18.7646 19.9417Z" opacity=".5"></path></g></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">博客</span>
+      
+      
+    </span>
+  
+  
+  <span class="ui-collection__indicator"></span>
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-themed" href="/wiki/betalens/" title="教程" style="--item-theme:#7e57c2;" aria-label="教程">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="currentColor"><path d="M12 20.0283V18H8L8 20.0283C8 20.3054 8 20.444 8.09485 20.5C8.18971 20.556 8.31943 20.494 8.57888 20.3701L9.82112 19.7766C9.9089 19.7347 9.95279 19.7138 10 19.7138C10.0472 19.7138 10.0911 19.7347 10.1789 19.7767L11.4211 20.3701C11.6806 20.494 11.8103 20.556 11.9051 20.5C12 20.444 12 20.3054 12 20.0283Z" opacity=".5"></path><path d="M8 18H7.42598C6.34236 18 5.96352 18.0057 5.67321 18.0681C5.15982 18.1785 4.71351 18.4151 4.38811 18.7347C4.27837 18.8425 4.22351 18.8964 4.09696 19.2397C3.97041 19.5831 3.99045 19.7288 4.03053 20.02C4.03761 20.0714 4.04522 20.1216 4.05343 20.1706C4.16271 20.8228 4.36259 21.1682 4.66916 21.4142C4.97573 21.6602 5.40616 21.8206 6.21896 21.9083C7.05566 21.9986 8.1646 22 9.75461 22H14.1854C15.7754 22 16.8844 21.9986 17.7211 21.9083C18.5339 21.8206 18.9643 21.6602 19.2709 21.4142C19.5774 21.1682 19.7773 20.8228 19.8866 20.1706C19.9784 19.6228 19.9965 18.9296 20 18H12V20.0283C12 20.3054 12 20.444 11.9051 20.5C11.8103 20.556 11.6806 20.494 11.4211 20.3701L10.1789 19.7767C10.0911 19.7347 10.0472 19.7138 10 19.7138C9.95279 19.7138 9.9089 19.7347 9.82112 19.7766L8.57888 20.3701C8.31943 20.494 8.18971 20.556 8.09485 20.5C8 20.444 8 20.3054 8 20.0283V18Z"></path><path d="M4.72718 2.73332C5.03258 2.42535 5.46135 2.22456 6.27103 2.11478C7.10452 2.00177 8.2092 2 9.7931 2H14.2069C15.7908 2 16.8955 2.00177 17.729 2.11478C18.5387 2.22456 18.9674 2.42535 19.2728 2.73332C19.5782 3.0413 19.7773 3.47368 19.8862 4.2902C19.9982 5.13073 20 6.24474 20 7.84202L20 18H7.42598C6.34236 18 5.96352 18.0057 5.67321 18.0681C5.15982 18.1785 4.71351 18.4151 4.38811 18.7347C4.27837 18.8425 4.22351 18.8964 4.09696 19.2397C4.02435 19.4367 4 19.5687 4 19.7003V7.84202C4 6.24474 4.00176 5.13073 4.11382 4.2902C4.22268 3.47368 4.42179 3.0413 4.72718 2.73332Z" opacity=".5"></path><path d="M7.25 7C7.25 6.58579 7.58579 6.25 8 6.25H16C16.4142 6.25 16.75 6.58579 16.75 7C16.75 7.41421 16.4142 7.75 16 7.75H8C7.58579 7.75 7.25 7.41421 7.25 7Z"></path><path d="M8 9.75C7.58579 9.75 7.25 10.0858 7.25 10.5C7.25 10.9142 7.58579 11.25 8 11.25H13C13.4142 11.25 13.75 10.9142 13.75 10.5C13.75 10.0858 13.4142 9.75 13 9.75H8Z"></path></g></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">教程</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-themed" href="/about/" title="关于" style="--item-theme:#81c784;" aria-label="关于">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="currentColor"><path d="M20 12C20 16.4183 16.4183 20 12 20C7.58172 20 4 16.4183 4 12C4 7.58172 7.58172 4 12 4C16.4183 4 20 7.58172 20 12Z" opacity=".5"></path><path d="M17.7124 5.45331C18.7593 5.25995 19.7184 5.19444 20.5094 5.30066C21.2797 5.40411 22.0451 5.69443 22.4649 6.36546C22.9112 7.07875 22.7767 7.90702 22.4527 8.62306C22.1234 9.35067 21.5345 10.1218 20.7806 10.8912C19.2652 12.4379 16.9446 14.1173 14.1835 15.5883C11.4214 17.0599 8.68924 18.0721 6.49015 18.5079C5.39463 18.7249 4.39197 18.807 3.56745 18.709C2.76731 18.614 1.96779 18.3262 1.53503 17.6345C1.06423 16.882 1.23859 16.0043 1.60462 15.2551C1.97963 14.4875 2.63744 13.6693 3.47686 12.8522L4 12.4165C4 12.6349 4.08336 13.1257 4.16811 13.5624C4.21263 13.7918 4.25753 14.0062 4.29093 14.1584C3.6391 14.8237 3.19304 15.421 2.95236 15.9136C2.67513 16.481 2.74418 16.7391 2.80665 16.8389C2.87948 16.9553 3.1117 17.1443 3.74441 17.2195C4.35275 17.2918 5.18406 17.2375 6.1986 17.0365C8.21962 16.636 10.8118 15.685 13.4782 14.2644C16.1457 12.8433 18.3298 11.2493 19.7092 9.84143C20.4027 9.13359 20.8587 8.50726 21.0861 8.00467C21.3187 7.4905 21.2526 7.25586 21.1933 7.16105C21.1231 7.04882 20.9042 6.86715 20.3097 6.78731C19.7683 6.7146 19.0378 6.74602 18.1466 6.89948L16.8697 5.65597C17.2085 5.55454 17.5278 5.48526 17.7124 5.45331Z"></path></g></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">关于</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-themed" href="/album/" title="相册" style="--item-theme:#ef9a9a;" aria-label="相册">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="currentColor"><path d="M13.6288 20.4718L13.0867 21.3877C12.6035 22.204 11.3965 22.204 10.9133 21.3877L10.3712 20.4718C9.95073 19.7614 9.74049 19.4063 9.40279 19.2098C9.06509 19.0134 8.63992 19.0061 7.78958 18.9915C6.53422 18.9698 5.74689 18.8929 5.08658 18.6194C3.86144 18.1119 2.88807 17.1386 2.3806 15.9134C2 14.9946 2 13.8297 2 11.5V10.5C2 7.22657 2 5.58985 2.7368 4.38751C3.14908 3.71473 3.71473 3.14908 4.38751 2.7368C5.58985 2 7.22657 2 10.5 2H13.5C16.7734 2 18.4101 2 19.6125 2.7368C20.2853 3.14908 20.8509 3.71473 21.2632 4.38751C22 5.58985 22 7.22657 22 10.5V11.5C22 13.8297 22 14.9946 21.6194 15.9134C21.1119 17.1386 20.1386 18.1119 18.9134 18.6194C18.2531 18.8929 17.4658 18.9698 16.2104 18.9915C15.36 19.0061 14.9349 19.0134 14.5972 19.2098C14.2595 19.4062 14.0492 19.7614 13.6288 20.4718Z" opacity=".5"></path><path d="M10.9901 14.3082C9.6633 13.3304 7.5 11.4674 7.5 9.71476C7.5 7.03759 9.97507 6.03807 12 8.10615C14.0249 6.03807 16.5 7.03759 16.5 9.71475C16.5 11.4674 14.3367 13.3304 13.0099 14.3082C12.5558 14.643 12.3287 14.8103 12 14.8103C11.6713 14.8103 11.4442 14.643 10.9901 14.3082Z"></path></g></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">相册</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+</div>
+
+</nav>
+
+</div>
+    <div class="widgets widget-stack widget-stack--leftbar widget-stack--body"><div class="widget-instance widget-instance--recent" data-widget-id="leftbar:1:recent" data-presentation="leftbar">
+
+<widget class="widget-wrapper slide-up recent-widget">
+  
+    <div class="widget-header dis-select">
+      <span class="name">最近更新</span>
+      
+    </div>
+  
+  <div class="widget-body"><div class="ui-collection" data-layout="list" data-variant="nav" data-density="compact">
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/12/09/market-state-sharpe-rules/" title="同一道门槛，为什么帮了双均线，却拖累了动量？" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">同</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">同一道门槛，为什么帮了双均线，却拖累了动量？</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/12/09/analyst-attention-and-earnings/" title="分析师预测的两重信息：盈利修正与机构关注" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">分</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">分析师预测的两重信息：盈利修正与机构关注</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/12/12/betalens-cnn-trend/" title="看错涨跌，为什么还能选股？A 股 CNN 价格趋势因子复现" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">看</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">看错涨跌，为什么还能选股？A 股 CNN 价格趋势因子复现</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/12/09/informed-trading-and-manipulation/" title="订单流中的信息、流动性与收益预测：市场微观结构与实证资产定价文献综述" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">订</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">订单流中的信息、流动性与收益预测：市场微观结构与实证资产定价文献综述</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/10/26/market-tail-risk-review/" title="市场尾部风险综述：从极端损失的度量到风险溢价与组合管理" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">市</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">市场尾部风险综述：从极端损失的度量到风险溢价与组合管理</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/10/11/%E6%96%87%E7%8C%AE%E7%BB%BC%E8%BF%B0-%E6%8B%A9%E6%97%B6%E7%AD%96%E7%95%A5%E6%95%88%E6%9E%9C%E8%AF%84%E4%BB%B7%E4%BD%93%E7%B3%BB/" title="从高 Sharpe 到可信择时：量化金融择时策略的效果评价体系" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">从</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">从高 Sharpe 到可信择时：量化金融择时策略的效果评价体系</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/08/30/Alpha12%E5%8F%82%E6%95%B0%E6%8C%96%E6%8E%98%E5%88%86%E6%9E%90-%E9%87%8F%E4%BB%B7%E8%83%8C%E7%A6%BB%E5%9B%A0%E5%AD%90%E7%9A%84%E5%8F%82%E6%95%B0%E6%95%8F%E6%84%9F%E6%80%A7%E7%A0%94%E7%A9%B6/" title="Alpha12参数挖掘分析：量价背离因子的参数敏感性研究" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">A</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">Alpha12参数挖掘分析：量价背离因子的参数敏感性研究</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2021/06/15/%E8%A5%BF%E6%96%B9%E7%BB%8F%E6%B5%8E%E6%80%9D%E6%83%B3%E5%8F%B2%E7%AC%94%E8%AE%B0/" title="西方经济思想史笔记" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">西</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">西方经济思想史笔记</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2021/02/09/%E7%BB%8F%E6%B5%8E%E5%AD%A6%E8%A7%86%E8%A7%92%E4%B8%8B%E7%9A%84%E7%8A%AF%E7%BD%AA%E8%A1%8C%E4%B8%BA/" title="经济学视角下的犯罪行为" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">经</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">经济学视角下的犯罪行为</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2021/02/09/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E7%9A%84%E5%87%BA%E7%8E%B0%E6%B6%88%E9%99%A4%E5%89%A5%E5%89%8A%E4%BA%86%E5%90%97%EF%BC%9F/" title="人工智能的出现消除剥削了吗？" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">人</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">人工智能的出现消除剥削了吗？</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+</div></div>
+  
+</widget>
+
+
+</div></div>
+  </div>
+  <footer class="site-region__footer">
+    
+    <div class="site-region__system ui-collection" data-layout="inline" data-variant="nav" data-density="compact">
+      <div class="site-region__settings"><div class="widget-instance widget-instance--settings" data-widget-id="leftbar:fixed:settings" data-presentation="leftbar" data-leftbar-rail="">
+<a class="settings-widget ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/settings/" data-profile-provider="" data-profile-identity-enabled="false" data-profile-fallback-avatar="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/avatar/round/3442075.svg" data-settings-placement="leftbar" data-settings-label="设置" aria-label="设置" title="设置">
+  <span class="settings-widget__avatar" aria-hidden="true">
+    <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M12.4277 2C11.3139 2 10.2995 2.6007 8.27081 3.80211L7.58466 4.20846C5.55594 5.40987 4.54158 6.01057 3.98466 7C3.42773 7.98943 3.42773 9.19084 3.42773 11.5937V12.4063C3.42773 14.8092 3.42773 16.0106 3.98466 17C4.54158 17.9894 5.55594 18.5901 7.58466 19.7915L8.27081 20.1979C10.2995 21.3993 11.3139 22 12.4277 22C13.5416 22 14.5559 21.3993 16.5847 20.1979L17.2708 19.7915C19.2995 18.5901 20.3139 17.9894 20.8708 17C21.4277 16.0106 21.4277 14.8092 21.4277 12.4063V11.5937C21.4277 9.19084 21.4277 7.98943 20.8708 7C20.3139 6.01057 19.2995 5.40987 17.2708 4.20846L16.5847 3.80211C14.5559 2.6007 13.5416 2 12.4277 2Z" clip-rule="evenodd" opacity=".5"></path><path d="M12.4277 8.25C10.3567 8.25 8.67773 9.92893 8.67773 12C8.67773 14.0711 10.3567 15.75 12.4277 15.75C14.4988 15.75 16.1777 14.0711 16.1777 12C16.1777 9.92893 14.4988 8.25 12.4277 8.25Z"></path></g></svg></span>
+  </span>
+  <span class="settings-widget__name ui-collection__title">设置</span>
+</a>
+</div></div>
+      <button type="button" class="leftbar-state-toggle ui-collection__item ui-interactive card-hover card-hover--spotlight is-icon-only" aria-label="Collapse leftbar" aria-expanded="true" data-shell-action="toggle-leftbar"><span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M3.172 4.172C2 5.343 2 7.229 2 11v2c0 3.771 0 5.657 1.172 6.828S6.229 21 10 21h5V3h-5C6.229 3 4.343 3 3.172 4.172" clip-rule="evenodd" opacity=".5"></path><path fill="currentColor" d="M5.5 9.25a.75.75 0 0 0 0 1.5h6a.75.75 0 0 0 0-1.5zm1 4a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 0-1.5zM22 13v-2c0-3.771 0-5.657-1.172-6.828c-.974-.975-3.192-1.139-5.828-1.166v17.988c2.636-.027 4.854-.191 5.828-1.166C22 18.657 22 16.771 22 13"></path></svg></span></button>
+    </div>
+  </footer></div></div></aside>
+<main data-stellar-runtime-region="" class="site-main" id="main">
+
+
+<div class="article-banner-wrap slide-up"><div class="article banner top">
+  <div class="content">
+    
+    <div class="top bread-nav footnote"><div class="top-row"><div class="left" id="breadcrumb"><a class="cap breadcrumb" href="/">主页</a>
+<span class="sep"></span><a class="cap breadcrumb" href="/">文章</a><span class="sep"></span><a class="cap breadcrumb-link" href="/categories/%E9%87%8F%E5%8C%96%E7%A0%94%E7%A9%B6/">量化研究</a><span class="sep"></span><a class="cap breadcrumb-link" href="/categories/%E9%87%8F%E5%8C%96%E7%A0%94%E7%A9%B6/%E6%96%87%E7%8C%AE%E7%BB%BC%E8%BF%B0/">文献综述</a>
+</div></div><div class="meta-row">
+<div class="flex-row" id="post-meta"><span class="text created">发布于：<time datetime="2026-12-09T06:00:00.000Z">2026年12月9日</time></span><span class="sep updated"></span><span class="text updated">更新于：<time datetime="2026-12-09T15:55:00.000Z">2026年12月9日</time></span></div>
+</div></div>
+    
+    <div class="bottom only-title">
+      
+      <div class="text-area">
+        <h1 class="text title"><span>订单流中的信息、流动性与收益预测：市场微观结构与实证资产定价文献综述</span></h1>
+        
+      </div>
+    </div>
+    
+  </div>
+  </div></div>
+<article class="md-text content slide-up"><div class="has-jax" data-mathjax-marker="" hidden="" aria-hidden="true"></div>
+
+<p>两只股票在同一交易日出现幅度相近的主动买盘激增，日内价格也同步上行，但随后数周的收益路径往往截然不同：一只股票在后续财报与经营新闻披露后继续沿原方向完成重估，另一只股票则在成交热度消退后迅速回吐涨幅。单纯依赖无方向的成交量或换手率，无法区分这两种截然不同的定价过程。</p>
+<p>市场微观结构与实证资产定价文献围绕这一现象形成了一条清晰的研究主线：<strong>私有信息如何通过订单流与报价调整进入资产价格？流动性冲击与注意力驱动的非基本面交易如何在短期内改变价格路径？在扣除买卖价差与价格冲击等交易摩擦后，哪些微观结构特征具备稳健的横截面或时序收益预测能力？</strong></p>
+<p>本文面向具备随机过程、数理统计与资产定价基础的金融数学高年级研究生，系统梳理从经典的 Kyle（1985）与 PIN 模型到 2026 年最新发表的 25 篇代表性文献。正文按每篇论文的<strong>研究问题、原始数据、指标定义、实证检验（事件窗口、回归设定或投资组合排序）与核心结论</strong>展开，重点澄清不同度量指标在经济学机制与实证识别上的边界。</p>
+<!--more-->
+
+<h2 id="一、研究脉络的四次演进与价格变化分解"><a href="#一、研究脉络的四次演进与价格变化分解" class="headerlink" title="一、研究脉络的四次演进与价格变化分解" data-stellar-navigation=""></a>一、研究脉络的四次演进与价格变化分解</h2><p>回顾过去四十年的微观结构与实证资产定价文献，围绕异常交易与信息识别的研究经历了四次关键的方法演进。</p>
+<p>第一次演进是<strong>从无方向成交量转向有符号订单流与双边报价竞争</strong>。每一笔成交都同时对应买方与卖方，总成交量仅度量市场活跃度；区分主动发起成交的一方（有符号订单流），并观察限价订单簿上流动性提供者的报价改善或撤退，才能刻画买卖双方的紧迫程度与逆向选择风险。</p>
+<p>第二次演进是<strong>从参数化结构估计转向监督学习表征与外生流动性识别</strong>。早期研究依托固定结构的到达率模型（如 PIN）反推未观测到的信息事件概率；近年研究则一方面利用已识别的特定交易样本训练非线性机器学习指标（如 ITI），另一方面借助重复企业广告或价格取整阈值等外生冲击，分离噪声交易与知情交易的交互机制。</p>
+<p>第三次演进是<strong>将交易者的信息优势与价格冲击的持久性拆开度量</strong>。传统理论通常将“正向永久价格冲击”直接等同于私有信息交易；而基于交易所账户级面板与事件验证的最新实证表明，真正掌握盈利意外信息的账户可以通过耐心拆单与流动性择时实现低冲击甚至负向暂时冲击，正向永久冲击反而可能来自对公开信息的滞后追逐。</p>
+<p>第四次演进是<strong>从单一统计显著性转向多期限收益分解与交易摩擦核算</strong>。日内分钟级的动量与反转、跨日或跨季度的因子调整后 Alpha、市场层面的风险溢价预测，以及公开披露信号相对于实时账户流的信息衰减，分别对应不同的经济机制与摩擦边界。</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>研究模块</th>
+<th>核心科学问题</th>
+<th>代表性度量指标</th>
+<th>原文典型实证检验</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>经典信息度量</td>
+<td>私有信息如何藏入总订单流并影响买卖价差</td>
+<td>Kyle $\lambda$、$\operatorname{PIN}$、$\operatorname{VPIN}$</td>
+<td>线性冲击回归、泊松极大似然估计、成交量分桶毒性检验</td>
+</tr>
+<tr>
+<td>现代信息识别</td>
+<td>如何在非线性环境与报价竞争中剥离流动性噪声</td>
+<td>$\operatorname{ITI}$、削价竞争残差、$\lambda\times\operatorname{OIB}$</td>
+<td>公告前事件窗口、未预期新闻预测、横截面价格冲击加权检验</td>
+</tr>
+<tr>
+<td>冲击与流动性择时</td>
+<td>知情账户必然产生正向永久价格冲击吗</td>
+<td>账户级永久/暂时冲击分解、外生广告日交易强度</td>
+<td>11年账户盈利意外匹配、重复广告准实验、市场月度收益样本外预测</td>
+</tr>
+<tr>
+<td>非基本面偏离度量</td>
+<td>注意力冲击与异常交易如何扭曲短期价格质量</td>
+<td>$\operatorname{SMI}$、多源文本—交易融合风险概率、榜单准实验</td>
+<td>监管案件监督学习、准自然实验通道分析、长期价格反转检验</td>
+</tr>
+<tr>
+<td>资产定价与摩擦边界</td>
+<td>订单流信号能否转化为扣除成本后的超额收益</td>
+<td>对冲基金 $\operatorname{ITM}$、账户分组净流入、日内 $\operatorname{OIB}$</td>
+<td>因子调整多空组合 Alpha、跨季度反转检验、扣费前后收益对比</td>
+</tr>
+</tbody></table></div>
+<p>为了统一理解上述文献的实证对象，可以将资产在区间 $t$ 内的价格变化写为三项概念性分量的叠加：</p>
+$$
+\Delta p_t = \Delta v_t + \Delta \ell_t + \Delta a_t.
+$$
+
+<p>其中，$\Delta v_t$ 表示与公司现金流和折现率相关的基本面价值更新，其在信息完全披露后不发生反转；$\Delta \ell_t$ 表示做市商库存调整、机构分批调仓或短期流动性失衡造成的价格压力，通常在流动性恢复后均值回归；$\Delta a_t$ 表示由投资者关注度激增、情绪跟风或人为诱导产生的非基本面价格偏离，其后续同样表现为中长期价格反转。下文讨论的 25 篇文献，本质上都是在用不同的数据结构与计量设计分离这三项分量。</p>
+<h2 id="二、经典微观结构基准：从价格冲击到信息交易概率"><a href="#二、经典微观结构基准：从价格冲击到信息交易概率" class="headerlink" title="二、经典微观结构基准：从价格冲击到信息交易概率" data-stellar-navigation=""></a>二、经典微观结构基准：从价格冲击到信息交易概率</h2><h3 id="2-1-Kyle（1985）：战略性拆单与线性价格冲击系数"><a href="#2-1-Kyle（1985）：战略性拆单与线性价格冲击系数" class="headerlink" title="2.1 Kyle（1985）：战略性拆单与线性价格冲击系数" data-stellar-navigation=""></a>2.1 Kyle（1985）：战略性拆单与线性价格冲击系数</h3><p>Kyle 在 1985 年建立的序贯拍卖模型奠定了现代知情交易理论的分析框架。<a href="#ref-1" data-stellar-navigation="">[1]</a> 模型包含三类参与者：掌握资产期末真实价值私有信息的单一知情交易者、提交外生随机订单的噪声交易者，以及仅能观测汇总净订单流并按竞争性零利润条件定价的做市商。均衡状态下，价格变化与汇总有符号订单流之间呈线性关系：</p>
+$$
+\Delta p_t = \lambda q_t + \varepsilon_t,
+$$
+
+<p>其中 $q_t$ 为净订单流（主动买入量减主动卖出量），斜率 $\lambda$ 度量单位净订单流引起的价格调整幅度（其倒数 $1/\lambda$ 即市场深度），$\varepsilon_t$ 为与当前订单流正交的其他公开信息扰动。</p>
+<p>Kyle 模型揭示了两个决定后续实证设计的核心机制。第一，知情交易者面临“交易速度”与“执行成本”的内生权衡：下单越激进，私有信息越快暴露在 $q_t$ 中，做市商上调价格越快，后续仓位的成交均价就越不利；因此最优策略是在整个交易窗口内均匀拆单，利用噪声交易做掩护，使私有信息随时间线性纳入价格。第二，$\lambda$ 与私有信息方差正相关、与噪声交易方差负相关——当噪声交易活跃时，单位订单流的信息含量下降，市场深度随之改善。这一预测直接启发了后文关于外生散户成交量如何改变知情交易强度的实证检验。</p>
+<h3 id="2-2-Easley-Kiefer-O’Hara-与-Paperman（1996）：PIN-模型的结构估计"><a href="#2-2-Easley-Kiefer-O’Hara-与-Paperman（1996）：PIN-模型的结构估计" class="headerlink" title="2.2 Easley, Kiefer, O’Hara 与 Paperman（1996）：PIN 模型的结构估计" data-stellar-navigation=""></a>2.2 Easley, Kiefer, O’Hara 与 Paperman（1996）：PIN 模型的结构估计</h3><p>Kyle 模型中的订单流包含连续交易规模，而 Easley、Kiefer、O’Hara 和 Paperman（1996）则利用纽约证券交易所（NYSE）不同流动性分层股票的日内成交与报价数据，按买卖报价中点规则将每笔成交划分为买方发起或卖方发起，提出了基于泊松到达树的知情交易概率（Probability of Informed Trading, $\operatorname{PIN}$）模型。<a href="#ref-2" data-stellar-navigation="">[2]</a></p>
+<p>在模型中，每个交易日开盘前以概率 $\alpha$ 发生私有信息事件；若事件发生，坏消息概率为 $\delta$、好消息概率为 $1-\delta$。在无消息日，买单与卖单分别以独立泊松速率 $\epsilon_b$ 和 $\epsilon_s$ 到达；在好消息（或坏消息）日，知情交易者以额外速率 $\mu$ 提交买单（或卖单）。由此导出的无条件知情成交占比为：</p>
+$$
+\operatorname{PIN} = \frac{\alpha \mu}{\alpha \mu + \epsilon_b + \epsilon_s}.
+$$
+
+<p>原文使用连续多个交易日的每日主动买单笔数与卖单笔数 $(B_d, S_d)$ 构造混合泊松似然函数，估计结构参数 $(\alpha, \delta, \mu, \epsilon_b, \epsilon_s)$，并在横截面上检验 $\operatorname{PIN}$ 与买卖价差的关系。实证结果表明，交易不活跃股票的知情交易概率显著更高，做市商为此要求更宽的买卖价差作为逆向选择补偿。在资产定价应用中，$\operatorname{PIN}$ 度量的是<strong>无方向的信息不对称强度（信息风险）</strong>，而非当日买方或卖方谁占主导；同时，其识别高度依赖多日平稳参数假设与买卖方向分类（trade signing）的准确性。</p>
+<h3 id="2-3-Easley-Lopez-de-Prado-与-O’Hara（2012）及-Andersen-与-Bondarenko（2014）：VPIN-的成交量时钟与度量争论"><a href="#2-3-Easley-Lopez-de-Prado-与-O’Hara（2012）及-Andersen-与-Bondarenko（2014）：VPIN-的成交量时钟与度量争论" class="headerlink" title="2.3 Easley, López de Prado 与 O’Hara（2012）及 Andersen 与 Bondarenko（2014）：VPIN 的成交量时钟与度量争论" data-stellar-navigation=""></a>2.3 Easley, López de Prado 与 O’Hara（2012）及 Andersen 与 Bondarenko（2014）：VPIN 的成交量时钟与度量争论</h3><p>针对高频电子化限价订单簿市场中到达率剧烈时变、极大似然估计在极高成交速率下易出现数值退化的问题，Easley、López de Prado 和 O’Hara（2012）提出了成交量同步知情交易概率（$\operatorname{VPIN}$）。<a href="#ref-3" data-stellar-navigation="">[3]</a> 该方法放弃按固定日历时间切片，改为按固定成交量规模 $V$ 划分“成交量桶”（volume buckets）：市场交投清淡时一个桶跨越较长物理时间，交投剧烈时迅速成桶。作者在桶内按价格变化分布批量划分买卖成交量（Bulk Volume Classification, BVC），再用滚动窗口内各桶买卖量绝对差之和除以总成交量，度量订单流毒性（order-flow toxicity），并以股指期货等高频合约在“闪电崩盘”（Flash Crash）前后的表现检验其对短期波动与流动性撤出的预警作用。</p>
+<p>这一指标引发了微观结构文献中关于高频度量稳健性的重要方法论争论。Andersen 和 Bondarenko（2014）使用 E-mini S&amp;P 500 股指期货高频数据对 $\operatorname{VPIN}$ 进行了系统的复现与拆解检验。<a href="#ref-4" data-stellar-navigation="">[4]</a> 作者对比了 BVC 批量分类与传统逐笔报价/价格跳动分类（tick rule）的差异，并在预测未来波动率的回归中同时控制底层成交强度与历史已实现波动率。实证结果显示，BVC 分类下的 $\operatorname{VPIN}$ 与交易活跃度和收益率绝对值存在机械性关联；在控制基础成交量与波动率后，其对闪电崩盘及后续波动的增量预测能力显著减弱。</p>
+<p>这两篇论文的对照为实证微观结构研究确立了一条基本准则：<strong>任何复合型订单流指标在进入横截面或时序回归时，都必须与原始订单失衡、换手率及已实现波动率置于同一嵌套回归中比较，以确认其解释力究竟来自信息结构还是底层波动的非线性变换。</strong></p>
+<h2 id="三、信息不对称度量的现代进展：机器学习、报盘竞争与冲击悖论"><a href="#三、信息不对称度量的现代进展：机器学习、报盘竞争与冲击悖论" class="headerlink" title="三、信息不对称度量的现代进展：机器学习、报盘竞争与冲击悖论" data-stellar-navigation=""></a>三、信息不对称度量的现代进展：机器学习、报盘竞争与冲击悖论</h2><h3 id="3-1-Bogousslavsky-Fos-与-Muravyev（2024）：从已识别样本学习知情交易强度（ITI）"><a href="#3-1-Bogousslavsky-Fos-与-Muravyev（2024）：从已识别样本学习知情交易强度（ITI）" class="headerlink" title="3.1 Bogousslavsky, Fos 与 Muravyev（2024）：从已识别样本学习知情交易强度（ITI）" data-stellar-navigation=""></a>3.1 Bogousslavsky, Fos 与 Muravyev（2024）：从已识别样本学习知情交易强度（ITI）</h3><p>结构化模型预先设定了交易到达的概率分布，而 Bogousslavsky、Fos 和 Muravyev（2024）开创了“基于已知知情交易样本训练监督学习模型”的实证路线，提出逐股逐日的知情交易强度指标 $\operatorname{ITI}$（Informed Trading Intensity）。<a href="#ref-5" data-stellar-navigation="">[5]</a> 作者利用一类具有明确私有信息背景的已识别知情交易日期作为正样本，以公开可得的日频与日内微观结构变量（涵盖成交量、波动率、订单失衡、价差及价格冲击等多维特征）作为输入训练机器学习模型，并公开了美股历史逐股逐日 $\operatorname{ITI}$ 面板数据（见<a target="_blank" rel="noopener" href="https://bogousslavsky.github.io/data/" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>作者公开数据页</a>）。</p>
+<p>原文围绕事件验证与资产定价展开了三组核心实证检验。第一，在公司盈余公告、并购公告及重大新闻发布前的事件窗口中，$\operatorname{ITI}$ 显著提前攀升，证实模型学到了一般化的信息交易特征而非单一训练样本的局部规律。第二，在收益反转回归中，无信息流动性冲击引起的短期价格变动通常伴随显著反转，而高 $\operatorname{ITI}$ 状态下的价格变动反转更弱，与基本面信息逐步融入价格一致。第三，模型揭示了成交量、波动率与知情交易概率之间的强非线性交互作用，解释了为何单一线性微观结构指标在不同流动性状态下表现不稳定。</p>
+<h3 id="3-2-Barardehi-Dixon-与-Liu（2026）：从流动性提供者的削价竞争识别信息风险"><a href="#3-2-Barardehi-Dixon-与-Liu（2026）：从流动性提供者的削价竞争识别信息风险" class="headerlink" title="3.2 Barardehi, Dixon 与 Liu（2026）：从流动性提供者的削价竞争识别信息风险" data-stellar-navigation=""></a>3.2 Barardehi, Dixon 与 Liu（2026）：从流动性提供者的削价竞争识别信息风险</h3><p>前述指标主要考察流动性消耗者（市价单或主动成交方）留下的足迹，Barardehi、Dixon 和 Liu（2026）则将视角转向限价订单簿另一侧的流动性提供者，从**削价竞争（undercutting activity）**构造知情交易风险指标。<a href="#ref-6" data-stellar-navigation="">[6]</a></p>
+<p>其微观机制非常直观：当限价订单簿买卖价差大于最小报价单位时，流动性提供者原本有动力通过报出比当前最优买一更高一档（或比最优卖一更低一档）的限价单来抢先成交。然而，一旦流动性提供者感知市场上存在较强的私有信息交易风险，抢在队列最前端成交就意味着更高的逆向选择亏损（即在价格即将下跌前买到筹码，或在价格即将上涨前卖掉筹码）。因此，报盘者会主动减少报价改善行为。作者利用逐笔成交与最优报价（TAQ）数据构造基于“报价改善与恶化比率”并对基础流动性正交化的残差指标。</p>
+<p>原文通过三类实证场景检验该指标相对于传统 $\operatorname{PIN}$、$\operatorname{VPIN}$ 及价格冲击指标的优势：一是盈余公告前信息不对称程度的刻画；二是未预先排期的临时新闻稿（unscheduled press releases）发布前的预测回归；三是围绕临时重大新闻的跨股票知情交易溢出效应识别。由于指标在构造时已对基础流动性正交化且可在日内高频计算，它有效避免了传统指标将“盘口天然稀薄”误判为“私有信息到达”的混杂偏差。</p>
+<h3 id="3-3-Bongaerts-Rosch-与-van-Dijk（2025）：横截面战略交易优化与冲击加权失衡"><a href="#3-3-Bongaerts-Rosch-与-van-Dijk（2025）：横截面战略交易优化与冲击加权失衡" class="headerlink" title="3.3 Bongaerts, Rösch 与 van Dijk（2025）：横截面战略交易优化与冲击加权失衡" data-stellar-navigation=""></a>3.3 Bongaerts, Rösch 与 van Dijk（2025）：横截面战略交易优化与冲击加权失衡</h3><p>同一水平的净买单失衡（Order Imbalance, $\operatorname{OIB}$），发生在大盘高流动性股票与小盘低深度股票上，其蕴含的私有信息强度并不相同。Bongaerts、Rösch 和 van Dijk（2025）建立了一个多资产横截面战略交易优化模型：投资者同时承受流动性冲击与私有信息冲击，并在考虑各证券价格冲击成本（Kyle’s $\lambda$）的前提下跨证券优化交易规模。<a href="#ref-7" data-stellar-navigation="">[7]</a></p>
+<p>模型推导出的横截面私有信息度量简洁而具有清晰的经济学含义——<strong>价格冲击与订单失衡的乘积 $\lambda \times \operatorname{OIB}$</strong>。直觉在于：单纯出于流动性或调仓需求的交易者会优先回避冲击成本高昂的证券或放慢交易；只有当交易者掌握足够强的私有估值信号、预期基本面收益足以覆盖高昂的边际冲击成本时，才会在 $\lambda$ 很高的股票上依然维持显著的订单失衡。</p>
+<p>原文在美股横截面上进行了系统的经济验证：$\lambda \times \operatorname{OIB}$ 在小市值与分析师预测分歧度更高的公司中显著更大；在公司内部人交易日、并购公告前以及分析师终止覆盖（信息生产减少、私有信息相对优势上升）后显著达到峰值；在资产定价与风险预测回归中，该指标不仅能够显著预测未来收益率波动，还能有效区分由流动性冲击导致的短期收益反转与由私有信息驱动的价格调整。</p>
+<h3 id="3-4-Garriott-与-Riordan（2026）及-Fang-Madsen-与-Shao（2025）：永久价格冲击假设的修正"><a href="#3-4-Garriott-与-Riordan（2026）及-Fang-Madsen-与-Shao（2025）：永久价格冲击假设的修正" class="headerlink" title="3.4 Garriott 与 Riordan（2026）及 Fang, Madsen 与 Shao（2025）：永久价格冲击假设的修正" data-stellar-navigation=""></a>3.4 Garriott 与 Riordan（2026）及 Fang, Madsen 与 Shao（2025）：永久价格冲击假设的修正</h3><p>在经典微观结构计量（如 Hasbrouck 向量自回归分解）中，实证研究者长期将“产生正向永久价格冲击的订单流”直接定义为私有信息交易。近两年的两项代表性研究从账户面板与外生流动性冲击两个角度修正了这一传统认识。</p>
+<p>Garriott 和 Riordan（2026）利用涵盖 11 年完整盈余意外（earnings surprises）与交易所账户级交易记录的独特数据集，直接按账户在盈余意外前的真实交易获利能力识别知情账户，再反过来估计这些账户的价格冲击路径。<a href="#ref-8" data-stellar-navigation="">[8]</a> 实证结果与传统教材假设形成了鲜明反差：</p>
+<ol>
+<li>持续从 11 年盈余意外中获利的第一组账户，其交易行为完全符合掌握私有基本面信息的特征，但它们产生的却是<strong>负向且暂时的价格冲击</strong>（即在价格短期偏离时耐心提供流动性或逆向吸纳筹码，避免暴露交易意图）。</li>
+<li>产生显著<strong>正向且永久价格冲击</strong>的第二组账户，其交易特征实质上对应于对公开信息的快速反应与追逐，并且在盈余意外公布前往往站错交易方向。</li>
+</ol>
+<p>Fang、Madsen 和 Shao（2025）则从非知情散户成交量的外生冲击检验了流动性择时机制。<a href="#ref-9" data-stellar-navigation="">[9]</a> 作者利用上市公司在《华尔街日报》（<em>Wall Street Journal</em>）按周重复刊登、内容基本相同因而几乎不包含新基本面信息的广告，捕捉外生触发的散户非知情成交激增。实证检验发现三个并存现象：第一，重复广告日股票价格波动率显著放大；第二，知情投资者进行流动性择时，在散户涌入的重复广告日显著更积极地交易；第三，尽管当日知情交易量上升，<strong>单位成交的价格冲击反而显著下降</strong>，呈现出负向的“成交量—价格冲击”关系，直接验证了 Collin-Dufresne 与 Fos（2016）关于内生流动性择时理论的核心预测。</p>
+<p>将这两篇论文合在一起，微观结构识别的一个核心结论已经十分明确：<strong>订单流的事后价格冲击形态取决于知情交易者所选择的执行方式与市场流动性环境；不能把“当时推高了价格”当作私有信息的充要条件。</strong></p>
+<h3 id="3-5-Li-与-Yang（2024）：市场层面的知情交易指数与时序风险溢价预测"><a href="#3-5-Li-与-Yang（2024）：市场层面的知情交易指数与时序风险溢价预测" class="headerlink" title="3.5 Li 与 Yang（2024）：市场层面的知情交易指数与时序风险溢价预测" data-stellar-navigation=""></a>3.5 Li 与 Yang（2024）：市场层面的知情交易指数与时序风险溢价预测</h3><p>个股横截面上的信息优势关注“哪只股票被低估”，而将微观结构指标加总到市场层面后，其预测方向由宏观流动性风险溢价决定。Li 和 Yang（2024）基于中国 A 股高频交易数据，采用集成神经网络（Ensemble Neural Network）构造了市场层面的汇总知情交易指数，并检验其对未来市场整体月度收益率的时序预测能力。<a href="#ref-10" data-stellar-navigation="">[10]</a></p>
+<p>原文进行了严格的样本内与样本外预测回归以及均值—方差资产配置检验：该知情交易指数<strong>显著负向预测未来月度 A 股市场汇总收益率</strong>，月度样本内 $R^2$ 达到 $5.45\%$，样本外 $R^2$ 达到 $3.53\%$，显著优于传统微观结构代理变量与常规宏观经济预测变量；将其用于股票与无风险资产之间的月度均值—方差配置，在不同风险厌恶系数下可带来年化 $7.80\%$ 至 $10.91\%$ 的确定性等价收益（CER）提升。作者对机制的检验指出，知情交易者在市场层面扮演了逆向流动性提供者的角色，降低了市场整体的非流动性风险，从而压低了投资者在未来要求的事前股权风险溢价。这一结果清晰地说明：市场总量层面的折现率效应与个股横截面上的现金流消息效应具有完全不同的定价符号。</p>
+<h2 id="四、非基本面价格偏离与异常交易风险的学术度量"><a href="#四、非基本面价格偏离与异常交易风险的学术度量" class="headerlink" title="四、非基本面价格偏离与异常交易风险的学术度量" data-stellar-navigation=""></a>四、非基本面价格偏离与异常交易风险的学术度量</h2><p>除了反映基本面信息的知情交易与常规流动性需求外，金融市场中还存在以短期拉抬、虚假申报或借势派发为特征的市场操纵与注意力扭曲（即前文分解式中的 $\Delta a_t$ 分量）。学术文献主要依托监管机构已办结处罚案件的回溯标签、准自然实验以及理论均衡模型，研究此类异常交易的风险识别及其对价格有效性与资源配置的影响。</p>
+<h3 id="4-1-基于监管处罚样本的监督学习风险度量：Ye-Ge-与-Yang（2026）及-Luo-等（2026）"><a href="#4-1-基于监管处罚样本的监督学习风险度量：Ye-Ge-与-Yang（2026）及-Luo-等（2026）" class="headerlink" title="4.1 基于监管处罚样本的监督学习风险度量：Ye, Ge 与 Yang（2026）及 Luo 等（2026）" data-stellar-navigation=""></a>4.1 基于监管处罚样本的监督学习风险度量：Ye, Ge 与 Yang（2026）及 Luo 等（2026）</h3><p>与 Bogousslavsky 等（2024）训练 $\operatorname{ITI}$ 的思路相对照，Ye、Ge 和 Yang（2026）使用中国证监会在 2010—2023 年间查处起诉的 159 起交易型市场操纵案件作为监督学习正样本，提取高频交易特征及其非线性交互关系，构造了股票日度操纵强度指标 $\operatorname{SMI}$（Stock Manipulation Intensity），作为服务于市场监管与微观结构实证的度量工具。<a href="#ref-11" data-stellar-navigation="">[11]</a> 原文全样本实证揭示了三项一致规律：第一，$\operatorname{SMI}$ 所捕捉的微观结构异常显著区别于常规的羊群效应与动量指标；第二，高 $\operatorname{SMI}$ 与处罚案件区间均伴随异常放大的交易活跃度与价格波动率，并呈现出显著的“短期异常上涨—随后大幅反转”的价格路径；第三，在所有权结构横截面上，非国有企业面临的异常操纵风险显著高于国有企业。</p>
+<p>Luo、Zhang、Zhang 和 Ma（2026）则从多源异构数据融合的角度回答了低频监管风险筛查的可行性。<a href="#ref-12" data-stellar-navigation="">[12]</a> 作者根据证监会处罚决定书认定的违规起止区间，在月度频率上回溯标注违规样本，构建了融合上市公司公告文本、网络舆情投资者情绪表征与月度市场交易特征的“公司—月份”面板数据集，并采用监督学习框架输出月度异常风险概率。样本外评估表明，文本与交易数值特征的多模态融合模型在风险排序与分层监管筛查上持续优于单一交易指标模型。这两项研究表明：高频微观结构变量擅长刻画日内异常委托与成交动力学，而多源月度融合模型则适用于跨周期的合规风险排序。</p>
+<h3 id="4-2-投资者关注度的准自然实验与信息环境：Li-等（2025）、Yan-等（2023）与-Campello-等（2026）"><a href="#4-2-投资者关注度的准自然实验与信息环境：Li-等（2025）、Yan-等（2023）与-Campello-等（2026）" class="headerlink" title="4.2 投资者关注度的准自然实验与信息环境：Li 等（2025）、Yan 等（2023）与 Campello 等（2026）" data-stellar-navigation=""></a>4.2 投资者关注度的准自然实验与信息环境：Li 等（2025）、Yan 等（2023）与 Campello 等（2026）</h3><p>非基本面价格偏离为何能够吸引足够的对手盘？近年实证与理论研究分别从外生注意力冲击、企业信息不对称与卖空约束三个维度给出了机制解释。</p>
+<p>Li、Liu、Liu、Liu 和 Wu（2025）利用每日重复发生的准自然实验识别投资者关注度对股价操纵的因果效应：在剥离公司基本面差异后，利用价格取整阈值带来的外生关注度跳升（如进入涨幅榜引发的额外曝光），检验注意力冲击如何改变市场交易结构。<a href="#ref-13" data-stellar-navigation="">[13]</a> 两阶段通道回归证实，外生增加的投资者关注度通过诱发散户噪声交易显著加剧了异常价格操纵；且这一正相关关系在公司特质信息不对称程度更高、理性机构投资者占比更低、外部监督更弱、套利成本更高以及不可卖空的股票中尤为突出，并在市场情绪高涨与经济政策不确定性上升期进一步强化。</p>
+<p>Yan、Zhang 和 Kong（2023）基于中国 A 股大规模公司内部人减持记录与市场传闻数据，实证检验了二级市场减持窗口周边的传闻分布与价格表现。<a href="#ref-14" data-stellar-navigation="">[14]</a> 事件研究与多种内生性稳健检验表明，在一轮内部人卖出首笔交易前后的 30 天窗口内，与公司相关的市场传闻（尤其是利好传闻）出现概率显著上升；这种现象在公司信息不对称程度较高、减持规模较大以及采用集中竞价交易方式的样本中更为显著，且相关交易窗口过后股价在长期出现显著反转。</p>
+<p>在理论层面，Campello、Matta 和 Saffi（2026）建立了一个包含高昂卖空成本、股份回购信号与实体投资反馈效应的理性预期均衡模型，刻画了知情交易与价格操纵共存的条件及其对公司真实资本配置的影响。<a href="#ref-15" data-stellar-navigation="">[15]</a> 模型证明：在缺乏回购承诺且卖空成本较低时，操纵可与知情交易并存，从而降低股价信息含量（price informativeness）并扭曲企业实体投资；随着卖空成本上升至中等水平，操纵利润空间受到挤压，但过高的卖空成本本身又会阻碍负面信息融入股价并损害投资效率；而将未来融资与股价挂钩并配合管理层股份回购的契约安排，有助于消除操纵激励并恢复价格对资本配置的引导功能。</p>
+<p>综合本节与第三节的文献，学术研究不再将“知情交易”与“非基本面扭曲”视为非此即彼的单一标签，而是从<strong>基本面信息验证</strong>（后续盈利意外与重大新闻是否同向兑现）与<strong>中长期价格路径</strong>（公告与事件后价格是永久重估还是显著反转）两个正交维度加以区分。</p>
+<h2 id="五、实证资产定价检验：交易摩擦、投资者异质性与收益可预测性"><a href="#五、实证资产定价检验：交易摩擦、投资者异质性与收益可预测性" class="headerlink" title="五、实证资产定价检验：交易摩擦、投资者异质性与收益可预测性" data-stellar-navigation=""></a>五、实证资产定价检验：交易摩擦、投资者异质性与收益可预测性</h2><p>微观结构指标能否在实证资产定价中形成显著的收益预测能力，取决于三个递进条件：交易主体是否具备真实的估值优势、该优势在扣除价格冲击与交易成本后是否仍有剩余，以及研究者观测信号的时点相对于交易发生时点是否存在滞后。</p>
+<h3 id="5-1-信息优势向已实现收益转化的摩擦：Xie（2026）"><a href="#5-1-信息优势向已实现收益转化的摩擦：Xie（2026）" class="headerlink" title="5.1 信息优势向已实现收益转化的摩擦：Xie（2026）" data-stellar-navigation=""></a>5.1 信息优势向已实现收益转化的摩擦：Xie（2026）</h3><p>即便交易者提前获知了确凿的基本面信息，市场摩擦依然严格限制其可实现的超额收益。Xie（2026）利用 2011—2015 年间已知提前获取逾 1,000 次上市公司盈余公告的档案交易数据，研究了市场参与者认为哪些财务披露最具定价相关性，以及交易摩擦如何影响实际收益。<a href="#ref-16" data-stellar-navigation="">[16]</a> 实证分析发现，交易者高度集中于盈余与营收预期差更大、包含管理层量化业绩指引以及新闻文本情绪更极端的公告样本；然而，即便在近乎完全预知公告数字的条件下，其实际交易表现仍显著低于基于同等预知信息构造的理论无摩擦基准组合。限制收益兑现的核心摩擦包括<strong>自身下单造成的价格冲击、风险厌恶约束以及信息处理成本</strong>。该研究进一步指出，即便对老练的市场参与者而言，公司当期基本面数字本身也仅能解释盈余公告窗口横截面收益率变异的一小部分。</p>
+<h3 id="5-2-账户级投资者异质性与交易成本边界：Lee-等（2023）、Luu-等（2026）与-Jones-等（2024）"><a href="#5-2-账户级投资者异质性与交易成本边界：Lee-等（2023）、Luu-等（2026）与-Jones-等（2024）" class="headerlink" title="5.2 账户级投资者异质性与交易成本边界：Lee 等（2023）、Luu 等（2026）与 Jones 等（2024）" data-stellar-navigation=""></a>5.2 账户级投资者异质性与交易成本边界：Lee 等（2023）、Luu 等（2026）与 Jones 等（2024）</h3><p>利用全市场账户级订单与成交面板，多篇文献精确核算了不同类型投资者在异常成交与日常交易中的毛收益与净收益归属。</p>
+<p>在异常波动与拉抬环境中，Lee、Lee 和 Kim（2023）使用韩国证券交易所带个体账户标识的完整日内订单与成交数据发现，异常拉抬买量越高的股票越能吸引其他投资者提交跟风买单并诱导新账户入场，发起方在扣除交易成本前后平均获利，而跟风买盘承担了退潮后的价格回落。<a href="#ref-17" data-stellar-navigation="">[17]</a> Luu、Nguyen 和 Vo（2026）进一步基于台湾市场 2000—2023 年间 201 起已起诉操纵案件（划分为交易型、信息型与行为型），对比外资机构、公募基金与证券自营商三类机构的羊群行为：证券自营商表现出最强的跟风交易并放大了价格扭曲；公募基金在交易型操纵与高信息不对称环境中容易受到误导并录得更低收益；外资机构的跟风程度最低，其盈利表现未受显著负面冲击。<a href="#ref-18" data-stellar-navigation="">[18]</a></p>
+<p>在更一般的全市场日常交易横截面上，Jones、Shi、Zhang 和 Zhang（2024）使用覆盖中国市场散户投资者的全面账户级数据，按账户资产规模将散户划分为五组，系统评估了不同资金规模散户的收益预测能力与净业绩表现。<a href="#ref-19" data-stellar-navigation="">[19]</a> 原文实证给出了极为清晰的分化结论：</p>
+<ul>
+<li><strong>小额散户账户</strong>无法正确预测未来股票收益，交易行为呈现显著的日频追涨（daily momentum）、忽视或未能有效处理公开新闻、过度自信及博彩偏好，在选股毛收益与交易成本两端同时受损；</li>
+<li><strong>大额散户账户</strong>能够正确预测未来股票横截面收益，表现出逆向交易（contrarian）特征并能将公开新闻融入交易决策；但绩效归因表明，<strong>大额散户的毛选股优势在扣除交易成本后被抵消</strong>。</li>
+</ul>
+<p>这一结论揭示了实证资产定价中的一个关键边界：横截面回归中的统计预测能力（毛收益预测）与投资组合扣除佣金、印花税及价差后的净 Alpha 之间存在实质性鸿沟。</p>
+<h3 id="5-3-对冲基金集中知情交易与-PIN-资产配置检验：Huang-与-Jain（2024）及-Diniz-等（2025）"><a href="#5-3-对冲基金集中知情交易与-PIN-资产配置检验：Huang-与-Jain（2024）及-Diniz-等（2025）" class="headerlink" title="5.3 对冲基金集中知情交易与 PIN 资产配置检验：Huang 与 Jain（2024）及 Diniz 等（2025）" data-stellar-navigation=""></a>5.3 对冲基金集中知情交易与 PIN 资产配置检验：Huang 与 Jain（2024）及 Diniz 等（2025）</h3><p>当研究对象转向具备专业投研能力的机构特征与信息风险配置时，原文实证重点考察了因子调整后的多空组合表现与风险调整收益。</p>
+<p>Huang 和 Jain（2024）利用日频股票交易数据构造了对冲基金知情交易指标 $\operatorname{ITM}$（Informed Trading Measure），将对冲基金针对特定个股的集中信息型交易与出于申赎或风险敞口调整的流动性篮子交易剥离开来。<a href="#ref-20" data-stellar-navigation="">[20]</a> <strong>原文投资组合检验</strong>按 $\operatorname{ITM}$ 对股票进行横截面排序并构造多空对冲组合：在控制规模、价值、动量与非流动性等标准定价因子后，高 $\operatorname{ITM}$ 减低 $\operatorname{ITM}$ 的多空组合实现了<strong>年化约 $4\%$ 的因子调整后 Alpha</strong>；更重要的是，作者追踪了建仓后连续四个季度的长期收益路径，<strong>未发现收益反转</strong>，证实该指标捕捉的是对冲基金识别并修正个股低估的基本面定价过程，而非短期价格压力。</p>
+<p>Diniz、Souza、Curtis、Sbruzzi 和 Martins（2025）则以巴西股票市场为新兴市场样本，将 2015—2020 年逐笔交易数据聚合为每日买卖笔数，在 20 日与 60 日滚动窗口上估计 $\operatorname{PIN}$ 特征，并按时间顺序划分训练集与测试集，对比点收益预测与投资组合资产配置两类任务。<a href="#ref-21" data-stellar-navigation="">[21]</a> <strong>原文实证结果</strong>呈现出一个重要分化：在直接预测收益率数值的深度学习模型中，加入 $\operatorname{PIN}$ 输入往往恶化点预测均方误差；但在预测涨跌方向的分类与强化学习配置（如带滞后 $\operatorname{PIN}$ 特征的 XGBoost 与深度 Q 学习）中，方向准确率最多提升 $12.8\%$；将短窗口 $\operatorname{PIN}$ 信号用于动态资产配置组合时，历史回测平均夏普比率超过 $1.9$（在实证复现中仍需针对交易冲击与卖空借券成本做严格扣减）。这表明信息风险指标本身的信噪比更适合用于状态分类与风险权重调节，而非直接线性拟合点收益率。</p>
+<h3 id="5-4-高频订单失衡的日内期限翻转：Zhang-Xie-与-Wang（2025）"><a href="#5-4-高频订单失衡的日内期限翻转：Zhang-Xie-与-Wang（2025）" class="headerlink" title="5.4 高频订单失衡的日内期限翻转：Zhang, Xie 与 Wang（2025）" data-stellar-navigation=""></a>5.4 高频订单失衡的日内期限翻转：Zhang, Xie 与 Wang（2025）</h3><p>在更高频的日内尺度上，Zhang、Xie 和 Wang（2025）基于中国股市高频数据建立多变量日内收益预测模型，系统检验了订单失衡（order imbalances）在不同分钟尺度上的预测符号。<a href="#ref-22" data-stellar-navigation="">[22]</a> <strong>原文多期限回归结果</strong>揭示了清晰的日内期限结构：</p>
+<ol>
+<li>在未来 <strong>5 至 30 分钟</strong>窗口内，订单失衡显著<strong>正向</strong>预测股票收益率（顺向动量与拆单延续）；</li>
+<li>到未来 <strong>60 至 120 分钟</strong>窗口，订单失衡对收益率的预测关系翻转为显著<strong>负向</strong>（流动性价格压力消退与短期过度反应修正）；</li>
+<li>横截面异质性检验表明，上述 60—120 分钟的负向反转在<strong>大市值股票、高换手股票以及特别处理（ST）股票中并不存在</strong>；同时，引入滞后订单失衡与超额流动性虚拟变量的交互项证实，充裕的流动性会抑制订单失衡对日内收益率的冲击与可预测性。</li>
+</ol>
+<p>对于实行 $T+1$ 交收制度的 A 股市场而言，这一结论具有直接的资产定价方法论意义：日内 5—30 分钟的正向预测力反映的是日内微观价格形成与订单流自相关，由于当日买入的头寸须隔夜至下一交易日方可卖出，评估任何跨日资产定价因子时都不能将日内前 30 分钟的顺向冲击混入可实现组合收益。</p>
+<h3 id="5-5-公开披露席位与专有外资订单流的对照：Hong-等（2025）与-Lundblad-等（2025）"><a href="#5-5-公开披露席位与专有外资订单流的对照：Hong-等（2025）与-Lundblad-等（2025）" class="headerlink" title="5.5 公开披露席位与专有外资订单流的对照：Hong 等（2025）与 Lundblad 等（2025）" data-stellar-navigation=""></a>5.5 公开披露席位与专有外资订单流的对照：Hong 等（2025）与 Lundblad 等（2025）</h3><p>最后一组对照清晰展示了“盘后公开披露榜单”与“全样本实时机构订单流”在信息含量上的差异。</p>
+<p>Hong、Yao 和 Zhuang（2025）利用中国 A 股龙虎榜每日披露的机构席位买卖数据，检验公开可见的机构交易如何影响短期与长期股票表现。<a href="#ref-23" data-stellar-navigation="">[23]</a> <strong>原文面板与期限检验</strong>显示：龙虎榜机构净买入与股票<strong>短期收益表现</strong>显著正相关（在前期分析师覆盖度较低的股票中尤为明显），同时与散户投资者情绪显著正相关；然而，龙虎榜机构交易与<strong>长期股票收益率及公司后续经营业绩之间均无显著关系</strong>。</p>
+<p>与之相对，Lundblad、Shi、Zhang 和 Zhang（2025）使用 2016—2019 年覆盖中国股票市场全部外资投资者日度交易的专有数据集，在公司层面上检验外资订单流的信息含量。<a href="#ref-24" data-stellar-navigation="">[24]</a> <strong>原文预测回归与机制检验</strong>表明：外资日度净订单流对未来个股横截面收益率具有强显著的正向预测力；进一步追踪信息来源发现，外资订单流能够显著预测未来公司层面的新闻方向以及新闻发布当日的股票收益率，说明外资机构能够有效处理本土公司基本面信息；此外，放宽市场准入限制的制度开放改革进一步增强了外资订单流的收益预测能力。把两项研究放在一起可以看到：公开榜单本身带有极端涨跌与换手的上榜筛选，且盘后披露更容易触发短期散户情绪共振，其长期基本面含量显著弱于全样本实时机构订单流。</p>
+<h2 id="六、实证研究的数据层级与资产定价评估规范"><a href="#六、实证研究的数据层级与资产定价评估规范" class="headerlink" title="六、实证研究的数据层级与资产定价评估规范" data-stellar-navigation=""></a>六、实证研究的数据层级与资产定价评估规范</h2><p>综合上述文献，微观结构与资产定价的交叉研究已经建立起一套严谨的数据分层与实证检验规范。不同颗粒度的市场数据保留了不同维度的交易信息，也决定了研究者能够识别的经济机制上限。</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>数据层级</th>
+<th>保留的核心微观信息</th>
+<th>适用的学术研究任务</th>
+<th>主要识别局限</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>日频 OHLCV 与换手率</td>
+<td>单日价格极值、收盘变动与总成交规模</td>
+<td>长周期事件研究、月度多源风险筛查、跨日组合绩效评估</td>
+<td>无法区分主动买卖方向与日内价格冲击路径</td>
+</tr>
+<tr>
+<td>日内分钟K线</td>
+<td>日内收益率时间路径与分段成交分布</td>
+<td>尾盘异常波动度量、日内动量与反转期限结构分析</td>
+<td>缺乏逐笔对手方发起方向与最优报价深度</td>
+</tr>
+<tr>
+<td>带方向的逐笔成交</td>
+<td>买方发起与卖方发起成交序列、成交笔数与规模</td>
+<td>$\operatorname{PIN}$、$\operatorname{VPIN}$、有符号订单失衡与 Kyle $\lambda$ 估计</td>
+<td>买卖分类算法（如 BVC 或 tick rule）在剧烈波动期存在分类误差</td>
+</tr>
+<tr>
+<td>逐笔成交与最优报价（TAQ）</td>
+<td>成交价相对买卖报价的位置、价差宽度、报价更新频率</td>
+<td>报价削价竞争（undercutting）信息风险度量、有效价差核算</td>
+<td>无法追踪深档限价单排队位置与未成交撤单意图</td>
+</tr>
+<tr>
+<td>全量限价订单簿事件流</td>
+<td>每笔限价委托的提交、修改、撤单与撮合精确时序</td>
+<td>限价单流动性供给弹性、异常申报与订单簿微观动力学</td>
+<td>数据体量巨大，跨市场长周期历史回溯门槛高</td>
+</tr>
+<tr>
+<td>交易所账户级面板与档案记录</td>
+<td>交易主体身份类别、连续持仓路径、监管/事件真实标签</td>
+<td>知情账户永久/暂时冲击分解、投资者异质性与净收益归属</td>
+<td>属非公开专有或监管档案数据，仅用于机制基准验证</td>
+</tr>
+</tbody></table></div>
+<p>为什么单纯依赖日频收盘价往往难以捕捉知情交易的微观痕迹？Katselas 和 Osborne（2025）基于手工整理的澳大利亚股票市场已查处内幕交易案件样本，结合日频事件研究与考虑查处概率的计量模型（Detection-Controlled Estimation, DCE），检验了违规知情交易在日频股价与收益率中的可观测足迹。<a href="#ref-25" data-stellar-navigation="">[25]</a> 实证结果显示，盈余公告前相关交易留下的日频价格足迹十分微弱，并购交易前仅存在微小的负向价格效应；DCE 结构估计进一步表明，约 $17.79\%$ 的并购公告可能涉及内幕交易，但监管机构仅能查处其中的 $29.59\%$。交易者的隐蔽拆单与流动性择时策略，解释了为何单纯依靠日频价格序列在统计上功效有限。</p>
+<p>这也回答了“大多数异常成交研究是否依赖日内数据”的方法论问题：<strong>凡涉及主动买卖方向识别、价格冲击系数估计、限价订单簿报价竞争以及日内动量—反转转换的研究，均以日内高频成交或报价数据为基础（即便最终聚合输出为 $\operatorname{PIN}$、$\operatorname{ITI}$ 或 $\operatorname{SMI}$ 等日频指标，其底层输入依然来自日内微观结构）；而长窗口事件足迹检验、结合文本披露的月度合规筛查以及季度级别的组合反转检验，则依托日频或月频面板完成。</strong></p>
+<p>在此基础上，规范的实证资产定价检验需要同时把关三项设计准则：</p>
+<ol>
+<li><strong>严格对齐信息可达时间线（Point-in-Time Alignment）</strong>。区分交易发生时刻的专有订单流（如外资或对冲基金实时日度成交）与公开披露时刻的市场可见信号（如盘后公布的公开席位榜单或定期持仓报告）。以公开披露数据构造资产定价测试组合时，收益度量起点只能设在披露完成后的可交易时点，避免将披露前的同期价格变动混入预测收益。</li>
+<li><strong>用长期反转检验与基本面意外区分 $\Delta v_t$ 与 $\Delta \ell_t + \Delta a_t$</strong>。短期正向收益预测既可能源于基本面信息的渐进融入，也可能源于流动性价格压力或注意力追涨。参照 Huang 与 Jain（2024）、Garriott 与 Riordan（2026）及 Lundblad 等（2025）的标准设计，实证中一方面需检验建仓后数周至数个季度内是否出现收益反转，另一方面应直接检验订单流指标对后续盈余意外、管理层指引或未预期公司新闻的预测力。</li>
+<li><strong>在制度约束与真实摩擦下核算净收益</strong>。正如 Jones 等（2024）与 Xie（2026）所证明的，统计显著的毛收益预测能力完全可能被买卖价差、价格冲击与换手费用耗尽。针对高换手的微观结构信号，实证评估必须显式纳入有效价差、冲击成本以及市场交收制度约束（如 $T+1$ 隔夜限制与涨跌停不可成交状态），并在控制规模、价值、动量、短期反转与非流动性等标准定价因子后评估净 Alpha 的稳健性。</li>
+</ol>
+<p>沿着从 Kyle（1985）到 2026 年最新实证的演进脉络可以看到，现代市场微观结构与资产定价早已走出了“放量即信息”的粗糙简化：唯有把<strong>订单发起方向、限价簿报价竞争、执行环境的流动性供给、后续基本面信息验证</strong>以及<strong>扣除摩擦后的多期限价格路径</strong>纳入统一的计量框架，才能准确识别订单流中的真实信息含量与风险溢价。</p>
+<h2 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献" data-stellar-navigation=""></a>参考文献</h2><p>文献按正文出现顺序排列。年份使用正式发表年；在线发表与卷期年份不同的论文同时列出。工作论文注明身份。</p>
+<ol>
+<li><span id="ref-1"></span>Kyle, A. S. (1985). <a target="_blank" rel="noopener" href="https://doi.org/10.2307/1913210" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>Continuous Auctions and Insider Trading</a>. <em>Econometrica</em>.</li>
+<li><span id="ref-2"></span>Easley, D., Kiefer, N. M., O’Hara, M., &amp; Paperman, J. B. (1996). <a target="_blank" rel="noopener" href="https://doi.org/10.1111/j.1540-6261.1996.tb04074.x" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>Liquidity, Information, and Infrequently Traded Stocks</a>. <em>Journal of Finance</em>.</li>
+<li><span id="ref-3"></span>Easley, D., López de Prado, M. M., &amp; O’Hara, M. (2012). <a target="_blank" rel="noopener" href="https://doi.org/10.1093/rfs/hhs053" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>Flow Toxicity and Liquidity in a High-frequency World</a>. <em>Review of Financial Studies</em>.</li>
+<li><span id="ref-4"></span>Andersen, T. G., &amp; Bondarenko, O. (2014). <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.finmar.2013.05.005" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>VPIN and the flash crash</a>. <em>Journal of Financial Markets</em>.</li>
+<li><span id="ref-5"></span>Bogousslavsky, V., Fos, V., &amp; Muravyev, D. (2024). <a target="_blank" rel="noopener" href="https://doi.org/10.1111/jofi.13320" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>Informed Trading Intensity</a>. <em>Journal of Finance</em>, 79(2), 903–948.</li>
+<li><span id="ref-6"></span>Barardehi, Y. H., Dixon, P., &amp; Liu, Q. (2026). <a target="_blank" rel="noopener" href="https://doi.org/10.1111/jofi.70047" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>Detecting Informed Trading Risk from Undercutting Activity</a>. <em>Journal of Finance</em>. 2026年6月在线发表，8月卷期。</li>
+<li><span id="ref-7"></span>Bongaerts, D., Rösch, D. M., &amp; van Dijk, M. V. (2025). <a target="_blank" rel="noopener" href="https://doi.org/10.1093/rapstu/raaf009" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>Cross-Sectional Identification of Private Information</a>. <em>Review of Asset Pricing Studies</em>.</li>
+<li><span id="ref-8"></span>Garriott, C., &amp; Riordan, R. (2026). <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.finmar.2026.101058" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>The price impacts of informed investors</a>. <em>Journal of Financial Markets</em>.</li>
+<li><span id="ref-9"></span>Fang, V. W., Madsen, J. M., &amp; Shao, X. (2025). <a target="_blank" rel="noopener" href="https://doi.org/10.1017/S0022109024000814" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>Is It all Noise? The Microstructure Implications of Corporate Recurring Advertisements</a>. <em>Journal of Financial and Quantitative Analysis</em>.</li>
+<li><span id="ref-10"></span>Li, P.-R., &amp; Yang, L. (2024). <a target="_blank" rel="noopener" href="https://doi.org/10.1080/1540496X.2024.2379471" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>Informed Trading and Return Predictability in China: Research Based on Ensemble Neural Network</a>. <em>Emerging Markets Finance and Trade</em>.</li>
+<li><span id="ref-11"></span>Ye, W., Ge, Y., &amp; Yang, J. (2026). <a target="_blank" rel="noopener" href="https://doi.org/10.2139/ssrn.6805806" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>Measuring Daily Stock Manipulation: A Machine Learning Perspective</a>. SSRN工作论文。</li>
+<li><span id="ref-12"></span>Luo, Y., Zhang, J., Zhang, C., &amp; Ma, Z. (2026). <a target="_blank" rel="noopener" href="https://doi.org/10.1371/journal.pone.0343442" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>Risk assessment of stock market manipulation through the fusion of multi-source textual and trading data: Evidence from China’s A-share market</a>. <em>PLOS One</em>.</li>
+<li><span id="ref-13"></span>Li, Z., Liu, J., Liu, J., Liu, X., &amp; Wu, C. (2025). <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.jbankfin.2025.107528" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>Investor Attention and Stock Price Manipulation: Evidence from Daily Quasi-Natural Experiments</a>. <em>Journal of Banking &amp; Finance</em>.</li>
+<li><span id="ref-14"></span>Yan, T., Zhang, W., &amp; Kong, X. (2023). <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.cjar.2023.100318" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>Market manipulation by rumormongers: Evidence from insiders’ stock selling</a>. <em>China Journal of Accounting Research</em>.</li>
+<li><span id="ref-15"></span>Campello, M., Matta, R., &amp; Saffi, P. A. C. (2026). <a target="_blank" rel="noopener" href="https://doi.org/10.1287/mnsc.2024.05452" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>Price Informativeness and Corporate Investment: A Model of Costly Manipulation and Share Repurchases</a>. <em>Management Science</em>. 2025年在线发表，2026年2月卷期。</li>
+<li><span id="ref-16"></span>Xie, C. (2026). <a target="_blank" rel="noopener" href="https://doi.org/10.1111/1475-679X.70032" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>Informed Trade of Earnings Announcements</a>. <em>Journal of Accounting Research</em>. 2025年12月在线发表，2026年9月卷期。</li>
+<li><span id="ref-17"></span>Lee, E. J., Lee, Y. K., &amp; Kim, R. (2023). <a target="_blank" rel="noopener" href="https://doi.org/10.1080/00036846.2023.2182405" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>Profitability and herding of trade-based pump-and-dump manipulation</a>. <em>Applied Economics</em>. 2023年在线发表。</li>
+<li><span id="ref-18"></span>Luu, Q. T., Nguyen, L., &amp; Vo, T. T. (2026). <a target="_blank" rel="noopener" href="https://doi.org/10.1080/02102412.2026.2640536" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>Herding behaviour of institutional investors in stock price manipulation</a>. <em>Spanish Journal of Finance and Accounting</em>.</li>
+<li><span id="ref-19"></span>Jones, C. M., Shi, D., Zhang, X., &amp; Zhang, X. (2024). <a target="_blank" rel="noopener" href="https://doi.org/10.1017/S0022109024000085" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>Retail Trading and Return Predictability in China</a>. <em>Journal of Financial and Quantitative Analysis</em>. 2024年在线发表。</li>
+<li><span id="ref-20"></span>Huang, Q.-P., &amp; Jain, P. (2024). <a target="_blank" rel="noopener" href="https://doi.org/10.1111/jfir.12386" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>Informed trading by hedge funds</a>. <em>Journal of Financial Research</em>.</li>
+<li><span id="ref-21"></span>Diniz, V. B., Souza, U. J. M., Curtis, V., Sbruzzi, E., &amp; Martins, O. S. (2025). <a target="_blank" rel="noopener" href="https://doi.org/10.1109/ACCESS.2025.3618749" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>Market Microstructure Meets Deep Learning: Forecasting and Asset Allocation With PIN Signals</a>. <em>IEEE Access</em>.</li>
+<li><span id="ref-22"></span>Zhang, T., Xie, C., &amp; Wang, G.-J. (2025). <a target="_blank" rel="noopener" href="https://doi.org/10.1080/16081625.2025.2604824" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>Do order imbalances predict intraday returns? New evidence from the Chinese stock market</a>. <em>Asia-Pacific Journal of Accounting &amp; Economics</em>.</li>
+<li><span id="ref-23"></span>Hong, X., Yao, J., &amp; Zhuang, Z. (2025). <a target="_blank" rel="noopener" href="https://doi.org/10.1080/1540496X.2025.2520377" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>Institutional Trading and Short-Term Stock Returns – Evidence from Dragon and Tiger List Data in China</a>. <em>Emerging Markets Finance and Trade</em>.</li>
+<li><span id="ref-24"></span>Lundblad, C. T., Shi, D., Zhang, X., &amp; Zhang, Z. (2025). <a target="_blank" rel="noopener" href="https://doi.org/10.1017/S0022109025102081" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>Foreign Capital in the Chinese Stock Market: A Firm-Level Study</a>. <em>Journal of Financial and Quantitative Analysis</em>.</li>
+<li><span id="ref-25"></span>Katselas, D., &amp; Osborne, S. (2025). <a target="_blank" rel="noopener" href="https://doi.org/10.1111/irfi.70013" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>Insider trading footprints: An empirical look at detected cases in Australia</a>. <em>International Review of Finance</em>.</li>
+</ol>
+</article>
+<div class="article-tags slide-up"><a class="tag" href="/tags/%E7%9F%A5%E6%83%85%E4%BA%A4%E6%98%93/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>知情交易</a><a class="tag" href="/tags/%E8%AE%A2%E5%8D%95%E6%B5%81/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>订单流</a><a class="tag" href="/tags/%E5%B8%82%E5%9C%BA%E5%BE%AE%E8%A7%82%E7%BB%93%E6%9E%84/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>市场微观结构</a><a class="tag" href="/tags/%E4%BB%B7%E6%A0%BC%E5%86%B2%E5%87%BB/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>价格冲击</a><a class="tag" href="/tags/%E8%B5%84%E4%BA%A7%E5%AE%9A%E4%BB%B7/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>资产定价</a></div>
+
+
+  <div class="article-share slide-up" id="share">
+    <div class="body">
+      <div class="social-wrap dis-select"><a class="social share-item qrcode ui-interactive is-icon-only" onclick="util.toggle(&quot;share-qrcode&quot;)" aria-label="分享文章: QR Code" title="分享文章: QR Code"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" d="M10.553 13.447c-.424-.424-.95-.596-1.535-.675c-.553-.074-1.25-.074-2.086-.074H5.827c-.58 0-1.065 0-1.459.037c-.411.04-.795.124-1.146.34c-.345.21-.634.5-.845.844c-.216.352-.3.735-.34 1.147C2 15.459 2 15.944 2 16.525v.068c0 .884 0 1.597.055 2.17c.056.592.175 1.108.459 1.571c.288.47.682.864 1.152 1.152c.463.284.979.403 1.57.46C5.81 22 6.524 22 7.407 22h.07c.58 0 1.064 0 1.458-.037c.412-.04.795-.124 1.147-.34c.344-.21.633-.5.844-.844c.216-.352.3-.736.34-1.147c.037-.394.037-.879.037-1.46v-1.104c0-.836 0-1.533-.074-2.086c-.079-.584-.251-1.111-.675-1.535m-1.62-11.41c.412.04.795.124 1.147.34c.344.21.633.5.844.845c.216.351.3.735.34 1.146c.037.394.037.879.037 1.46v1.104c0 .836 0 1.533-.074 2.086c-.079.584-.251 1.111-.675 1.535s-.95.596-1.535.675c-.553.074-1.25.074-2.086.074H5.827c-.58 0-1.065 0-1.459-.037c-.411-.04-.795-.124-1.146-.34a2.56 2.56 0 0 1-.845-.844c-.216-.352-.3-.735-.34-1.147C2 8.54 2 8.056 2 7.475v-.068c0-.884 0-1.597.055-2.17c.056-.592.175-1.108.459-1.571c.288-.47.682-.864 1.152-1.152c.463-.284.979-.403 1.57-.46C5.81 2 6.524 2 7.407 2h.07c.58 0 1.064 0 1.458.037M16.593 2h-.068c-.58 0-1.065 0-1.46.037c-.41.04-.794.124-1.146.34c-.344.21-.633.5-.844.845c-.216.351-.3.735-.34 1.146c-.037.394-.037.879-.037 1.46v1.104c0 .836 0 1.533.074 2.086c.079.584.251 1.111.675 1.535s.95.596 1.535.675c.553.074 1.25.074 2.086.074h1.105c.58 0 1.065 0 1.459-.037c.411-.04.795-.124 1.146-.34c.345-.21.634-.5.845-.844c.216-.352.3-.735.34-1.147C22 8.54 22 8.056 22 7.475v-.068c0-.884 0-1.597-.055-2.17c-.056-.592-.175-1.108-.459-1.571a3.5 3.5 0 0 0-1.152-1.152c-.463-.284-.979-.403-1.57-.46C18.19 2 17.477 2 16.594 2" opacity=".5"></path><path fill="currentColor" d="M14.093 21.302a.698.698 0 1 1-1.396 0v-2.79h1.396z" opacity=".4"></path><path fill="currentColor" d="M21.302 12.698a.7.7 0 0 0-.697.697v3.256H22v-3.256a.7.7 0 0 0-.698-.697" opacity=".5"></path><path fill="currentColor" d="M16.076 16.617c-.076.184-.076.417-.076.883s0 .699.076.883a1 1 0 0 0 .541.54c.184.077.417.077.883.077s.699 0 .883-.076a1 1 0 0 0 .54-.541c.077-.184.077-.417.077-.883s0-.699-.076-.883a1 1 0 0 0-.541-.54C18.199 16 17.966 16 17.5 16s-.699 0-.883.076a1 1 0 0 0-.54.541"></path><path fill="currentColor" d="M22 18.535v-.023h-1.396c0 .443 0 .74-.016.97c-.015.224-.043.333-.073.405a1.16 1.16 0 0 1-.629.63c-.072.029-.18.056-.405.072c-.23.015-.527.016-.97.016h-1.86V22h1.883c.414 0 .759 0 1.042-.02a2.6 2.6 0 0 0 .844-.175a2.56 2.56 0 0 0 1.384-1.384c.112-.27.156-.549.176-.844c.02-.283.02-.628.02-1.042" opacity=".7"></path><path fill="currentColor" d="M12.697 16.616v.035h1.396c0-.668 0-1.116.035-1.458c.034-.33.093-.482.16-.583a1.2 1.2 0 0 1 .321-.32c.101-.068.254-.128.584-.161c.342-.035.79-.036 1.458-.036h1.86v-1.395h-1.896c-.623 0-1.142 0-1.563.043c-.44.044-.85.142-1.218.388c-.28.187-.519.426-.706.706c-.246.368-.343.777-.388 1.217c-.043.421-.043.94-.043 1.564" opacity=".6"></path><path fill="currentColor" d="M5.508 18.69c.219.155.528.155 1.146.155c.619 0 .928 0 1.146-.155a.8.8 0 0 0 .2-.199c.154-.218.154-.527.154-1.146s0-.927-.155-1.146A.8.8 0 0 0 7.8 16c-.218-.155-.527-.155-1.146-.155s-.927 0-1.146.155a.8.8 0 0 0-.199.2c-.155.218-.155.527-.155 1.145c0 .619 0 .928.155 1.146a.8.8 0 0 0 .2.2M6.654 8.155c-.618 0-.927 0-1.146-.155a.8.8 0 0 1-.199-.2c-.155-.217-.155-.527-.155-1.145c0-.619 0-.928.155-1.146a.8.8 0 0 1 .2-.2c.218-.154.527-.154 1.145-.154c.619 0 .928 0 1.146.155a.8.8 0 0 1 .2.199c.154.218.154.527.154 1.146s0 .928-.155 1.146A.8.8 0 0 1 7.8 8c-.218.155-.527.155-1.146.155M16.2 8c.218.155.527.155 1.146.155s.927 0 1.146-.155a.8.8 0 0 0 .199-.199c.155-.218.155-.528.155-1.146c0-.619 0-.928-.155-1.146a.8.8 0 0 0-.2-.2c-.218-.154-.527-.154-1.145-.154c-.619 0-.928 0-1.146.155a.8.8 0 0 0-.2.199c-.154.218-.154.527-.154 1.146s0 .928.155 1.146A.8.8 0 0 0 16.2 8"></path></svg></span></a><a class="social share-item weibo ui-interactive is-icon-only" href="https://service.weibo.com/share/share.php?url=http%3A%2F%2Fjaniszzz.github.io%2F2026%2F12%2F09%2Finformed-trading-and-manipulation%2F&amp;title=%E8%AE%A2%E5%8D%95%E6%B5%81%E4%B8%AD%E7%9A%84%E4%BF%A1%E6%81%AF%E3%80%81%E6%B5%81%E5%8A%A8%E6%80%A7%E4%B8%8E%E6%94%B6%E7%9B%8A%E9%A2%84%E6%B5%8B%EF%BC%9A%E5%B8%82%E5%9C%BA%E5%BE%AE%E8%A7%82%E7%BB%93%E6%9E%84%E4%B8%8E%E5%AE%9E%E8%AF%81%E8%B5%84%E4%BA%A7%E5%AE%9A%E4%BB%B7%E6%96%87%E7%8C%AE%E7%BB%BC%E8%BF%B0%20-%20Janiszzz's%20Blog&amp;summary=%E5%9B%B4%E7%BB%95%E8%AE%A2%E5%8D%95%E6%B5%81%E4%BF%A1%E6%81%AF%E5%BA%A6%E9%87%8F%E3%80%81%E6%B5%81%E5%8A%A8%E6%80%A7%E6%8F%90%E4%BE%9B%E8%80%85%E6%8A%A5%E4%BB%B7%E7%AB%9E%E4%BA%89%E3%80%81%E4%BB%B7%E6%A0%BC%E5%86%B2%E5%87%BB%E5%88%86%E8%A7%A3%E3%80%81%E5%BC%82%E5%B8%B8%E4%BA%A4%E6%98%93%E9%A3%8E%E9%99%A9%E8%AF%86%E5%88%AB%E4%B8%8E%E6%A8%AA%E6%88%AA%E9%9D%A2%E5%8F%8A%E6%97%A5%E5%86%85%E6%94%B6%E7%9B%8A%E9%A2%84%E6%B5%8B%EF%BC%8C%E7%B3%BB%E7%BB%9F%E6%A2%B3%E7%90%86%E4%BB%8EKyle%E4%B8%8EPIN%E6%A8%A1%E5%9E%8B%E5%88%B02026%E5%B9%B4%E7%9A%8425%E7%AF%87%E4%BB%A3%E8%A1%A8%E6%80%A7%E5%AD%A6%E6%9C%AF%E6%96%87%E7%8C%AE%E3%80%82" target="_blank" rel="external nofollow noopener noreferrer" aria-label="分享文章: Weibo" title="分享文章: Weibo"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Simple Icons - https://creativecommons.org/publicdomain/zero/1.0/ --><path fill="currentColor" d="M10.098 20.323c-3.977.391-7.414-1.406-7.672-4.02-.259-2.609 2.759-5.047 6.74-5.441 3.979-.394 7.413 1.404 7.671 4.018.259 2.6-2.759 5.049-6.737 5.439l-.002.004zM9.05 17.219c-.384.616-1.208.884-1.829.602-.612-.279-.793-.991-.406-1.593.379-.595 1.176-.861 1.793-.601.622.263.82.972.442 1.592zm1.27-1.627c-.141.237-.449.353-.689.253-.236-.09-.313-.361-.177-.586.138-.227.436-.346.672-.24.239.09.315.36.18.601l.014-.028zm.176-2.719c-1.893-.493-4.033.45-4.857 2.118-.836 1.704-.026 3.591 1.886 4.21 1.983.64 4.318-.341 5.132-2.179.8-1.793-.201-3.642-2.161-4.149zm7.563-1.224c-.346-.105-.57-.18-.405-.615.375-.977.42-1.804 0-2.404-.781-1.112-2.915-1.053-5.364-.03 0 0-.766.331-.571-.271.376-1.217.315-2.224-.27-2.809-1.338-1.337-4.869.045-7.888 3.08C1.309 10.87 0 13.273 0 15.348c0 3.981 5.099 6.395 10.086 6.395 6.536 0 10.888-3.801 10.888-6.82 0-1.822-1.547-2.854-2.915-3.284v.01zm1.908-5.092c-.766-.856-1.908-1.187-2.96-.962-.436.09-.706.511-.616.932.09.42.511.691.932.602.511-.105 1.067.044 1.442.465.376.421.466.977.316 1.473-.136.406.089.856.51.992.405.119.857-.105.992-.512.33-1.021.12-2.178-.646-3.035l.03.045zm2.418-2.195c-1.576-1.757-3.905-2.419-6.054-1.968-.496.104-.812.587-.706 1.081.104.496.586.813 1.082.707 1.532-.331 3.185.15 4.296 1.383 1.112 1.246 1.429 2.943.947 4.416-.165.48.106 1.007.586 1.157.479.165.991-.104 1.157-.586.675-2.088.241-4.478-1.338-6.235l.03.045z"></path></svg></span></a><a class="social share-item x ui-interactive is-icon-only" href="https://x.com/intent/tweet?text=%E8%AE%A2%E5%8D%95%E6%B5%81%E4%B8%AD%E7%9A%84%E4%BF%A1%E6%81%AF%E3%80%81%E6%B5%81%E5%8A%A8%E6%80%A7%E4%B8%8E%E6%94%B6%E7%9B%8A%E9%A2%84%E6%B5%8B%EF%BC%9A%E5%B8%82%E5%9C%BA%E5%BE%AE%E8%A7%82%E7%BB%93%E6%9E%84%E4%B8%8E%E5%AE%9E%E8%AF%81%E8%B5%84%E4%BA%A7%E5%AE%9A%E4%BB%B7%E6%96%87%E7%8C%AE%E7%BB%BC%E8%BF%B0%20-%20Janiszzz's%20Blog&amp;url=http%3A%2F%2Fjaniszzz.github.io%2F2026%2F12%2F09%2Finformed-trading-and-manipulation%2F" target="_blank" rel="external nofollow noopener noreferrer" aria-label="分享文章: X" title="分享文章: X"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Simple Icons - https://creativecommons.org/publicdomain/zero/1.0/ --><path fill="currentColor" d="M14.234 10.162L22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299l-.929-1.329L3.076 1.56h3.182l5.965 8.532l.929 1.329l7.754 11.09h-3.182z"></path></svg></span></a><a class="social share-item telegram ui-interactive is-icon-only" href="https://t.me/share/url?url=http%3A%2F%2Fjaniszzz.github.io%2F2026%2F12%2F09%2Finformed-trading-and-manipulation%2F&amp;text=%E8%AE%A2%E5%8D%95%E6%B5%81%E4%B8%AD%E7%9A%84%E4%BF%A1%E6%81%AF%E3%80%81%E6%B5%81%E5%8A%A8%E6%80%A7%E4%B8%8E%E6%94%B6%E7%9B%8A%E9%A2%84%E6%B5%8B%EF%BC%9A%E5%B8%82%E5%9C%BA%E5%BE%AE%E8%A7%82%E7%BB%93%E6%9E%84%E4%B8%8E%E5%AE%9E%E8%AF%81%E8%B5%84%E4%BA%A7%E5%AE%9A%E4%BB%B7%E6%96%87%E7%8C%AE%E7%BB%BC%E8%BF%B0%20-%20Janiszzz's%20Blog" target="_blank" rel="external nofollow noopener noreferrer" aria-label="分享文章: Telegram" title="分享文章: Telegram"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Simple Icons - https://creativecommons.org/publicdomain/zero/1.0/ --><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12a12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.5.5 0 0 1 .171.325c.016.093.036.306.02.472c-.18 1.898-.962 6.502-1.36 8.627c-.168.9-.499 1.201-.82 1.23c-.696.065-1.225-.46-1.9-.902c-1.056-.693-1.653-1.124-2.678-1.8c-1.185-.78-.417-1.21.258-1.91c.177-.184 3.247-2.977 3.307-3.23c.007-.032.014-.15-.056-.212s-.174-.041-.249-.024q-.159.037-5.061 3.345q-.72.495-1.302.48c-.428-.008-1.252-.241-1.865-.44c-.752-.245-1.349-.374-1.297-.789q.04-.324.893-.663q5.247-2.286 6.998-3.014c3.332-1.386 4.025-1.627 4.476-1.635"></path></svg></span></a><a class="social share-item whatsapp ui-interactive is-icon-only" href="https://wa.me/?text=%E8%AE%A2%E5%8D%95%E6%B5%81%E4%B8%AD%E7%9A%84%E4%BF%A1%E6%81%AF%E3%80%81%E6%B5%81%E5%8A%A8%E6%80%A7%E4%B8%8E%E6%94%B6%E7%9B%8A%E9%A2%84%E6%B5%8B%EF%BC%9A%E5%B8%82%E5%9C%BA%E5%BE%AE%E8%A7%82%E7%BB%93%E6%9E%84%E4%B8%8E%E5%AE%9E%E8%AF%81%E8%B5%84%E4%BA%A7%E5%AE%9A%E4%BB%B7%E6%96%87%E7%8C%AE%E7%BB%BC%E8%BF%B0%20-%20Janiszzz's%20Blog%0Ahttp%3A%2F%2Fjaniszzz.github.io%2F2026%2F12%2F09%2Finformed-trading-and-manipulation%2F" target="_blank" rel="external nofollow noopener noreferrer" aria-label="分享文章: WhatsApp" title="分享文章: WhatsApp"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Simple Icons - https://creativecommons.org/publicdomain/zero/1.0/ --><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967c-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884c2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"></path></svg></span></a><a class="social share-item email ui-interactive is-icon-only" href="mailto:?subject=%E8%AE%A2%E5%8D%95%E6%B5%81%E4%B8%AD%E7%9A%84%E4%BF%A1%E6%81%AF%E3%80%81%E6%B5%81%E5%8A%A8%E6%80%A7%E4%B8%8E%E6%94%B6%E7%9B%8A%E9%A2%84%E6%B5%8B%EF%BC%9A%E5%B8%82%E5%9C%BA%E5%BE%AE%E8%A7%82%E7%BB%93%E6%9E%84%E4%B8%8E%E5%AE%9E%E8%AF%81%E8%B5%84%E4%BA%A7%E5%AE%9A%E4%BB%B7%E6%96%87%E7%8C%AE%E7%BB%BC%E8%BF%B0%20-%20Janiszzz's%20Blog&amp;body=http%3A%2F%2Fjaniszzz.github.io%2F2026%2F12%2F09%2Finformed-trading-and-manipulation%2F" aria-label="分享文章: Email" title="分享文章: Email"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" fill-rule="evenodd" d="M3.172 5.172C2 6.343 2 8.229 2 12s0 5.657 1.172 6.828C4.343 20 6.229 20 10 20h4c3.771 0 5.657 0 6.828-1.172C22 17.657 22 15.771 22 12s0-5.657-1.172-6.828C19.657 4 17.771 4 14 4h-4C6.229 4 4.343 4 3.172 5.172m15.404 2.348a.75.75 0 0 1-.096 1.056l-2.196 1.83c-.887.739-1.605 1.338-2.24 1.746-.66.424-1.303.693-2.044.693s-1.384-.269-2.045-.693c-.634-.408-1.352-1.007-2.239-1.745L5.52 8.576a.75.75 0 1 1 .96-1.152l2.159 1.799c.933.777 1.58 1.315 2.128 1.667.529.34.888.455 1.233.455s.704-.115 1.233-.455c.547-.352 1.195-.89 2.128-1.667l2.159-1.8a.75.75 0 0 1 1.056.097" clip-rule="evenodd"></path></svg></span></a></div>
+      <div class="share-qrcode" id="share-qrcode" style="opacity:0;height:0"><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://api.qrserver.com/v1/create-qr-code/?size=256x256&amp;data=http%3A%2F%2Fjaniszzz.github.io%2F2026%2F12%2F09%2Finformed-trading-and-manipulation%2F" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;"></div>
+    </div>
+  </div>
+
+<div class="article-footer slide-up">
+    <section id="license">
+      <div class="header"><span>许可协议</span></div>
+      <div class="body"><p>本文采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">署名-非商业性使用-相同方式共享 4.0 国际</a> 许可协议，转载请注明出处。</p>
+</div>
+    </section></div>
+
+<div class="related-wrap slide-up" id="read-next"><section class="body"><div class="item" id="prev"><div class="note"><svg class="icon" viewBox="0 0 1 1" data-icon="default:arrow-left" aria-hidden="true"></svg> 较新文章</div><a href="/2026/12/09/market-state-sharpe-rules/" data-stellar-navigation="">同一道门槛，为什么帮了双均线，却拖累了动量？</a></div><div class="item" id="next"><div class="note">较早文章 <svg class="icon" viewBox="0 0 1 1" data-icon="default:arrow-right" aria-hidden="true"></svg></div><a href="/2026/12/09/analyst-attention-and-earnings/" data-stellar-navigation="">分析师预测的两重信息：盈利修正与机构关注</a></div></section></div>
+
+
+
+
+
+
+<footer class="page-footer slide-up footnote"><hr><div class="text"><p>本站由 <a href="/">Janiszzz</a> 使用 <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar/tree/2.0.0">Stellar 2.0.0</a> 主题创建。<br>本博客所有文章除特别声明外，均采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 许可协议，转载请注明出处。</p>
+</div></footer>
+</main>
+<aside data-stellar-runtime-region="" id="rightbar-region" class="site-region site-region--rightbar" data-region="rightbar" aria-label="Rightbar"><div class="site-region__surface ui-drawer-surface"><div class="site-region__viewport"><div class="widgets widget-stack widget-stack--rightbar widget-stack--rightbar"><div class="widget-instance widget-instance--ghuser" data-widget-id="rightbar:0:ghuser" data-presentation="rightbar">
+<widget class="widget-wrapper slide-up user-card ghuser"><div class="widget-body data-service ds-ghinfo" data-api="https://api.github.com/users/Janiszzz"><div class="avatar"><img no-lazy="" type="img" id="avatar_url" src="https://avatars.githubusercontent.com/u/23077509?v=4" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;"></div><p class="username" type="text" id="name">&nbsp;</p><p class="bio" type="text" id="bio">&nbsp;</p><div class="buttons"><a class="btn" target="_blank" rel="noopener" href="https://github.com/Janiszzz?tab=followers"><span class="title" type="text" id="followers">0</span><span class="desc">followers</span></a><a class="btn" target="_blank" rel="noopener" href="https://github.com/Janiszzz?tab=following"><span class="title" type="text" id="following">0</span><span class="desc">following</span></a><a class="btn" target="_blank" rel="noopener" href="https://github.com/Janiszzz?tab=repositories"><span class="title" type="text" id="public_repos">0</span><span class="desc">repos</span></a></div></div></widget>
+</div><div class="widget-instance widget-instance--toc" data-widget-id="rightbar:1:toc" data-presentation="rightbar">
+
+
+<widget class="widget-wrapper slide-up toc" id="data-toc" collapse="false">
+  
+    <div class="widget-header dis-select">
+      <span class="name">本文目录</span>
+      <button type="button" class="cap-action ui-interactive card-hover card-hover--spotlight" data-shell-action="toggle-toc" aria-label="Toggle table of contents" aria-pressed="false"><span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6h11m-11 6h11m-11 6h11M4 6h1v4m-1 0h2m0 8H4c0-1 2-2 2-3s-1-1.5-2-1"></path></svg></span></button>
+    </div>
+  
+  <div class="widget-body"><ol class="toc ui-collection-adapter"><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E4%B8%80%E3%80%81%E7%A0%94%E7%A9%B6%E8%84%89%E7%BB%9C%E7%9A%84%E5%9B%9B%E6%AC%A1%E6%BC%94%E8%BF%9B%E4%B8%8E%E4%BB%B7%E6%A0%BC%E5%8F%98%E5%8C%96%E5%88%86%E8%A7%A3" data-stellar-navigation=""><span class="toc-text">一、研究脉络的四次演进与价格变化分解</span></a></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E4%BA%8C%E3%80%81%E7%BB%8F%E5%85%B8%E5%BE%AE%E8%A7%82%E7%BB%93%E6%9E%84%E5%9F%BA%E5%87%86%EF%BC%9A%E4%BB%8E%E4%BB%B7%E6%A0%BC%E5%86%B2%E5%87%BB%E5%88%B0%E4%BF%A1%E6%81%AF%E4%BA%A4%E6%98%93%E6%A6%82%E7%8E%87" data-stellar-navigation=""><span class="toc-text">二、经典微观结构基准：从价格冲击到信息交易概率</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#2-1-Kyle%EF%BC%881985%EF%BC%89%EF%BC%9A%E6%88%98%E7%95%A5%E6%80%A7%E6%8B%86%E5%8D%95%E4%B8%8E%E7%BA%BF%E6%80%A7%E4%BB%B7%E6%A0%BC%E5%86%B2%E5%87%BB%E7%B3%BB%E6%95%B0" data-stellar-navigation=""><span class="toc-text">2.1 Kyle（1985）：战略性拆单与线性价格冲击系数</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#2-2-Easley-Kiefer-O%E2%80%99Hara-%E4%B8%8E-Paperman%EF%BC%881996%EF%BC%89%EF%BC%9APIN-%E6%A8%A1%E5%9E%8B%E7%9A%84%E7%BB%93%E6%9E%84%E4%BC%B0%E8%AE%A1" data-stellar-navigation=""><span class="toc-text">2.2 Easley, Kiefer, O’Hara 与 Paperman（1996）：PIN 模型的结构估计</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#2-3-Easley-Lopez-de-Prado-%E4%B8%8E-O%E2%80%99Hara%EF%BC%882012%EF%BC%89%E5%8F%8A-Andersen-%E4%B8%8E-Bondarenko%EF%BC%882014%EF%BC%89%EF%BC%9AVPIN-%E7%9A%84%E6%88%90%E4%BA%A4%E9%87%8F%E6%97%B6%E9%92%9F%E4%B8%8E%E5%BA%A6%E9%87%8F%E4%BA%89%E8%AE%BA" data-stellar-navigation=""><span class="toc-text">2.3 Easley, López de Prado 与 O’Hara（2012）及 Andersen 与 Bondarenko（2014）：VPIN 的成交量时钟与度量争论</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E4%B8%89%E3%80%81%E4%BF%A1%E6%81%AF%E4%B8%8D%E5%AF%B9%E7%A7%B0%E5%BA%A6%E9%87%8F%E7%9A%84%E7%8E%B0%E4%BB%A3%E8%BF%9B%E5%B1%95%EF%BC%9A%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E3%80%81%E6%8A%A5%E7%9B%98%E7%AB%9E%E4%BA%89%E4%B8%8E%E5%86%B2%E5%87%BB%E6%82%96%E8%AE%BA" data-stellar-navigation=""><span class="toc-text">三、信息不对称度量的现代进展：机器学习、报盘竞争与冲击悖论</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#3-1-Bogousslavsky-Fos-%E4%B8%8E-Muravyev%EF%BC%882024%EF%BC%89%EF%BC%9A%E4%BB%8E%E5%B7%B2%E8%AF%86%E5%88%AB%E6%A0%B7%E6%9C%AC%E5%AD%A6%E4%B9%A0%E7%9F%A5%E6%83%85%E4%BA%A4%E6%98%93%E5%BC%BA%E5%BA%A6%EF%BC%88ITI%EF%BC%89" data-stellar-navigation=""><span class="toc-text">3.1 Bogousslavsky, Fos 与 Muravyev（2024）：从已识别样本学习知情交易强度（ITI）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#3-2-Barardehi-Dixon-%E4%B8%8E-Liu%EF%BC%882026%EF%BC%89%EF%BC%9A%E4%BB%8E%E6%B5%81%E5%8A%A8%E6%80%A7%E6%8F%90%E4%BE%9B%E8%80%85%E7%9A%84%E5%89%8A%E4%BB%B7%E7%AB%9E%E4%BA%89%E8%AF%86%E5%88%AB%E4%BF%A1%E6%81%AF%E9%A3%8E%E9%99%A9" data-stellar-navigation=""><span class="toc-text">3.2 Barardehi, Dixon 与 Liu（2026）：从流动性提供者的削价竞争识别信息风险</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#3-3-Bongaerts-Rosch-%E4%B8%8E-van-Dijk%EF%BC%882025%EF%BC%89%EF%BC%9A%E6%A8%AA%E6%88%AA%E9%9D%A2%E6%88%98%E7%95%A5%E4%BA%A4%E6%98%93%E4%BC%98%E5%8C%96%E4%B8%8E%E5%86%B2%E5%87%BB%E5%8A%A0%E6%9D%83%E5%A4%B1%E8%A1%A1" data-stellar-navigation=""><span class="toc-text">3.3 Bongaerts, Rösch 与 van Dijk（2025）：横截面战略交易优化与冲击加权失衡</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#3-4-Garriott-%E4%B8%8E-Riordan%EF%BC%882026%EF%BC%89%E5%8F%8A-Fang-Madsen-%E4%B8%8E-Shao%EF%BC%882025%EF%BC%89%EF%BC%9A%E6%B0%B8%E4%B9%85%E4%BB%B7%E6%A0%BC%E5%86%B2%E5%87%BB%E5%81%87%E8%AE%BE%E7%9A%84%E4%BF%AE%E6%AD%A3" data-stellar-navigation=""><span class="toc-text">3.4 Garriott 与 Riordan（2026）及 Fang, Madsen 与 Shao（2025）：永久价格冲击假设的修正</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#3-5-Li-%E4%B8%8E-Yang%EF%BC%882024%EF%BC%89%EF%BC%9A%E5%B8%82%E5%9C%BA%E5%B1%82%E9%9D%A2%E7%9A%84%E7%9F%A5%E6%83%85%E4%BA%A4%E6%98%93%E6%8C%87%E6%95%B0%E4%B8%8E%E6%97%B6%E5%BA%8F%E9%A3%8E%E9%99%A9%E6%BA%A2%E4%BB%B7%E9%A2%84%E6%B5%8B" data-stellar-navigation=""><span class="toc-text">3.5 Li 与 Yang（2024）：市场层面的知情交易指数与时序风险溢价预测</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E5%9B%9B%E3%80%81%E9%9D%9E%E5%9F%BA%E6%9C%AC%E9%9D%A2%E4%BB%B7%E6%A0%BC%E5%81%8F%E7%A6%BB%E4%B8%8E%E5%BC%82%E5%B8%B8%E4%BA%A4%E6%98%93%E9%A3%8E%E9%99%A9%E7%9A%84%E5%AD%A6%E6%9C%AF%E5%BA%A6%E9%87%8F" data-stellar-navigation=""><span class="toc-text">四、非基本面价格偏离与异常交易风险的学术度量</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#4-1-%E5%9F%BA%E4%BA%8E%E7%9B%91%E7%AE%A1%E5%A4%84%E7%BD%9A%E6%A0%B7%E6%9C%AC%E7%9A%84%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0%E9%A3%8E%E9%99%A9%E5%BA%A6%E9%87%8F%EF%BC%9AYe-Ge-%E4%B8%8E-Yang%EF%BC%882026%EF%BC%89%E5%8F%8A-Luo-%E7%AD%89%EF%BC%882026%EF%BC%89" data-stellar-navigation=""><span class="toc-text">4.1 基于监管处罚样本的监督学习风险度量：Ye, Ge 与 Yang（2026）及 Luo 等（2026）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#4-2-%E6%8A%95%E8%B5%84%E8%80%85%E5%85%B3%E6%B3%A8%E5%BA%A6%E7%9A%84%E5%87%86%E8%87%AA%E7%84%B6%E5%AE%9E%E9%AA%8C%E4%B8%8E%E4%BF%A1%E6%81%AF%E7%8E%AF%E5%A2%83%EF%BC%9ALi-%E7%AD%89%EF%BC%882025%EF%BC%89%E3%80%81Yan-%E7%AD%89%EF%BC%882023%EF%BC%89%E4%B8%8E-Campello-%E7%AD%89%EF%BC%882026%EF%BC%89" data-stellar-navigation=""><span class="toc-text">4.2 投资者关注度的准自然实验与信息环境：Li 等（2025）、Yan 等（2023）与 Campello 等（2026）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E4%BA%94%E3%80%81%E5%AE%9E%E8%AF%81%E8%B5%84%E4%BA%A7%E5%AE%9A%E4%BB%B7%E6%A3%80%E9%AA%8C%EF%BC%9A%E4%BA%A4%E6%98%93%E6%91%A9%E6%93%A6%E3%80%81%E6%8A%95%E8%B5%84%E8%80%85%E5%BC%82%E8%B4%A8%E6%80%A7%E4%B8%8E%E6%94%B6%E7%9B%8A%E5%8F%AF%E9%A2%84%E6%B5%8B%E6%80%A7" data-stellar-navigation=""><span class="toc-text">五、实证资产定价检验：交易摩擦、投资者异质性与收益可预测性</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#5-1-%E4%BF%A1%E6%81%AF%E4%BC%98%E5%8A%BF%E5%90%91%E5%B7%B2%E5%AE%9E%E7%8E%B0%E6%94%B6%E7%9B%8A%E8%BD%AC%E5%8C%96%E7%9A%84%E6%91%A9%E6%93%A6%EF%BC%9AXie%EF%BC%882026%EF%BC%89" data-stellar-navigation=""><span class="toc-text">5.1 信息优势向已实现收益转化的摩擦：Xie（2026）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#5-2-%E8%B4%A6%E6%88%B7%E7%BA%A7%E6%8A%95%E8%B5%84%E8%80%85%E5%BC%82%E8%B4%A8%E6%80%A7%E4%B8%8E%E4%BA%A4%E6%98%93%E6%88%90%E6%9C%AC%E8%BE%B9%E7%95%8C%EF%BC%9ALee-%E7%AD%89%EF%BC%882023%EF%BC%89%E3%80%81Luu-%E7%AD%89%EF%BC%882026%EF%BC%89%E4%B8%8E-Jones-%E7%AD%89%EF%BC%882024%EF%BC%89" data-stellar-navigation=""><span class="toc-text">5.2 账户级投资者异质性与交易成本边界：Lee 等（2023）、Luu 等（2026）与 Jones 等（2024）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#5-3-%E5%AF%B9%E5%86%B2%E5%9F%BA%E9%87%91%E9%9B%86%E4%B8%AD%E7%9F%A5%E6%83%85%E4%BA%A4%E6%98%93%E4%B8%8E-PIN-%E8%B5%84%E4%BA%A7%E9%85%8D%E7%BD%AE%E6%A3%80%E9%AA%8C%EF%BC%9AHuang-%E4%B8%8E-Jain%EF%BC%882024%EF%BC%89%E5%8F%8A-Diniz-%E7%AD%89%EF%BC%882025%EF%BC%89" data-stellar-navigation=""><span class="toc-text">5.3 对冲基金集中知情交易与 PIN 资产配置检验：Huang 与 Jain（2024）及 Diniz 等（2025）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#5-4-%E9%AB%98%E9%A2%91%E8%AE%A2%E5%8D%95%E5%A4%B1%E8%A1%A1%E7%9A%84%E6%97%A5%E5%86%85%E6%9C%9F%E9%99%90%E7%BF%BB%E8%BD%AC%EF%BC%9AZhang-Xie-%E4%B8%8E-Wang%EF%BC%882025%EF%BC%89" data-stellar-navigation=""><span class="toc-text">5.4 高频订单失衡的日内期限翻转：Zhang, Xie 与 Wang（2025）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#5-5-%E5%85%AC%E5%BC%80%E6%8A%AB%E9%9C%B2%E5%B8%AD%E4%BD%8D%E4%B8%8E%E4%B8%93%E6%9C%89%E5%A4%96%E8%B5%84%E8%AE%A2%E5%8D%95%E6%B5%81%E7%9A%84%E5%AF%B9%E7%85%A7%EF%BC%9AHong-%E7%AD%89%EF%BC%882025%EF%BC%89%E4%B8%8E-Lundblad-%E7%AD%89%EF%BC%882025%EF%BC%89" data-stellar-navigation=""><span class="toc-text">5.5 公开披露席位与专有外资订单流的对照：Hong 等（2025）与 Lundblad 等（2025）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E5%85%AD%E3%80%81%E5%AE%9E%E8%AF%81%E7%A0%94%E7%A9%B6%E7%9A%84%E6%95%B0%E6%8D%AE%E5%B1%82%E7%BA%A7%E4%B8%8E%E8%B5%84%E4%BA%A7%E5%AE%9A%E4%BB%B7%E8%AF%84%E4%BC%B0%E8%A7%84%E8%8C%83" data-stellar-navigation=""><span class="toc-text">六、实证研究的数据层级与资产定价评估规范</span></a></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE" data-stellar-navigation=""><span class="toc-text">参考文献</span></a></li></ol></div>
+  <div class="widget-footer"><a class="top ui-interactive" onclick="util.scrollTop()"><span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" d="M20.536 3.464C22 4.93 22 7.286 22 12s0 7.071-1.465 8.535C19.072 22 16.714 22 12 22s-7.071 0-8.536-1.465C2 19.072 2 16.714 2 12s0-7.071 1.464-8.536C4.93 2 7.286 2 12 2s7.071 0 8.535 1.464" opacity=".5"></path><path fill="currentColor" d="M9.53 12.03a.75.75 0 0 1-1.06-1.06l3-3a.75.75 0 0 1 1.06 0l3 3a.75.75 0 1 1-1.06 1.06L12 9.56z"></path><path fill="currentColor" d="M9.53 16.03a.75.75 0 0 1-1.06-1.06l3-3a.75.75 0 0 1 1.06 0l3 3a.75.75 0 1 1-1.06 1.06L12 13.56z"></path></svg></span><span>回到顶部</span></a></div>
+</widget>
+
+
+</div></div></div></div></aside>
+</div><button type="button" class="site-scrim" data-shell-action="dismiss-drawer" aria-label="Close navigation" tabindex="-1"></button><div data-stellar-runtime-region="" class="site-dock" role="group" aria-label="Layout panels">
+  <button type="button" class="site-dock__button site-dock__button--rightbar ui-interactive" aria-label="Open rightbar" aria-controls="rightbar-region" aria-expanded="false" data-shell-action="toggle-rightbar-drawer">
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6h11m-11 6h11m-11 6h11M4 6h1v4m-1 0h2m0 8H4c0-1 2-2 2-3s-1-1.5-2-1"></path></svg>
+  </button>
+  <button type="button" class="site-dock__button site-dock__button--leftbar ui-interactive" aria-label="Open leftbar" aria-controls="leftbar-region" aria-expanded="false" data-shell-action="toggle-leftbar-drawer">
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 11c0-3.771 0-5.657 1.172-6.828C4.343 3 6.229 3 10 3h4c3.771 0 5.657 0 6.828 1.172C22 5.343 22 7.229 22 11v2c0 3.771 0 5.657-1.172 6.828C19.657 21 17.771 21 14 21h-4c-3.771 0-5.657 0-6.828-1.172C2 18.657 2 16.771 2 13z"></path><path id="sep" stroke-linecap="round" d="M5.5 10h6m-5 4h4m4.5 7V3"></path></g></svg>
+  </button>
+</div>
+
+<dialog data-stellar-runtime-region="" class="search-dialog" id="site-search-dialog" aria-labelledby="site-search-title">
+  <div class="search-dialog__panel search-wrapper" id="site-search-wrapper" searching="false">
+    <div class="search-dialog__header">
+      <div class="search-form" role="search">
+        <span class="search-button" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Adapted from Google Material Icons by Material Design Authors - https://github.com/material-icons/material-icons/blob/master/LICENSE --><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3M3 13h3M3 18h8M16.83 13.83l3.76 3.76"></path><circle cx="14" cy="11" r="4"></circle></g></svg></span>
+        <input type="search" class="search-input" id="site-search-input" aria-labelledby="site-search-title" placeholder="搜索">
+      </div>
+      <button type="button" class="search-dialog__close" data-shell-action="close-search" aria-label="关闭搜索">×</button>
+    </div>
+    
+      <div class="search-dialog__scope" role="radiogroup" aria-labelledby="site-search-title" hidden="">
+        <label class="search-dialog__scope-option" data-search-scope-option="all">
+          <input class="ui-radio" type="radio" name="site-search-scope" value="all">
+          <span>全站</span>
+        </label>
+        <label class="search-dialog__scope-option" data-search-scope-option="blog" hidden="">
+          <input class="ui-radio" type="radio" name="site-search-scope" value="blog">
+          <span>博客</span>
+        </label>
+        <label class="search-dialog__scope-option" data-search-scope-option="current" hidden="">
+          <input class="ui-radio" type="radio" name="site-search-scope" value="current">
+          <span data-search-scope-current-label=""></span>
+        </label>
+      </div>
+    
+    <h2 class="search-dialog__title" id="site-search-title">站内搜索</h2>
+    <div class="search-result" id="site-search-result"></div>
+    <div class="search-no-result">没有找到内容！</div>
+  </div>
+</dialog>
+</div><div class="site-scripts">
+<script data-stellar-script="core" src="/js/stellar-icons.js?v=39c6ac17e854ffe2"></script>
+
+<script data-stellar-script="defines">
+  window.canonical = window.stellarClientData.canonical;
+  const ctx = window.stellarClientData.ctx;
+  window.canonical.param = {permalink: "http://janiszzz.github.io/2026/12/09/informed-trading-and-manipulation/", checklink: ctx.services.video.js};
+  ctx.date_suffix = {"just":"刚刚","min":"分钟前","hour":"小时前","day":"天前"};
+  if (ctx.search) Object.assign(ctx.search, {"more":"更多","no_more":"没有更多了"});
+  const def = window.stellarClientData.def;
+  window.ctx = ctx;
+  window.def = def;
+</script>
+
+
+<!-- core: 迁移期 DOM/资源兼容工具；Extension 注册与生命周期由 ESM runtime 所有 -->
+<script data-stellar-script="core" src="/js/utils.js?v=2.0.0"></script>
+<script data-stellar-script="core" src="/js/main.js?v=2.0.0" defer=""></script>
+<script data-stellar-script="core" defer="" src="/js/profile.js?v=2.0.0"></script>
+
+
+
+
+
+<script data-stellar-script="core" type="application/json" id="stellar-runtime-config">{"version":1,"root":"/","policy":{"cache":{"enabled":true,"defaultTtl":3600,"ttl":{"giscus":600,"waline":600,"artalk":600,"memos":600,"memos-user":86400,"sites":86400,"friends":86400,"friends_and_posts":86400,"siteinfo":86400},"maxEntries":200},"request":{"retries":2,"timeoutMs":5000,"idleTimeoutMs":3000,"maxCacheEntryBytes":204800},"features":{"codeCopyToastMs":2500},"providers":{"linkPrefetch":"flying_pages","lightbox":"fancybox","diagrams":"mermaid"}},"extensions":[{"id":"pin-slider","module":"/js/runtime/extensions/pin-slider.js","scope":"region","when":{"selector":".pin-slider"},"config":{}},{"id":"page-controls","module":"/js/runtime/extensions/page-controls.js","scope":"region","when":{"always":true},"config":{"highlight":"/js/search/highlight.js","tagtree":"/js/tagtree.js"}},{"id":"partial-navigation","module":"/js/runtime/extensions/partial-navigation.js","scope":"document","when":{"always":true},"config":{}},{"id":"search","module":"/js/runtime/extensions/search.js","scope":"document","when":{"selector":".search-input"},"config":{"provider":"local","options":{"scope":"all","includeContent":true,"cacheTtlSeconds":86400},"assets":{"client":null,"provider":"/js/search/local-search.js","shortcut":"/js/search/shortcut.js"}}},{"id":"hero-parallax","module":"/js/runtime/extensions/hero-parallax.js","scope":"region","when":{"selector":".wiki-hero"},"config":{}},{"id":"hero-effect","module":"/js/runtime/extensions/hero-effect.js","scope":"region","when":{"selector":"canvas[data-hero-effect]"},"config":{}},{"id":"lazy-loading","module":"/js/runtime/extensions/lazy-loading.js","scope":"document","when":{"always":true},"config":{"asset":"https://gcore.jsdelivr.net/npm/vanilla-lazyload@19.1/dist/lazyload.min.js"}},{"id":"deferred-icons","module":"/js/runtime/extensions/deferred-icons.js","scope":"region","when":{"selector":"svg.icon[data-icon]"},"config":{}},{"id":"dropdown","module":"/js/runtime/extensions/dropdown.js","scope":"region","when":{"selector":"details.dropdown"},"config":{}},{"id":"services","module":"/js/runtime/extensions/services.js","scope":"region","when":{"selector":"#artalk_container, #twikoo_container, #waline_container, .data-service, [class*='ds-'], a[cardlink], a[data-md-link][data-siteinfo-api], .site-card [data-siteinfo-api], .voice\u003eaudio, .video\u003evideo, .chat-file"},"config":{"marked":"https://gcore.jsdelivr.net/npm/marked@13.0/lib/marked.umd.min.js"}},{"id":"settings","module":"/js/runtime/extensions/settings.js","scope":"region","when":{"selector":".settings-page"},"config":{}},{"id":"link-prefetch","module":"/js/runtime/extensions/link-prefetch.js","scope":"document","when":{"always":true},"config":{"asset":"https://gcore.jsdelivr.net/npm/flying-pages@2/flying-pages.min.js"}},{"id":"lightbox","module":"/js/runtime/extensions/lightbox.js","scope":"region","when":{"selector":"[data-fancybox]:not(.error), .with-fancybox, .ds-memos, .timenode p\u003eimg"},"config":{"enabled":true,"selector":".timenode p\u003eimg","assets":{"localCss":"/css/plugins/fancybox.css","js":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js","css":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css"}}},{"id":"reveal","module":"/js/runtime/extensions/reveal.js","scope":"region","when":{"selector":".slide-up"},"config":{"enabled":true,"duration":800,"interval":200,"distance":8,"blur":4}},{"id":"mathjax","module":"/js/runtime/extensions/mathjax.js","scope":"region","when":{"selector":".has-jax, script[type^='math/tex']"},"config":{"options":{},"asset":"https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"}},{"id":"code-copy","module":"/js/runtime/extensions/code-copy.js","scope":"region","when":{"selector":".code"},"config":{"assets":{"js":"/js/plugins/copycode.js"},"messages":{"label":"复制","copied":"复制成功","denied":"未获得剪贴板权限","unsupported":"当前浏览器不支持剪贴板或页面不是 HTTPS"}}},{"id":"adaptive-text","module":"/js/runtime/extensions/adaptive-text.js","scope":"region","when":{"selector":"[data-text-adaptive]"},"config":{"assets":{"colorJs":"/js/color.js","js":"/js/plugins/adaptive-text.js"}}},{"id":"swiper","module":"/js/runtime/extensions/swiper.js","scope":"region","when":{"selector":"#swiper-api"},"config":{"assets":{"localCss":"/css/plugins/swiper.css","js":"https://unpkg.com/swiper@10.3/swiper-bundle.min.js","css":"https://unpkg.com/swiper@10.3/swiper-bundle.min.css"}}}]}</script>
+<script data-stellar-script="core" type="module" src="/js/runtime/index.js?v=2.0.0&amp;runtime=1"></script>
+
+
+<!-- inject -->
+
+
+<script data-stellar-script="core" defer="" src="/js/navigation-init.js?v=2.0.0"></script>
+</div>
+
+<script type="application/json" id="stellar-navigation-config">{"collection":"[\"post\",\"post\"]","url":"http://janiszzz.github.io/2026/12/09/informed-trading-and-manipulation/","signature":"d397d2f66e7bff68d64cfb0c973d452fb58aa7998d9217b2419e397ce3c838ec"}</script></body></html>

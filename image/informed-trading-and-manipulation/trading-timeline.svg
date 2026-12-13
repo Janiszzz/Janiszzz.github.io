@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="350" viewBox="0 0 1120 350" role="img" aria-labelledby="title desc">
+  <title id="title">A股持续买压策略的交易时间线</title>
+  <desc id="desc">t日收盘计算信号，t加一日早盘买入，t加二日起可以卖出，t加六日早盘计划退出。买入和计划卖出窗口之间相隔五个交易日。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10" fill="none" stroke="#5b6c7b" stroke-width="1.5"/></marker>
+  </defs>
+  <rect width="1120" height="350" rx="20" fill="#f4f7fa"/>
+  <g font-family="'Noto Sans CJK SC','Microsoft YaHei',sans-serif">
+    <text x="48" y="49" font-size="24" font-weight="700" fill="#1a3348">先观察，再成交，把收益算到实际退出</text>
+    <text x="48" y="78" font-size="15" fill="#526779">收盘后的信号用于下一交易日；每个批次独立计账</text>
+    <path d="M105 151 H1010" stroke="#5b6c7b" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+    <path d="M350 151 H910" stroke="#2a8879" stroke-width="6" fill="none"/>
+    <g fill="#fff" stroke-width="4">
+      <circle cx="140" cy="151" r="10" stroke="#526779"/>
+      <circle cx="350" cy="151" r="10" stroke="#2a8879"/>
+      <circle cx="575" cy="151" r="10" stroke="#2a8879"/>
+      <circle cx="910" cy="151" r="10" stroke="#2a8879"/>
+    </g>
+    <g text-anchor="middle" font-size="20" font-weight="700" fill="#1a3348">
+      <text x="140" y="125">t</text><text x="350" y="125">t+1</text><text x="575" y="125">t+2</text><text x="910" y="125">t+6</text>
+    </g>
+    <g text-anchor="middle" fill="#1a3348">
+      <text x="140" y="198" font-size="18" font-weight="700">收盘计算信号</text>
+      <text x="140" y="225" font-size="14">方向 · 持续性 · 操纵特征</text>
+      <text x="350" y="198" font-size="18" font-weight="700">分批买入</text>
+      <text x="350" y="225" font-size="14">9:35—9:45</text>
+      <text x="575" y="198" font-size="18" font-weight="700">最早可卖出</text>
+      <text x="575" y="225" font-size="14">收盘触发后，次日执行</text>
+      <text x="910" y="198" font-size="18" font-weight="700">计划退出</text>
+      <text x="910" y="225" font-size="14">9:35—9:45</text>
+    </g>
+    <rect x="254" y="269" width="750" height="43" rx="10" fill="#dfefeb"/>
+    <text x="629" y="296" text-anchor="middle" font-size="16" fill="#24695e">两个早盘窗口相隔五个交易日；价格、费用和未成交订单按实际记录</text>
+  </g>
+</svg>

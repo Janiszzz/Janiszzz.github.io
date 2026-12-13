@@ -1,0 +1,904 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="dark"><head>
+  
+  <meta charset="utf-8">
+  <meta name="hexo-theme" content="https://github.com/xaoxuu/hexo-theme-stellar/tree/2.0.0" theme-name="Stellar" theme-version="2.0.0">
+  
+  
+  <meta name="generator" content="Hexo 8.1.2">
+  <meta http-equiv="x-dns-prefetch-control" content="on">
+  
+  <meta name="renderer" content="webkit">
+  <meta name="force-rendering" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+  <meta name="HandheldFriendly" content="True">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000">
+  <meta name="theme-color" content="#f9fafb">
+  <title data-stellar-page-meta="">看错涨跌，为什么还能选股？A 股 CNN 价格趋势因子复现 - Janiszzz's Blog</title>
+  <script data-stellar-script="core">
+    (function () {
+      var key = 'stellar:v2:leftbar-state';
+      var fallback = "expanded";
+      try {
+        var value = localStorage.getItem(key);
+        document.documentElement.dataset.leftbarState = value === 'collapsed' || value === 'expanded' ? value : fallback;
+      } catch (error) {
+        document.documentElement.dataset.leftbarState = fallback;
+      }
+    })();
+  </script>
+
+  <meta name="description" content="从 90 次模型训练和 17 个完整样本外年度出发，检验价格图像能否预测涨跌、区分个股强弱，以及它比短期反转多看到了什么。" data-stellar-page-meta="">
+<meta property="og:type" content="article" data-stellar-page-meta="">
+<meta property="og:title" content="看错涨跌，为什么还能选股？A 股 CNN 价格趋势因子复现" data-stellar-page-meta="">
+<meta property="og:url" content="http://janiszzz.github.io/2026/12/12/betalens-cnn-trend/" data-stellar-page-meta="">
+<meta property="og:site_name" content="Janiszzz's Blog" data-stellar-page-meta="">
+<meta property="og:description" content="从 90 次模型训练和 17 个完整样本外年度出发，检验价格图像能否预测涨跌、区分个股强弱，以及它比短期反转多看到了什么。" data-stellar-page-meta="">
+<meta property="og:locale" content="zh_CN" data-stellar-page-meta="">
+<meta property="og:image" content="http://janiszzz.github.io/image/betalens-cnn-trend/11-conditional.png" data-stellar-page-meta="">
+<meta property="article:author" content="Janiszzz" data-stellar-page-meta="">
+<meta property="article:published_time" content="2026-12-12T10:00:00.000Z" data-stellar-page-meta="">
+<meta property="article:modified_time" content="2026-12-12T17:17:00.000Z" data-stellar-page-meta="">
+<meta property="article:tag" content="Betalens" data-stellar-page-meta="">
+<meta property="article:tag" content="CNN" data-stellar-page-meta="">
+<meta property="article:tag" content="价格趋势" data-stellar-page-meta="">
+<meta property="article:tag" content="因子复现" data-stellar-page-meta="">
+<meta property="article:tag" content="深度学习" data-stellar-page-meta="">
+<meta name="twitter:card" content="summary_large_image" data-stellar-page-meta="">
+<meta name="twitter:image" content="http://janiszzz.github.io/image/betalens-cnn-trend/11-conditional.png" data-stellar-page-meta=""><meta name="twitter:title" content="看错涨跌，为什么还能选股？A 股 CNN 价格趋势因子复现" data-stellar-page-meta="">
+  
+  
+  <meta name="keywords" content="Betalens,因子复现,深度学习,价格趋势,CNN" data-stellar-page-meta="">
+
+  <!-- feed -->
+  
+
+  <link rel="preload" href="/css/main.css?v=2.0.0" as="style">
+  <link rel="stylesheet" href="/css/main.css?v=2.0.0">
+  <style>:root{--text-loading:"正在加载";--text-loading-error:"加载失败，请稍后重试。"}</style>
+
+
+  
+
+  
+
+  <script type="application/ld+json" data-stellar-page-meta="">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Janiszzz","sameAs":[],"image":"https://avatars.githubusercontent.com/u/23077509?v=4"},"dateCreated":"2026-12-12T18:00:00+08:00","dateModified":"2026-12-13T01:17:00+08:00","datePublished":"2026-12-12T18:00:00+08:00","description":"2018 年，模型平均给出了 57.27% 的上涨概率，实际只有 37.49% 的样本上涨。可在同一个交易日里，它又能把跌得较少的股票排在前面。我们把过去涨幅接近的股票放在一起，看看一张价格图里还有多少选股信息。","headline":"看错涨跌，为什么还能选股？A 股 CNN 价格趋势因子复现","mainEntityOfPage":{"@type":"WebPage","@id":"http://janiszzz.github.io/2026/12/12/betalens-cnn-trend/"},"publisher":{"@type":"Organization","name":"Janiszzz","sameAs":[],"image":"https://avatars.githubusercontent.com/u/23077509?v=4","logo":{"@type":"ImageObject","url":"https://avatars.githubusercontent.com/u/23077509?v=4"}},"url":"http://janiszzz.github.io/2026/12/12/betalens-cnn-trend/","image":["/image/betalens-cnn-trend/11-conditional.png"],"keywords":"Betalens, 因子复现, 深度学习, 价格趋势, CNN","thumbnailUrl":"/image/betalens-cnn-trend/11-conditional.png"}</script>
+  
+
+  <link rel="stylesheet" href="/css/stellar-icons.css?v=7c185ad1a9a79674">
+  <link rel="preload" as="script" href="/js/stellar-icons.js?v=39c6ac17e854ffe2">
+  
+  
+</head>
+<body data-page-type="content" data-page-layout="post" data-article-style="tech"><div data-stellar-runtime-region="" id="site-cover" class="site-cover"></div><div class="site-shell" id="start" data-regions="leftbar rightbar"><div class="site-workspace">
+<aside data-stellar-runtime-region="" id="leftbar-region" class="site-region site-region--leftbar" data-region="leftbar" aria-label="Leftbar"><div class="site-region__surface ui-surface"><div class="site-region__decoration" aria-hidden="true"></div><div class="site-region__viewport"><header class="site-region__header site-region__zone site-region__zone--top">
+    <div class="widget-instance widget-instance--brand" data-widget-id="leftbar:fixed:brand" data-presentation="leftbar" data-leftbar-rail="">
+<header class="brand-header brand-header--regular brand-header--site"><div class="brand-wrap"><a class="brand-image brand-image--avatar" href="/"><img no-lazy="" src="https://avatars.githubusercontent.com/u/23077509?v=4" alt="" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;"></a><a class="brand-title" href="/"><div class="brand-name">Janiszzz's Blog</div><div class="brand-tagline cap">2026Ver. | 用产出对抗孤独。</div></a></div><div class="brand-search">
+
+<div class="ui-collection" data-layout="list" data-variant="nav" data-density="auto">
+  
+    
+<button class="ui-collection__item ui-interactive card-hover card-hover--spotlight search-trigger has-hover-surface" type="button" title="搜索" aria-label="搜索" data-shell-action="open-search" data-search-instance="leftbar-brand-search" data-search-domain="blog" data-search-domain-label="博客" data-search-domain-blog="true">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Adapted from Google Material Icons by Material Design Authors - https://github.com/material-icons/material-icons/blob/master/LICENSE --><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3M3 13h3M3 18h8M16.83 13.83l3.76 3.76"></path><circle cx="14" cy="11" r="4"></circle></g></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">搜索</span>
+      
+      
+    </span>
+  
+  <kbd class="search-shortcut" aria-hidden="true">⌘K</kbd>
+
+  
+</button>
+
+  
+</div>
+
+
+</div></header>
+</div>
+  </header>
+  <div class="site-region__body site-region__zone site-region__zone--body">
+    <div class="widget-instance widget-instance--menu" data-widget-id="leftbar:fixed:menu" data-presentation="leftbar" data-leftbar-rail="">
+
+
+<nav class="menu dis-select">
+<div class="ui-collection" data-layout="grid" data-variant="icon" data-density="auto" style="--ui-columns:4">
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-active is-themed" href="/" title="博客" aria-current="page" style="--item-theme:#4db6ac;" aria-label="博客">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M5.87868 2.87868C5 3.75736 5 5.17157 5 8V16C5 18.8284 5 20.2426 5.87868 21.1213C6.75736 22 8.17157 22 11 22H13C15.8284 22 17.2426 22 18.1213 21.1213C19 20.2426 19 18.8284 19 16V8C19 5.17157 19 3.75736 18.1213 2.87868C17.2426 2 15.8284 2 13 2H11C8.17157 2 6.75736 2 5.87868 2.87868ZM8.25 17C8.25 16.5858 8.58579 16.25 9 16.25H12C12.4142 16.25 12.75 16.5858 12.75 17C12.75 17.4142 12.4142 17.75 12 17.75H9C8.58579 17.75 8.25 17.4142 8.25 17ZM9 12.25C8.58579 12.25 8.25 12.5858 8.25 13C8.25 13.4142 8.58579 13.75 9 13.75H15C15.4142 13.75 15.75 13.4142 15.75 13C15.75 12.5858 15.4142 12.25 15 12.25H9ZM8.25 9C8.25 8.58579 8.58579 8.25 9 8.25H15C15.4142 8.25 15.75 8.58579 15.75 9C15.75 9.41421 15.4142 9.75 15 9.75H9C8.58579 9.75 8.25 9.41421 8.25 9Z" clip-rule="evenodd"></path><path d="M5.23525 4.05811C5 4.94139 5 6.17689 5 7.99985V15.9999C5 17.8229 5 19.0584 5.23527 19.9417L5 19.9238C4.02491 19.8279 3.36857 19.6111 2.87868 19.1212C2 18.2425 2 16.8283 2 13.9999V9.99991C2 7.17148 2 5.75726 2.87868 4.87859C3.36857 4.3887 4.02491 4.17194 5 4.07602L5.23525 4.05811Z" opacity=".5"></path><path d="M18.7646 19.9417C18.9999 19.0584 18.9999 17.8229 18.9999 15.9999V7.99985C18.9999 6.17689 18.9999 4.94139 18.7647 4.05811L18.9999 4.07602C19.975 4.17194 20.6314 4.3887 21.1212 4.87859C21.9999 5.75726 21.9999 7.17148 21.9999 9.99991V13.9999C21.9999 16.8283 21.9999 18.2425 21.1212 19.1212C20.6314 19.6111 19.975 19.8279 18.9999 19.9238L18.7646 19.9417Z" opacity=".5"></path></g></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">博客</span>
+      
+      
+    </span>
+  
+  
+  <span class="ui-collection__indicator"></span>
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-themed" href="/wiki/betalens/" title="教程" style="--item-theme:#7e57c2;" aria-label="教程">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="currentColor"><path d="M12 20.0283V18H8L8 20.0283C8 20.3054 8 20.444 8.09485 20.5C8.18971 20.556 8.31943 20.494 8.57888 20.3701L9.82112 19.7766C9.9089 19.7347 9.95279 19.7138 10 19.7138C10.0472 19.7138 10.0911 19.7347 10.1789 19.7767L11.4211 20.3701C11.6806 20.494 11.8103 20.556 11.9051 20.5C12 20.444 12 20.3054 12 20.0283Z" opacity=".5"></path><path d="M8 18H7.42598C6.34236 18 5.96352 18.0057 5.67321 18.0681C5.15982 18.1785 4.71351 18.4151 4.38811 18.7347C4.27837 18.8425 4.22351 18.8964 4.09696 19.2397C3.97041 19.5831 3.99045 19.7288 4.03053 20.02C4.03761 20.0714 4.04522 20.1216 4.05343 20.1706C4.16271 20.8228 4.36259 21.1682 4.66916 21.4142C4.97573 21.6602 5.40616 21.8206 6.21896 21.9083C7.05566 21.9986 8.1646 22 9.75461 22H14.1854C15.7754 22 16.8844 21.9986 17.7211 21.9083C18.5339 21.8206 18.9643 21.6602 19.2709 21.4142C19.5774 21.1682 19.7773 20.8228 19.8866 20.1706C19.9784 19.6228 19.9965 18.9296 20 18H12V20.0283C12 20.3054 12 20.444 11.9051 20.5C11.8103 20.556 11.6806 20.494 11.4211 20.3701L10.1789 19.7767C10.0911 19.7347 10.0472 19.7138 10 19.7138C9.95279 19.7138 9.9089 19.7347 9.82112 19.7766L8.57888 20.3701C8.31943 20.494 8.18971 20.556 8.09485 20.5C8 20.444 8 20.3054 8 20.0283V18Z"></path><path d="M4.72718 2.73332C5.03258 2.42535 5.46135 2.22456 6.27103 2.11478C7.10452 2.00177 8.2092 2 9.7931 2H14.2069C15.7908 2 16.8955 2.00177 17.729 2.11478C18.5387 2.22456 18.9674 2.42535 19.2728 2.73332C19.5782 3.0413 19.7773 3.47368 19.8862 4.2902C19.9982 5.13073 20 6.24474 20 7.84202L20 18H7.42598C6.34236 18 5.96352 18.0057 5.67321 18.0681C5.15982 18.1785 4.71351 18.4151 4.38811 18.7347C4.27837 18.8425 4.22351 18.8964 4.09696 19.2397C4.02435 19.4367 4 19.5687 4 19.7003V7.84202C4 6.24474 4.00176 5.13073 4.11382 4.2902C4.22268 3.47368 4.42179 3.0413 4.72718 2.73332Z" opacity=".5"></path><path d="M7.25 7C7.25 6.58579 7.58579 6.25 8 6.25H16C16.4142 6.25 16.75 6.58579 16.75 7C16.75 7.41421 16.4142 7.75 16 7.75H8C7.58579 7.75 7.25 7.41421 7.25 7Z"></path><path d="M8 9.75C7.58579 9.75 7.25 10.0858 7.25 10.5C7.25 10.9142 7.58579 11.25 8 11.25H13C13.4142 11.25 13.75 10.9142 13.75 10.5C13.75 10.0858 13.4142 9.75 13 9.75H8Z"></path></g></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">教程</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-themed" href="/about/" title="关于" style="--item-theme:#81c784;" aria-label="关于">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="currentColor"><path d="M20 12C20 16.4183 16.4183 20 12 20C7.58172 20 4 16.4183 4 12C4 7.58172 7.58172 4 12 4C16.4183 4 20 7.58172 20 12Z" opacity=".5"></path><path d="M17.7124 5.45331C18.7593 5.25995 19.7184 5.19444 20.5094 5.30066C21.2797 5.40411 22.0451 5.69443 22.4649 6.36546C22.9112 7.07875 22.7767 7.90702 22.4527 8.62306C22.1234 9.35067 21.5345 10.1218 20.7806 10.8912C19.2652 12.4379 16.9446 14.1173 14.1835 15.5883C11.4214 17.0599 8.68924 18.0721 6.49015 18.5079C5.39463 18.7249 4.39197 18.807 3.56745 18.709C2.76731 18.614 1.96779 18.3262 1.53503 17.6345C1.06423 16.882 1.23859 16.0043 1.60462 15.2551C1.97963 14.4875 2.63744 13.6693 3.47686 12.8522L4 12.4165C4 12.6349 4.08336 13.1257 4.16811 13.5624C4.21263 13.7918 4.25753 14.0062 4.29093 14.1584C3.6391 14.8237 3.19304 15.421 2.95236 15.9136C2.67513 16.481 2.74418 16.7391 2.80665 16.8389C2.87948 16.9553 3.1117 17.1443 3.74441 17.2195C4.35275 17.2918 5.18406 17.2375 6.1986 17.0365C8.21962 16.636 10.8118 15.685 13.4782 14.2644C16.1457 12.8433 18.3298 11.2493 19.7092 9.84143C20.4027 9.13359 20.8587 8.50726 21.0861 8.00467C21.3187 7.4905 21.2526 7.25586 21.1933 7.16105C21.1231 7.04882 20.9042 6.86715 20.3097 6.78731C19.7683 6.7146 19.0378 6.74602 18.1466 6.89948L16.8697 5.65597C17.2085 5.55454 17.5278 5.48526 17.7124 5.45331Z"></path></g></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">关于</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-themed" href="/album/" title="相册" style="--item-theme:#ef9a9a;" aria-label="相册">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="currentColor"><path d="M13.6288 20.4718L13.0867 21.3877C12.6035 22.204 11.3965 22.204 10.9133 21.3877L10.3712 20.4718C9.95073 19.7614 9.74049 19.4063 9.40279 19.2098C9.06509 19.0134 8.63992 19.0061 7.78958 18.9915C6.53422 18.9698 5.74689 18.8929 5.08658 18.6194C3.86144 18.1119 2.88807 17.1386 2.3806 15.9134C2 14.9946 2 13.8297 2 11.5V10.5C2 7.22657 2 5.58985 2.7368 4.38751C3.14908 3.71473 3.71473 3.14908 4.38751 2.7368C5.58985 2 7.22657 2 10.5 2H13.5C16.7734 2 18.4101 2 19.6125 2.7368C20.2853 3.14908 20.8509 3.71473 21.2632 4.38751C22 5.58985 22 7.22657 22 10.5V11.5C22 13.8297 22 14.9946 21.6194 15.9134C21.1119 17.1386 20.1386 18.1119 18.9134 18.6194C18.2531 18.8929 17.4658 18.9698 16.2104 18.9915C15.36 19.0061 14.9349 19.0134 14.5972 19.2098C14.2595 19.4062 14.0492 19.7614 13.6288 20.4718Z" opacity=".5"></path><path d="M10.9901 14.3082C9.6633 13.3304 7.5 11.4674 7.5 9.71476C7.5 7.03759 9.97507 6.03807 12 8.10615C14.0249 6.03807 16.5 7.03759 16.5 9.71475C16.5 11.4674 14.3367 13.3304 13.0099 14.3082C12.5558 14.643 12.3287 14.8103 12 14.8103C11.6713 14.8103 11.4442 14.643 10.9901 14.3082Z"></path></g></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">相册</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+</div>
+
+</nav>
+
+</div>
+    <div class="widgets widget-stack widget-stack--leftbar widget-stack--body"><div class="widget-instance widget-instance--recent" data-widget-id="leftbar:1:recent" data-presentation="leftbar">
+
+<widget class="widget-wrapper slide-up recent-widget">
+  
+    <div class="widget-header dis-select">
+      <span class="name">最近更新</span>
+      
+    </div>
+  
+  <div class="widget-body"><div class="ui-collection" data-layout="list" data-variant="nav" data-density="compact">
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/12/09/market-state-sharpe-rules/" title="同一道门槛，为什么帮了双均线，却拖累了动量？" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">同</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">同一道门槛，为什么帮了双均线，却拖累了动量？</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/12/09/analyst-attention-and-earnings/" title="分析师预测的两重信息：盈利修正与机构关注" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">分</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">分析师预测的两重信息：盈利修正与机构关注</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/12/12/betalens-cnn-trend/" title="看错涨跌，为什么还能选股？A 股 CNN 价格趋势因子复现" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">看</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">看错涨跌，为什么还能选股？A 股 CNN 价格趋势因子复现</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/12/09/informed-trading-and-manipulation/" title="订单流中的信息、流动性与收益预测：市场微观结构与实证资产定价文献综述" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">订</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">订单流中的信息、流动性与收益预测：市场微观结构与实证资产定价文献综述</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/10/26/market-tail-risk-review/" title="市场尾部风险综述：从极端损失的度量到风险溢价与组合管理" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">市</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">市场尾部风险综述：从极端损失的度量到风险溢价与组合管理</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/10/11/%E6%96%87%E7%8C%AE%E7%BB%BC%E8%BF%B0-%E6%8B%A9%E6%97%B6%E7%AD%96%E7%95%A5%E6%95%88%E6%9E%9C%E8%AF%84%E4%BB%B7%E4%BD%93%E7%B3%BB/" title="从高 Sharpe 到可信择时：量化金融择时策略的效果评价体系" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">从</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">从高 Sharpe 到可信择时：量化金融择时策略的效果评价体系</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/08/30/Alpha12%E5%8F%82%E6%95%B0%E6%8C%96%E6%8E%98%E5%88%86%E6%9E%90-%E9%87%8F%E4%BB%B7%E8%83%8C%E7%A6%BB%E5%9B%A0%E5%AD%90%E7%9A%84%E5%8F%82%E6%95%B0%E6%95%8F%E6%84%9F%E6%80%A7%E7%A0%94%E7%A9%B6/" title="Alpha12参数挖掘分析：量价背离因子的参数敏感性研究" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">A</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">Alpha12参数挖掘分析：量价背离因子的参数敏感性研究</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2021/06/15/%E8%A5%BF%E6%96%B9%E7%BB%8F%E6%B5%8E%E6%80%9D%E6%83%B3%E5%8F%B2%E7%AC%94%E8%AE%B0/" title="西方经济思想史笔记" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">西</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">西方经济思想史笔记</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2021/02/09/%E7%BB%8F%E6%B5%8E%E5%AD%A6%E8%A7%86%E8%A7%92%E4%B8%8B%E7%9A%84%E7%8A%AF%E7%BD%AA%E8%A1%8C%E4%B8%BA/" title="经济学视角下的犯罪行为" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">经</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">经济学视角下的犯罪行为</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2021/02/09/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E7%9A%84%E5%87%BA%E7%8E%B0%E6%B6%88%E9%99%A4%E5%89%A5%E5%89%8A%E4%BA%86%E5%90%97%EF%BC%9F/" title="人工智能的出现消除剥削了吗？" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">人</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">人工智能的出现消除剥削了吗？</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+</div></div>
+  
+</widget>
+
+
+</div></div>
+  </div>
+  <footer class="site-region__footer">
+    
+    <div class="site-region__system ui-collection" data-layout="inline" data-variant="nav" data-density="compact">
+      <div class="site-region__settings"><div class="widget-instance widget-instance--settings" data-widget-id="leftbar:fixed:settings" data-presentation="leftbar" data-leftbar-rail="">
+<a class="settings-widget ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/settings/" data-profile-provider="" data-profile-identity-enabled="false" data-profile-fallback-avatar="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/avatar/round/3442075.svg" data-settings-placement="leftbar" data-settings-label="设置" aria-label="设置" title="设置">
+  <span class="settings-widget__avatar" aria-hidden="true">
+    <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M12.4277 2C11.3139 2 10.2995 2.6007 8.27081 3.80211L7.58466 4.20846C5.55594 5.40987 4.54158 6.01057 3.98466 7C3.42773 7.98943 3.42773 9.19084 3.42773 11.5937V12.4063C3.42773 14.8092 3.42773 16.0106 3.98466 17C4.54158 17.9894 5.55594 18.5901 7.58466 19.7915L8.27081 20.1979C10.2995 21.3993 11.3139 22 12.4277 22C13.5416 22 14.5559 21.3993 16.5847 20.1979L17.2708 19.7915C19.2995 18.5901 20.3139 17.9894 20.8708 17C21.4277 16.0106 21.4277 14.8092 21.4277 12.4063V11.5937C21.4277 9.19084 21.4277 7.98943 20.8708 7C20.3139 6.01057 19.2995 5.40987 17.2708 4.20846L16.5847 3.80211C14.5559 2.6007 13.5416 2 12.4277 2Z" clip-rule="evenodd" opacity=".5"></path><path d="M12.4277 8.25C10.3567 8.25 8.67773 9.92893 8.67773 12C8.67773 14.0711 10.3567 15.75 12.4277 15.75C14.4988 15.75 16.1777 14.0711 16.1777 12C16.1777 9.92893 14.4988 8.25 12.4277 8.25Z"></path></g></svg></span>
+  </span>
+  <span class="settings-widget__name ui-collection__title">设置</span>
+</a>
+</div></div>
+      <button type="button" class="leftbar-state-toggle ui-collection__item ui-interactive card-hover card-hover--spotlight is-icon-only" aria-label="Collapse leftbar" aria-expanded="true" data-shell-action="toggle-leftbar"><span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M3.172 4.172C2 5.343 2 7.229 2 11v2c0 3.771 0 5.657 1.172 6.828S6.229 21 10 21h5V3h-5C6.229 3 4.343 3 3.172 4.172" clip-rule="evenodd" opacity=".5"></path><path fill="currentColor" d="M5.5 9.25a.75.75 0 0 0 0 1.5h6a.75.75 0 0 0 0-1.5zm1 4a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 0-1.5zM22 13v-2c0-3.771 0-5.657-1.172-6.828c-.974-.975-3.192-1.139-5.828-1.166v17.988c2.636-.027 4.854-.191 5.828-1.166C22 18.657 22 16.771 22 13"></path></svg></span></button>
+    </div>
+  </footer></div></div></aside>
+<main data-stellar-runtime-region="" class="site-main" id="main">
+
+
+<div class="article-banner-wrap slide-up"><div class="article banner top" style="--bg-url:url('/image/betalens-cnn-trend/11-conditional.png')"><img class="lazy bg" data-src="/image/betalens-cnn-trend/11-conditional.png" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="2251" height="886" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[178.6022,19.0512,76.833,1]}" data-stellar-image-source="/image/betalens-cnn-trend/11-conditional.png">
+  <div class="content" data-text-adaptive="split">
+    <div class="banner-mask banner-mask-top" aria-hidden="true"></div><div class="banner-mask banner-mask-bottom" aria-hidden="true"></div>
+    <div class="top bread-nav footnote"><div class="top-row"><div class="left" id="breadcrumb"><a class="cap breadcrumb" href="/">主页</a>
+<span class="sep"></span><a class="cap breadcrumb" href="/">文章</a><span class="sep"></span><a class="cap breadcrumb-link" href="/categories/%E9%87%8F%E5%8C%96%E7%A0%94%E7%A9%B6/">量化研究</a>
+</div><div class="right"><span class="cap ai-label"><svg class="icon" viewBox="0 0 1 1" data-icon="default:shield-warning" aria-hidden="true"></svg>由 AI 生成</span></div></div><div class="meta-row">
+<div class="flex-row" id="post-meta"><span class="text created">发布于：<time datetime="2026-12-12T10:00:00.000Z">2026年12月12日</time></span><span class="sep updated"></span><span class="text updated">更新于：<time datetime="2026-12-12T17:17:00.000Z">2026年12月13日</time></span></div>
+</div></div>
+    
+    <div class="bottom only-title">
+      
+      <div class="text-area">
+        <h1 class="text title"><span>看错涨跌，为什么还能选股？A 股 CNN 价格趋势因子复现</span></h1>
+        
+      </div>
+    </div>
+    
+  </div>
+  </div></div>
+<article class="md-text content slide-up"><div class="has-jax" data-mathjax-marker="" hidden="" aria-hidden="true"></div>
+
+<p>2018 年，如果把这套模型给出的上涨概率逐一记下来，取个平均数，会得到 <strong>57.27%</strong>。等二十个交易日过去，再看每一笔预测对应的结果，真正上涨的只占 <strong>37.49%</strong>。以五成为界猜涨跌，模型的正确率只有 43.44%。</p>
+<p>有意思的是，把同一天的股票按模型给出的分数排个队，结果又有些不同。在这一年的调仓日，得分最低的一成股票，随后二十日平均跌了 2.80%；得分最高的一成，平均跌了 1.27%。两组都在亏钱，模型却挑出了相对抗跌的那一组。</p>
+<p>这两个结果可以同时成立。一位基金经理若想据此决定明天该持有多少股票，会很在意前一个错误。另一位必须保持股票仓位、只能在个股之间作选择的基金经理，可能更关心后一个差别。<strong>一套以预测上涨为训练目标的模型，最后究竟能替我们做哪一种判断？</strong></p>
+<!--more-->
+
+<p>这个问题来自我们对 Jingwen Jiang、Bryan Kelly 和 Dacheng Xiu 的论文 <a target="_blank" rel="noopener" href="https://doi.org/10.1111/jofi.13268" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>《(Re-)Imag(in)ing Price Trends》</a> 的复现。论文发表于 2023 年 12 月的《Journal of Finance》。作者把股票的量价历史画成图，训练卷积神经网络（CNN）从中识别与未来收益有关的形态。我们在 A 股上选取了其中一个月度规格，逐年训练，再把模型和两条简单的交易规则放在一起比较。</p>
+<p>开头的两组数字有意保留了各自的统计口径。前一组来自全年可评价的 782,526 个股票日，同一只股票可以出现很多次；后一组只在调仓日计算，且限于三个信号都能计算的股票，先求组内均值，再对日期等权平均。下文会回到这个区别。</p>
+<h2 id="一、同样涨了-10-，两张图能告诉我们什么"><a href="#一、同样涨了-10-，两张图能告诉我们什么" class="headerlink" title="一、同样涨了 10%，两张图能告诉我们什么" data-stellar-navigation=""></a>一、同样涨了 10%，两张图能告诉我们什么</h2><p>假设两只股票上月都从 10 元涨到 11 元。甲在月初跳空上涨，随后三周交投清淡，价格守在 11 元附近；乙先涨到 13 元，最后几天放量回落到 11 元。只拿月初、月末两个价格做因子，甲和乙会得到完全相同的分数。</p>
+<p>两条路径却容得下很不同的市场解释。甲的跳空可能是新信息迅速进入价格，乙的冲高回落可能伴随头寸集中调整。也可能恰恰相反：甲缺乏后续买盘，乙的暂时卖压消退后反而容易反弹。图形本身不能告诉我们是哪一种情形。我们能检验的是，<strong>给定过去一个月已经涨了多少，保留月内的价格路径和成交量，能否进一步区分下个月的收益？</strong></p>
+<p>我们选用论文中的 I20/R20。前一个 20 表示图像覆盖过去 20 个交易日，后一个 20 表示预测随后 20 个交易日。两段都约为一个交易月，便于与短期反转直接对照。若一条只需两个收盘价的规则也能得到相似结果，就有必要算清楚，多读一整张图究竟多得到了什么。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/betalens-cnn-trend/01-input-images.png" alt="四只股票的真实二值输入图，价格位于上方，成交量位于下方" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1710" height="894" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[47.5751,1.5109,64.6003,1]}" data-stellar-image-source="/image/betalens-cnn-trend/01-input-images.png"></p>
+<p><em>图 1　从 2025 年图像样本中等距抽取四张，未按未来收益筛选。图外的代码和日期仅供读者辨认，网络看不到这些文字。</em></p>
+<p>每张图高 64 像素、宽 60 像素。一天占三列：中间一笔从最低价画到最高价，左右两笔分别标出开盘价与收盘价。上方还画有 20 日移动均线，下方的竖线表示成交量。读最左边那一天的均线，还要再往前取 19 天，因此一张完整的二十日图已经用到了 <strong>39 个交易日</strong>的历史。</p>
+<p>这种画法相当于事先替模型决定了哪些差异值得保留。价格和成交量各自在单张图内缩放。网络容易看到“收盘价接近当日最低价”“成交量相对前几天放大”这样的相对变化，却读不出股票卖 10 元还是 100 元，也不能据柱高判断这只股票能容纳多少资金。两段波动幅度相差很大的走势，缩放后甚至可能相像。图像给了模型比较形状的便利，也拿走了一部分风险信息。</p>
+<h3 id="哪些股票有资格进入这张图"><a href="#哪些股票有资格进入这张图" class="headerlink" title="哪些股票有资格进入这张图" data-stellar-navigation=""></a>哪些股票有资格进入这张图</h3><p>本地行情从 2005 年开始，止于 2026 年 11 月 6 日。我们在每个历史日期重新判断哪些股票可以入选，保留后来退市公司的早期记录。若从今天仍在上市的股票倒推，恰恰容易漏掉长期下跌后离开市场的公司，而这些股票最可能被短期反转信号选中。</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>数据选择</th>
+<th>希望避免的误判</th>
+<th>这次处理的代价</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>用复权价格画图、计算收益</td>
+<td>除权形成的机械落差被误认成抛售</td>
+<td>成交时仍要区分历史交易价格与复权序列</td>
+</tr>
+<tr>
+<td>剔除上市不足 60 个交易日的股票</td>
+<td>新股初期的价格发现主导短窗口形态</td>
+<td>结论不涵盖上市初期的交易机会</td>
+</tr>
+<tr>
+<td>按当日状态剔除 ST、停牌及状态不明的证券</td>
+<td>把无法正常交易的报价当作可买入信号</td>
+<td>压力时期，可供比较的股票会迅速减少</td>
+</tr>
+<tr>
+<td>图中缺失日留白，未来收益缺失时不补零</td>
+<td>凭空制造横盘形态，或把未知损益当作保本</td>
+<td>未来缺失若集中在困境公司，评价仍可能偏乐观</td>
+</tr>
+</tbody></table></div>
+<p>在约 1,622 万条历史行情记录中，约 1,519 万条通过当日资格筛选。其中仅 ST 和上市未满 60 个交易日，按首个剔除原因计，就分别涉及约 57.2 万和 26.1 万条。再考虑预热和训练所需的年份，最终得到约 <strong>1,404 万条样本外评分</strong>。相邻两天的图像共享十九天，未来收益也共享十九天。这个数字反映覆盖面，远不能当作独立试验次数。</p>
+<h2 id="二、把收益变成涨跌，模型学会了什么"><a href="#二、把收益变成涨跌，模型学会了什么" class="headerlink" title="二、把收益变成涨跌，模型学会了什么" data-stellar-navigation=""></a>二、把收益变成涨跌，模型学会了什么</h2><p>个股偶尔一个月涨一倍。在平方误差下，这一笔对拟合的影响可能抵得上许多普通月份。我们沿用原论文的做法，只问二十日复权收盘收益是否为正：</p>
+$$
+y_{i,t}=\mathbf{1}\left\{P^{\mathrm{adj}}_{i,t+20}/P^{\mathrm{adj}}_{i,t}-1&gt;0\right\}.
+$$
+
+<p>上涨 1% 和上涨 100% 都记为 1，持平或下跌记为 0。极端涨幅失去了额外的权重，代价是模型也失去了直接学习盈亏幅度的机会。假设一只股票有六成机会赚 2%，四成机会亏 5%，它的期望收益仍为负的 0.8%。因此，从上涨概率推到预期收益，需要多问一句：<strong>高分股票赢的时候赚多少，输的时候又亏多少？</strong></p>
+<p>网络用三个卷积块逐步组合这些像素。最初的卷积核宽三列，恰好与一天的图像宽度相同；卷积核逐列滑动，也会跨过相邻日期的边界。池化只沿价格方向压缩，保留横轴上的先后次序。三个卷积块分别有 64、128、256 个通道，最后输出上涨和非上涨两个类别的分数。我们对每个年份用五次独立初始化分别训练，再将五个上涨概率等权平均，让某一次初始化少左右最终排序。</p>
+<h3 id="训练时，最难划清的是年末那二十天"><a href="#训练时，最难划清的是年末那二十天" class="headerlink" title="训练时，最难划清的是年末那二十天" data-stellar-navigation=""></a>训练时，最难划清的是年末那二十天</h3><p>原论文的美股主实验在 1993 至 2000 年间随机划分训练与验证样本，随后固定模型，测试至 2019 年。我们的 A 股实验每年向前滚动一次，用三年训练、随后一年验证，再预测下一年。第一轮用 2005 至 2007 年训练、2008 年验证、2009 年测试。最后一轮用 2022 至 2024 年训练、2025 年验证、2026 年测试。这样能让近期市场参与者和交易习惯的变化进入模型，但三年窗口也更容易被某一轮行情左右。</p>
+<p>以最后一轮为例，2024 年 12 月中旬的图像在当年已经画得出来，标签却要等到 2025 年 1 月才知道。把它留在训练集，就等于拿验证期的收益帮模型做了练习。我们按标签结束日和可得时间剔除越界样本，验证期末也作同样处理。跨年用下一交易日所属年份选择模型，像素标准化只使用当轮训练样本。</p>
+<p>这种切分有助于看清市场环境变化的影响。最后一轮约 341 万个训练样本中，<strong>46.09%</strong> 的标签为上涨；到约 114 万个验证样本中，这个比例升至 <strong>56.99%</strong>。即使一家公司自身的形态没有变化，市场普遍上涨也会把更多股票推过零收益这条线。只靠近期样本学到的上涨频率，很容易在下一年失准。</p>
+<h3 id="训练损失还在降，为什么已经该停了"><a href="#训练损失还在降，为什么已经该停了" class="headerlink" title="训练损失还在降，为什么已经该停了" data-stellar-navigation=""></a>训练损失还在降，为什么已经该停了</h3><p>模型用交叉熵衡量概率预测的好坏。对一只最终上涨的股票，报 80% 的损失是 $-\log(0.8)$，约为 0.223；报 20% 则是 $-\log(0.2)$，约为 1.609。报得越坚决，判断错误时付出的代价越大。把所有股票都报成 50%，每笔损失恰好是 $\log 2\approx0.6931$，给了我们一把可以直接比较的尺子。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/betalens-cnn-trend/09-validation.png" alt="90 个模型的最佳训练轮次及一组训练和验证损失曲线" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="2182" height="766" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[160.6395,9.7369,89.801,1]}" data-stellar-image-source="/image/betalens-cnn-trend/09-validation.png"></p>
+<p><em>图 2　左图记录验证损失最低的轮次。右图为预测 2026 年的第一个模型，验证数据来自 2025 年。横向虚线表示始终报 50% 的交叉熵。</em></p>
+<p>90 次训练中，26 次在第一轮、29 次在第二轮就达到了最低验证损失。换句话说，<strong>超过六成模型的最佳权重出现在前两轮</strong>。实际训练轮数的中位数却是四轮，因为我们还要再等两轮，确认验证损失没有继续改善。</p>
+<p>图 2 右侧的例子很典型。第三轮验证损失降到 0.6921，第四轮升至约 0.732，第五轮又降到 0.6958，仍未回到第三轮。与此同时，训练损失一直降到 0.6609。若只看训练曲线，最后一轮理应胜出；依据 2025 年的验证结果，我们保留第三轮。五次初始化里，另外四个模型各自最好的验证损失也都没有低于 0.6931。</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>90 个模型等权平均</th>
+<th align="right">第一轮</th>
+<th align="right">验证损失最低时</th>
+<th align="right">停止训练时</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>训练交叉熵</td>
+<td align="right">0.8318</td>
+<td align="right">0.7271</td>
+<td align="right">0.6643</td>
+</tr>
+<tr>
+<td>验证交叉熵</td>
+<td align="right">0.7256</td>
+<td align="right">0.7049</td>
+<td align="right">0.7302</td>
+</tr>
+</tbody></table></div>
+<p>即便允许事后从验证期选取最好的轮次，平均损失仍高于恒报五成。早停可以减少继续拟合带来的损失，未能解决跨年概率偏移。更严格的一关，是把五个模型的概率合在一起，看看它们对从未参与选轮次的年份究竟预测得怎样。</p>
+<h3 id="最后拿去选股的模型，误差有多大"><a href="#最后拿去选股的模型，误差有多大" class="headerlink" title="最后拿去选股的模型，误差有多大" data-stellar-navigation=""></a>最后拿去选股的模型，误差有多大</h3><p>上表的 0.7049 是单个模型用来挑选权重的验证成绩。真正选股时，每只股票只有一个分数：先把当年五个入选模型的上涨概率取平均，再用这个平均概率计算损失。由于对数是非线性的，先算五份损失再平均，回答的是另一个问题。</p>
+<p>2009 至 2025 年，剔除尚无结果的记录后，共有 <strong>12,816,679</strong> 个股票日，每条预测权重相同。以 50% 为涨跌分界，集成模型猜对了 <strong>51.67%</strong>，猜错了 <strong>48.33%</strong>。样本中实际上涨的比例是 49.54%，即使一律猜不涨，也能猜对 50.46%。模型在方向上只多猜对约 1.21 个百分点。</p>
+<p>概率报得好不好，还要把猜错时的信心算进去。下表的第一条基准每天都报五成；第二条稍微积极一些，每年年初把该轮三年训练样本里已经揭晓的上涨比例算出来，全年对每只股票都报这个数。两条规则都用不到测试年的答案。</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>对同一批股票日怎样预测上涨概率</th>
+<th align="right">平均交叉熵，越小越好</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>始终报 50%</td>
+<td align="right">0.6931</td>
+</tr>
+<tr>
+<td>沿用本轮训练集的上涨比例</td>
+<td align="right">0.7024</td>
+</tr>
+<tr>
+<td>五个 CNN 的平均概率，实际使用</td>
+<td align="right"><strong>0.7071</strong></td>
+</tr>
+<tr>
+<td>把集成概率向 50% 收回一半，事后对照</td>
+<td align="right">0.6942</td>
+</tr>
+</tbody></table></div>
+<p><strong>0.7071 比恒报五成的损失高了 2.01%，也输给了沿用历史频率的规则。</strong> 交叉熵没有 0.6931 这个上限。假如一只股票最后下跌，模型却报了 99% 的上涨概率，单这一笔损失就有 4.605。多猜对几次把握不大的涨跌，未必抵得过一次很有把握的误判。</p>
+<p>最后一行只做了一件事：把 80% 改成 65%，把 40% 改成 45%，每个分数与五成的距离都减半。没有一只股票跨过五成，任意两只股票也没有交换名次。<strong>方向错误率仍是 48.33%，选股名单完全相同，交叉熵却降到了 0.6942。</strong> 原先偏离五成的幅度，在这段样本中付出了代价。收回一半只是为了看清这一点，回测仍用原始分数。</p>
+<h3 id="和识别普通图片的-CNN-相比呢"><a href="#和识别普通图片的-CNN-相比呢" class="headerlink" title="和识别普通图片的 CNN 相比呢" data-stellar-navigation=""></a>和识别普通图片的 CNN 相比呢</h3><p>同为二分类，辨认一张照片里是猫还是狗，和看一张价量图猜下个月涨不涨，都可以从 0.6931 出发。若要辨认 0 到 9 十个数字，平均分给每类的概率只有十分之一，起点就成了 $\ln 10\approx2.3026$。为此，最后一列都按 $1-L/\ln K$ 计算，其中 $L$ 是平均交叉熵，$K$ 是类别数。正数表示比给每类相同概率少损失了多少，负数表示反而更差。</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>任务与评价样本</th>
+<th align="right">错误率</th>
+<th align="right">交叉熵</th>
+<th align="right">相对均匀预测的损失降幅</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener" href="https://keras.io/examples/vision/image_classification_from_scratch/" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>猫狗照片二分类</a>，第 25 轮验证集</td>
+<td align="right">6.18%</td>
+<td align="right">0.1542</td>
+<td align="right">77.75%</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://keras.io/examples/vision/mnist_convnet/" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>MNIST 手写数字十分类</a>，测试集</td>
+<td align="right">0.81%</td>
+<td align="right">0.0250</td>
+<td align="right">98.91%</td>
+</tr>
+<tr>
+<td>A 股未来二十日涨跌，逐年样本外</td>
+<td align="right">48.33%</td>
+<td align="right">0.7071</td>
+<td align="right">−2.01%</td>
+</tr>
+</tbody></table></div>
+<p>前两行取自 Keras 官方示例的公开运行记录，给出两个具体参照。它们的训练规模、网络和评价集都不同，不能据此给所有 CNN 划一条及格线。照片拍下时，猫狗的身份已经确定；收盘时，下一份业绩预告、下一轮赎回和明天的市场涨跌还没有发生。即便图像能让两只股票的真实上涨概率分别达到 52% 和 48%，知道这两个概率的人每次都选更可能的一边，长期也只能猜对约 52%。</p>
+<p>任务本身难，能解释为什么不该期待识别手写数字那样的准确率。至于本次模型给出的概率能否直接拿来决定仓位，还得看它在不同年份能否兑现。</p>
+<h2 id="三、模型报六成，究竟有几成会上涨"><a href="#三、模型报六成，究竟有几成会上涨" class="headerlink" title="三、模型报六成，究竟有几成会上涨" data-stellar-navigation=""></a>三、模型报六成，究竟有几成会上涨</h2><p>把预测概率在 60% 到 70% 之间的记录单独挑出来。2018 年有 242,386 条，平均预测概率为 64.24%，其中只有 <strong>38.72%</strong> 随后上涨。2025 年有 65,922 条，平均预测概率为 63.54%，实际上涨的却有 <strong>77.89%</strong>。两个年份的模型给出了相近的数字，兑现频率几乎相差一倍。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/betalens-cnn-trend/10-probability.png" alt="2018 年和 2025 年概率校准曲线与各年样本外交叉熵" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="2183" height="795" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[29.3914,25.0537,91.5612,1]}" data-stellar-image-source="/image/betalens-cnn-trend/10-probability.png"></p>
+<p><em>图 3　左图每隔 10 个百分点分箱，只显示至少有 1,000 个观测的箱。若概率校准良好，各点应靠近虚线。右图低于零代表当年的集成预测优于恒报五成。</em></p>
+<p>17 个完整年度中，只有 6 年的交叉熵低于恒报五成的基准。2018 年是 0.7502，2025 年降到了 0.6891。最新一轮模型在 2026 年截至 11 月 6 日已有结果的 955,520 条记录上，交叉熵为 0.6850，方向错误率为 43.79%。这一年尚未结束，单独列示。</p>
+<p>再看图 3 左侧，2018 年的曲线虽然大幅落在对角线下方，却大体向上倾斜。这就给开头的反差提供了一种解释。设某天两只股票的预期收益分别是 2% 和 4%，一场共同冲击使二者各损失 6 个百分点。它们都从上涨变成下跌，相对次序却丝毫未变。在真实市场中，个股对冲击的敏感度当然不同，但只要有足够强的共同成分，<strong>预测收益的正负，和预测股票的相对名次，就可能得到很不同的成绩单。</strong></p>
+<p>要检验后者，我们在同一天对股票打两次排名，一次按模型分数，一次按未来实际收益。两个名次序列的相关系数就是 Rank IC。先逐日算，再取时间平均，每一天各占一票。这样便不会因为后期上市公司增加，就让后期行情自动获得更大权重。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/betalens-cnn-trend/03-ic-and-size.png" alt="不同预测期限的 IC 及按流通市值分层的 Rank IC" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="2138" height="835" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[51.4921,4.0839,84.2129,1]}" data-stellar-image-source="/image/betalens-cnn-trend/03-ic-and-size.png"></p>
+<p><em>图 4　2009 至 2025 年，全合格股票池。左图比较同一个模型分数和不同期限收益的相关性；右图在每日流通市值三等分组内分别排名。</em></p>
+<p>同一个分数与未来 1 日、5 日、20 日收益的平均 Rank IC 分别为 <strong>0.0274、0.0417、0.0543</strong>。这与我们选取月度目标的出发点相符，但仅凭三个期限还不能确定最佳持有期。20 日 Rank IC 在 17 个完整年度中有 16 年为正，2010 年为 −0.0244；开头那个方向判断失准的 2018 年，反而有 0.0615。</p>
+<p>若这只是小盘股相对大盘股表现更好造成的，先按市值分组，信号理应明显削弱。结果小、中、大三组的 Rank IC 依次为 0.0597、0.0603 和 0.0392。大盘组较弱，但三个组内都还保留了正向关系。粗分三组并不能完全排除规模暴露，也没有控制行业和流动性。</p>
+<p>这里还有一个统计细节。今天和明天使用的未来二十日收益重叠十九天，4,130 个有效截面不能视作 4,130 次独立抽样。采用 19 阶 Bartlett 权重的 Newey–West 标准误后，完整年度平均 Rank IC 的 $t$ 值为 12.22。2026 年截至数据末端，只有 184 个截面有完整标签，均值为 0.0407，$t$ 值为 1.45。后一个估计仍有相当大的不确定性。</p>
+<h2 id="四、CNN-只是在买入上个月的输家吗"><a href="#四、CNN-只是在买入上个月的输家吗" class="headerlink" title="四、CNN 只是在买入上个月的输家吗" data-stellar-navigation=""></a>四、CNN 只是在买入上个月的输家吗</h2><h3 id="先给网络找一个只看两个价格的对手"><a href="#先给网络找一个只看两个价格的对手" class="headerlink" title="先给网络找一个只看两个价格的对手" data-stellar-navigation=""></a>先给网络找一个只看两个价格的对手</h3><p>假设甲过去二十日跌了 12%，乙涨了 8%。把这段收益取负，甲得 +12%，乙得 −8%。按分数从高到低买入，就会先买甲。这条规则叫作<strong>短期反转</strong>，它押注近期输家接下来会跑赢近期赢家。即使甲下个月跌 2%、乙跌 5%，这一次反转也排对了名次。</p>
+<p>为什么可能反转？基金为应付赎回而集中抛售时，愿意立即接手的资金有限，价格可能暂时偏低。待卖压消退，价格便有修复空间。可一家公司若因盈利前景恶化而下跌，原来的价格未必值得回去。两种情形的月度跌幅可以相同，这恰好给了图像模型一个发挥作用的机会。</p>
+<p>我们还保留了一个期限更长的参照，<strong>12–2 动量</strong>。它用复权收盘价计算 $P_{t-21}/P_{t-252}-1$，看约一年前至一个月前的累计涨幅，跳过最近一个月，以免把刚才那段反转混进来。动量偏爱较长期的赢家，一只股票完全可以过去一年很强、最近一个月很弱，同时得到两个高分。</p>
+<p>以下用 2009 至 2025 模型年度的 207 个调仓截面，每隔二十个交易日观察一次。当日只有 CNN、反转和动量都能计算的股票才进入<strong>共同股票池</strong>。这样三条规则面对同一份名单，CNN 也不能靠多选一批上市未满一年的股票占优。名单相同，仍然可能一家偏爱小盘股，另一家偏爱中期赢家。这个问题留给后面的回归。</p>
+<p>先看两个信号选股口味有多像。每期分别按 CNN 和反转分数排名，两个名次的相关系数平均为 <strong>0.164</strong>。这和上文的 Rank IC 不同，这里比较的是今天就知道的两份名单，尚未用到未来收益。CNN 确实有些偏爱近期输家，但两份名单差得很远。多出来的差别也可能只是噪声。</p>
+<h3 id="双重排序：上个月涨跌相近，CNN-高分股还能跑赢吗"><a href="#双重排序：上个月涨跌相近，CNN-高分股还能跑赢吗" class="headerlink" title="双重排序：上个月涨跌相近，CNN 高分股还能跑赢吗" data-stellar-navigation=""></a>双重排序：上个月涨跌相近，CNN 高分股还能跑赢吗</h3><p>先假设图像里所有有用的信息都来自过去二十日的累计涨跌。那么，在过去涨跌幅足够接近的股票中，CNN 得分再高一些，未来收益也不该有系统差别。我们用两次排队来逼近这个条件。</p>
+<ol>
+<li><strong>按过去收益分行。</strong> 假设当天有 1,000 只股票，先从跌得最多排到涨得最多，每 200 只分为一行。第一行是近期输家，最后一行是近期赢家。这里用的是过去收益本身，所以越往下，反转分数越低。</li>
+<li><strong>在每一行里按 CNN 分列。</strong> 把这 200 只股票按预测概率从低到高再分五份，每格 40 只。低分和高分只在本行内定义。同样报 55%，在一行可能排第一，在另一行可能只排到中游。</li>
+<li><strong>等二十个交易日，再填收益。</strong> 每格先算可观察股票的收盘到收盘等权收益，再把 207 个日期的格子等权平均。图中百分数是未来收益，既不是模型概率，也不是过去涨幅。</li>
+</ol>
+<p>实际股票数随日期变化，各组人数尽量相等，分数并列时按股票代码排序。先分组，再看未来收益能否观察到。586,026 条入组记录中有 579,289 条能用于计算收益，其余不补零。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/betalens-cnn-trend/11-conditional.png" alt="按过去收益与 CNN 得分进行五乘五双重排序，及每年组内高低分收益差" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="2251" height="886" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[178.6022,19.0512,76.833,1]}" data-stellar-image-source="/image/betalens-cnn-trend/11-conditional.png"></p>
+<p><em>图 5　先看左图，每行用最右格减最左格。右图把五行的差值等权平均，再按模型年度汇总。各行单独划分高低分，不能把同一列当成相同的绝对概率。</em></p>
+<p>先看第一行。近期输家中，低分股随后平均涨 1.54%，高分股涨 2.01%，相差 <strong>0.47 个百分点</strong>。五行从上到下分别相差 0.47、0.62、0.53、0.95 和 1.49 个百分点。五行平均，每二十日相差 <strong>0.81 个百分点</strong>。17 年中有 14 年为正，2010、2014 和 2024 年为负。</p>
+<p>只分五行，可能把跌 8% 和跌 25% 的股票放在一起，行内仍有反转可赚。把过去收益细分成二十行，每行仍按 CNN 分五列，平均差还有 <strong>0.79 个百分点</strong>。缩小比较范围后差值变化很小，说明只看上个月涨跌幅会漏掉一部分与后续收益有关的信息。</p>
+<h3 id="交互效应：同样挑高分股，在哪一行更有用"><a href="#交互效应：同样挑高分股，在哪一行更有用" class="headerlink" title="交互效应：同样挑高分股，在哪一行更有用" data-stellar-navigation=""></a>交互效应：同样挑高分股，在哪一行更有用</h3><p>假如每一行的高分股都恰好多赚 0.81 个百分点，CNN 就有选股价值，却没有表现出与过去涨幅的交互。所谓<strong>交互</strong>，指的是 CNN 高低分之间的收益差，随股票过去的表现而改变。</p>
+<p>再读图 5 最后一行。近期赢家中，低分股随后跌 0.38%，高分股涨 1.11%，相差 <strong>1.49 个百分点</strong>。把这一行的差减去第一行的差，得到 <strong>1.49 − 0.47 = 1.02 个百分点</strong>。这个数回答的是：从低分换到高分，在近期赢家里比在近期输家里多拉开多少收益差距。</p>
+<p>最容易读反的地方就在这里。赢家中的高分股平均涨 1.11%，仍低于输家中的高分股的 2.01%。最后一行拉得更开，主要因为它的低分端跌到了零以下。对已经持有近期强势股的经理，这提示他再检查一下哪些持仓值得保留。若据此把资金从近期输家整批转向赢家，图里的数字并不支持这个决定。</p>
+<h3 id="多因子回归：把规模和中期动量也考虑进来"><a href="#多因子回归：把规模和中期动量也考虑进来" class="headerlink" title="多因子回归：把规模和中期动量也考虑进来" data-stellar-navigation=""></a>多因子回归：把规模和中期动量也考虑进来</h3><p>还有一种解释。假如同样涨了 10% 的两只股票里，CNN 总给小公司更高的分，而这段时间恰好小公司跑赢大公司，图 5 也会出现正的高低分差。双重排序只把近期涨跌幅分到相近的范围，没要求两边的公司一样大。要继续追问，就得让规模和中期动量也参与比较。</p>
+<p>这次仍用那 207 个日期，每个日期单独做一次等权截面回归。先在当天的共同池里给四项特征各排一次名：CNN 分数记作 $C$，过去二十日收益记作 $P$，12–2 动量记作 $M$，流通市值记作 $S$。<strong>这里的 $P$ 越大，过去涨得越多，方向与反转分数相反。</strong> 反转就是过去收益取负，不能把两者当作两份信息同时放进回归。</p>
+<p>为让系数好读，我们把每项的百分位乘二再减一。第 25、50、75 百分位就分别对应 −0.5、0、+0.5。从第 25 百分位升到第 75 百分位，恰好跨过一个单位。回归用全市场共同池的名次，图 5 用各行内部的名次，两者的比较跨度不同。</p>
+<p>先不加交互项。只用 CNN 排名解释未来二十日收益，从第 25 到第 75 百分位，拟合收益平均高 <strong>0.62 个百分点</strong>。再把近期涨幅、中期动量和流通市值的排名一起放进去，比较这三项相同的股票，差距缩到 <strong>0.48 个百分点</strong>，95% 置信区间为 0.32 至 0.64。原先的差距可以被这些特征解释一部分，余下的部分仍然可见。</p>
+<p>接下来加一项，让 CNN 的作用可以随上个月的涨幅而变。对每个调仓日，拟合下面的式子，左边是未来二十日收益，单位为百分点：</p>
+$$
+R_{20}=a+bC+cP+dM+eS+g(C\times P)+\varepsilon.
+$$
+
+<p>固定其他条件，$C$ 提高一个单位，拟合收益就改变 $b+gP$。若 $g=0$，无论过去表现怎样，CNN 的作用都一样。207 期系数取平均，得到 $b=0.487$、$g=0.461$。把两种过去涨幅代进去，就能读出这两个数的含义。</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>过去二十日的涨幅排名</th>
+<th>CNN 从第 25 升至第 75 百分位</th>
+<th align="right">拟合收益差</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>较弱，第 25 百分位</td>
+<td>0.487 − 0.461 × 0.5</td>
+<td align="right">0.26 个百分点</td>
+</tr>
+<tr>
+<td>居中，第 50 百分位</td>
+<td>0.487 + 0.461 × 0</td>
+<td align="right">0.49 个百分点</td>
+</tr>
+<tr>
+<td>较强，第 75 百分位</td>
+<td>0.487 + 0.461 × 0.5</td>
+<td align="right">0.72 个百分点</td>
+</tr>
+</tbody></table></div>
+<p>这里的 0.72 减 0.26，正是交互项的 0.46。它和双重排序的 1.02 方向一致，数值无需相等：表里比较两个指定的百分位，图 5 比较的是两端整组股票，而且没有同时控制规模和动量。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/betalens-cnn-trend/13-interaction.png" alt="双重排序各行的高低分收益差、多因子回归中的分数效应与交互效应，附置信区间" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="2376" height="918" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[56.4387,14.7185,94.8377,1]}" data-stellar-image-source="/image/betalens-cnn-trend/13-interaction.png"></p>
+<p><em>图 6　点为 207 期均值，横线为 95% 置信区间。左图的强弱之差在每期先相减，再跨期估计区间。右图上半比较同样幅度的 CNN 排名变化，下半比较这项变化在近期强、弱股之间相差多少。</em></p>
+<p>还要放松一个容易忽略的假设。涨幅排在第 95 和第 85 百分位的两只股票，后续回落的差距可能很大；第 55 和第 45 百分位之间却相差无几。只用一条直线描绘反转，弯曲的部分就可能被交互项吸收。为此，我们给四项排名各加一个平方项，允许它们各自与收益呈曲线关系。</p>
+<p>此时，过去涨幅居中时，CNN 从第 25 到第 75 百分位的拟合收益差仍有 <strong>0.50 个百分点</strong>，95% 区间为 0.34 至 0.66。但交互项从 0.46 降到 <strong>0.19 个百分点</strong>，区间从 0.23 至 0.69 变为 <strong>−0.01 至 0.39</strong>，已经包含零。因而，<strong>在相近的股票之间，CNN 还有选股信息；至于这份信息是否在近期赢家中格外有用，证据要弱一些。</strong></p>
+<p>这里的区间按 207 期差值或系数的时间序列计算。相邻调仓日相隔二十个交易日，收益窗口基本不重叠，但同一种行情可能持续数月。我们用 Newey–West 标准误，允许相隔三期以内的结果相关。图 5 的强弱之差为 1.02 个百分点，95% 区间为 0.31 至 1.73；把滞后延至十二期，区间为 0.16 至 1.88。两次分组和回归都是看到主结果后追加的探索，未控制行业、流动性等其他暴露，也未计交易成本。它们衡量选股关联，不能直接当成可交易的独立超额收益。</p>
+<h2 id="五、反转排得更准，为什么多头收益反而低一些"><a href="#五、反转排得更准，为什么多头收益反而低一些" class="headerlink" title="五、反转排得更准，为什么多头收益反而低一些" data-stellar-navigation=""></a>五、反转排得更准，为什么多头收益反而低一些</h2><p>刚才把过去收益相近的股票放在一起，是为了看 CNN 能多分辨出什么。现在撤掉这道分组，让两条规则在同一份名单里各自挑出最想买的一成，看看实际会选到什么。</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>信号</th>
+<th align="right">日均 20 日 Rank IC</th>
+<th align="right">最低一成随后平均收益</th>
+<th align="right">最高一成随后平均收益</th>
+<th align="right">最高一成上涨比例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CNN</td>
+<td align="right">0.0530</td>
+<td align="right">0.67%</td>
+<td align="right">1.91%</td>
+<td align="right">52.82%</td>
+</tr>
+<tr>
+<td>20 日反转</td>
+<td align="right">0.0737</td>
+<td align="right">−0.04%</td>
+<td align="right">1.90%</td>
+<td align="right">51.17%</td>
+</tr>
+</tbody></table></div>
+<p><em>2009 至 2025 年。Rank IC 用全部有效交易日；其余三列取 207 个调仓截面，先在组内计算，再对日期等权。收益均为未来二十日收盘收益。</em></p>
+<p>如果只读第一列，反转胜出。再看后两组，反转与 CNN 选出的最高组，未来平均收益只差约 0.01 个百分点；更醒目的差别出现在最低组。反转给最低分的正是上月涨幅最大的股票，这一组随后平均收益接近零。把这些股票排在后面有助于全市场排序，可一个只买前一成股票的组合，并不会因为准确识别了末尾的输家而直接获利。</p>
+<p>即使只看买入端，两者赚钱的方式也有差别。CNN 最高组的上涨比例多了 1.65 个百分点；但只在上涨样本里比较，CNN 入选股票平均涨 9.67%，反转入选股票平均涨 10.16%。后者赢的次数少一些，赢时的幅度大一些。这些数都是先逐期计算再平均，不能简单用几个跨期均值相乘还原收益。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/betalens-cnn-trend/05-deciles.png" alt="共同股票池中 CNN 十个分组的理想净值和几何年化收益" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="2136" height="886" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[134.3781,16.6558,83.7497,1]}" data-stellar-image-source="/image/betalens-cnn-trend/05-deciles.png"></p>
+<p><em>图 7　2009 年 1 月 5 日至 2026 年 11 月 6 日。G1 得分最低，G10 最高；按理想份额计算分组毛收益。下节再对最高组按可成交股数记账。</em></p>
+<p>从 G1 到 G10，几何年化收益从 3.19% 升至 17.90%，但 G9 的 18.39% 还略高一点。分数很低的股票和中游股票容易拉开差距，到了最前面几组，差别已经小得多。看完图再把买入规则改成 G9，会把这一段历史的偶然性也选进去。下面仍按原先约定买 G10。</p>
+<h2 id="六、把最高分的一成股票买下来"><a href="#六、把最高分的一成股票买下来" class="headerlink" title="六、把最高分的一成股票买下来" data-stellar-navigation=""></a>六、把最高分的一成股票买下来</h2><p>收盘后才知道当天的最高价、最低价和全天成交量。假如一只入选股票收盘报 10 元，次日跳空高开到 10.50 元，二十日后收在 11 元，模型的标签收益是 10%。等到次日开盘才买，即便恰好在相同终点卖出，也只能赚约 4.76%。真实调仓还要等到下一次开盘，卖出端同样多了一段隔夜风险。</p>
+<p>我们用 1 亿元作为初始资金，每 20 个交易日把得分最高的一成股票等权买入，信号可得后的下一交易日开盘成交，按各市场允许的股数下单。全期共 217 次调仓。四个组合均未扣除交易费用，以下年化收益由净值复利折算，每年按 252 个交易日计；夏普按日收益均值与标准差计算，无风险利率取零。</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>最高组多头</th>
+<th align="right">年化收益</th>
+<th align="right">年化波动</th>
+<th align="right">夏普</th>
+<th align="right">最大回撤</th>
+<th align="right">期末净值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CNN，全部合格股票</td>
+<td align="right">18.40%</td>
+<td align="right">27.11%</td>
+<td align="right">0.760</td>
+<td align="right">46.18%</td>
+<td align="right">18.25</td>
+</tr>
+<tr>
+<td>CNN，共同池</td>
+<td align="right">18.33%</td>
+<td align="right">26.84%</td>
+<td align="right">0.763</td>
+<td align="right">45.27%</td>
+<td align="right">18.07</td>
+</tr>
+<tr>
+<td>20 日反转，共同池</td>
+<td align="right">16.59%</td>
+<td align="right">28.69%</td>
+<td align="right">0.680</td>
+<td align="right">45.64%</td>
+<td align="right">14.00</td>
+</tr>
+<tr>
+<td>12–2 动量，共同池</td>
+<td align="right">7.10%</td>
+<td align="right">29.18%</td>
+<td align="right">0.382</td>
+<td align="right">60.35%</td>
+<td align="right">3.25</td>
+</tr>
+</tbody></table></div>
+<p><em>回测区间为 2009 年 1 月 5 日至 2026 年 11 月 6 日。第一行只用于核对股票池变化的影响，其余三行可横向比较。</em></p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/betalens-cnn-trend/12-drawdown.png" alt="共同股票池三条净值和 CNN 组合收复前高的过程" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="2110" height="1208" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[101.3587,8.1649,92.7601,1]}" data-stellar-image-source="/image/betalens-cnn-trend/12-drawdown.png"></p>
+<p><em>图 8　上图为对数净值，相同的垂直距离代表相同的涨跌比例。下图只画 CNN 共同池，回撤从截至当日的历史最高净值算起。</em></p>
+<h3 id="2015-年赚了一倍，也经历了四成回撤"><a href="#2015-年赚了一倍，也经历了四成回撤" class="headerlink" title="2015 年赚了一倍，也经历了四成回撤" data-stellar-navigation=""></a>2015 年赚了一倍，也经历了四成回撤</h3><p>2015 年，CNN 共同池全年赚了 112.30%。但一位恰好在 6 月 12 日开始持有的人，到 7 月 8 日已经亏了 <strong>44.26%</strong>。年初持有人在 6 月 12 日之前已积累了 126.81% 的收益。两人持有同一个组合，年末对这一年的描述可能截然不同。</p>
+<p>国际清算银行在 <a target="_blank" rel="noopener" href="https://www.bis.org/publ/qtrpdf/r_qt1509a.htm" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>2015 年 9 月的季度回顾</a> 中记录，6 月初中国券商融资交易规模已达约 2.2 万亿元，接近一年前的六倍。杠杆上升时，价格下跌会压低抵押品价值，补充保证金的压力又可能迫使投资者卖出其他股票。平日由个股消息驱动的交易，便可能在短时间里转为许多人同时需要现金。</p>
+<p>在我们的样本中，6 月 12 日有 2,179 只股票通过当日筛选，到 7 月 9 日只剩 1,207 只。可选范围缩小，不代表昨天持有的股票都能卖掉。停牌、缺少有效报价和其他资格变化都会改变这个数字，不能把减少的 972 只全部算成停牌，也不能单凭净值把亏损归因于融资盘。它提示我们，压力时期“今天能给谁打分”和“手里的仓位能否退出”是两个不同的问题。</p>
+<p>这次回撤最深的一天其实在 <strong>2018 年 10 月 18 日</strong>。从 2015 年 6 月的高点算起，组合下跌了 45.27%。亏损四成半后，即使再涨四成半也回不到原位，所需涨幅是 $1/(1-0.4527)-1\approx82.7\%$。直到 <strong>2020 年 7 月 2 日</strong>，净值才重新越过五年前的高点。开头提到的 2018 年，虽然高分股票平均跌得较少，持有最高组的账户全年仍亏了 20.26%。</p>
+<h3 id="CNN-领先反转，领先发生在哪几年"><a href="#CNN-领先反转，领先发生在哪几年" class="headerlink" title="CNN 领先反转，领先发生在哪几年" data-stellar-navigation=""></a>CNN 领先反转，领先发生在哪几年</h3><p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/betalens-cnn-trend/07-annual-returns.png" alt="共同股票池三种策略按自然年比较收益" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="2137" height="842" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[43.2117,13.4484,91.3859,1]}" data-stellar-image-source="/image/betalens-cnn-trend/07-annual-returns.png"></p>
+<p><em>图 9　各自然年度的复合收益。2026 年只统计至 11 月 6 日，最后一组柱子没有折算为全年收益。</em></p>
+<p>在 17 个完整年度里，CNN 有 9 年跑赢反转。2015 年，两者都取得翻倍收益，CNN 仍落后约 26.5 个百分点。2020 年，CNN 上涨 35.76%，反转只涨了 12.78%。2023 年，CNN 又以 14.12% 对 3.46% 领先；到 2024 年，CNN 亏了 7.17%，反转仅亏 1.62%。相对优势集中在若干年份，绝大部分时间两条净值曲线很相像，全期日收益相关系数为 0.94。</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>截至何时</th>
+<th align="right">CNN 年化收益</th>
+<th align="right">反转年化收益</th>
+<th align="right">年化差值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2025 年末，17 个完整年度</td>
+<td align="right">19.86%</td>
+<td align="right">19.10%</td>
+<td align="right">0.76 个百分点</td>
+</tr>
+<tr>
+<td>2026 年 11 月 6 日，含不完整年度</td>
+<td align="right">18.33%</td>
+<td align="right">16.59%</td>
+<td align="right">1.74 个百分点</td>
+</tr>
+</tbody></table></div>
+<p>多放进十个月，两个策略的年化收益都降低了，CNN 的领先幅度却扩大了一倍多。因为 2026 年这段时间里，CNN 跌了 7.23%，反转跌了 20.23%。<strong>若只看全期年化差值，很容易把最后一段少亏的钱，理解成每一年都能稳定多赚的钱。</strong></p>
+<p>前面两组的平均标签收益相近，最终复利仍会不同。开盘成交改变了进出价格，资金经历的波动也不同。举个极端例子，先涨 50% 再跌 50%，两期算术平均收益为零，本金却只剩四分之三。反转组合的年化波动比 CNN 高 1.85 个百分点，波动对复利的拖累值得考虑。要把最终差距精确拆成隔夜收益、波动和执行差异，还需逐笔配对归因。</p>
+<h3 id="每月换一次仓，成本有多重"><a href="#每月换一次仓，成本有多重" class="headerlink" title="每月换一次仓，成本有多重" data-stellar-navigation=""></a>每月换一次仓，成本有多重</h3><p>把一百万元的旧持仓全部卖掉，再买进一百万元的新持仓，通常记作一倍单边换手，券商却要处理两百万元成交额。本次单边换手按买卖成交额之和的一半计算。共同池 CNN 年化单边换手约 10.93 倍，反转约 11.26 倍，动量约 4.11 倍。</p>
+<p>若每买入或卖出一笔都按成交额收取 10 个基点，即千分之一，CNN 的年成本量级约为 $2\times10.93\times0.001=2.19\%$，反转约 2.25%。两者换手相近，不能只从 CNN 的领先幅度里减去它自己的全部费用。真正可能改变相对结果的是成交难度：急跌中承接卖盘和上涨中追买，面临的盘口深度与冲击成本可能差别很大。</p>
+<p>这只是费用量级的估计。回测没有完整模拟涨跌停排队、成交量限制和市场冲击；部分退市结算按最后可交易收盘价处理，也可能使用了当时无法预见的信息。行情采用修订后的历史记录，部分数据可得时间依赖推定。上述收益应当用来比较同一组假设下的选股规则，不能直接当成一亿元资金可以实现的净收益。</p>
+<h2 id="七、回到那两只同样涨了-10-的股票"><a href="#七、回到那两只同样涨了-10-的股票" class="headerlink" title="七、回到那两只同样涨了 10% 的股票" data-stellar-navigation=""></a>七、回到那两只同样涨了 10% 的股票</h2><p>甲和乙都涨了 10%，简单反转给它们同一个分数。我们的结果支持再看一眼它们各自的走势：把近一个月涨幅、中期动量和流通市值都考虑进去，图像分数仍能帮助区分后续收益。图 5 最后一行尤其引人注意，但图 6 也提醒我们，还不能据此就给所有近期赢家的 CNN 分数加倍权重。下一步值得追问的是：把甲乙两只股票的成交量遮掉，或只留收盘路径，这个差别还剩多少？</p>
+<p>回到开篇两位基金经理的选择。需要决定股票仓位的人，如果把 60% 直接理解成下个月上涨的把握，2018 年和 2025 年的经验会给出相互冲突的答案。需要在股票之间调仓的人，倒有理由把图像分数与原有的反转信号并排看，尤其是当组合准备仅凭过去涨幅就卖出一只股票时。<strong>一只股票已经涨了多少，和它怎样走到今天的价格，值得分开研究。</strong></p>
+<h2 id="论文与数据"><a href="#论文与数据" class="headerlink" title="论文与数据" data-stellar-navigation=""></a>论文与数据</h2><p>Jiang, Jingwen, Bryan Kelly, and Dacheng Xiu (2023). <a target="_blank" rel="noopener" href="https://doi.org/10.1111/jofi.13268" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>(Re-)Imag(in)ing Price Trends</a>. <em>The Journal of Finance</em>, 78(6), 3193–3249。图像表示和训练安排参见<a target="_blank" rel="noopener" href="https://economics.yale.edu/sites/default/files/2023-11/The%20Journal%20of%20Finance%20-%202023%20-%20JIANG%20-%20Re%25E2%2580%2590%20Imag%20in%20ing%20Price%20Trends_0.pdf" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>论文全文</a>图 3、第 II.C 与 III.A 节。本文用 Betalens 在本地完成 A 股滚动复现，训练窗口与交易条件有别于原文。</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>读者想核对的结果</th>
+<th>数据下载</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>训练什么时候停止，概率报得如何</td>
+<td><a href="/linkdocs/betalens-cnn-trend/model-training.csv" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>90 次训练</a> · <a href="/linkdocs/betalens-cnn-trend/annual-diagnostics.csv" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>逐年样本外指标</a> · <a href="/linkdocs/betalens-cnn-trend/calibration-bins.csv" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>概率分箱</a></td>
+</tr>
+<tr>
+<td>最终集成与简单报概率规则的比较</td>
+<td><a href="/linkdocs/betalens-cnn-trend/loss-benchmarks.csv" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>逐年交叉熵与方向错误率</a></td>
+</tr>
+<tr>
+<td>截面排序与收益差</td>
+<td><a href="/linkdocs/betalens-cnn-trend/ic-summary.csv" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>全池 IC</a> · <a href="/linkdocs/betalens-cnn-trend/signal-deciles.csv" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>两种信号的十分组</a> · <a href="/linkdocs/betalens-cnn-trend/conditional-sorts.csv" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>五组内排序</a> · <a href="/linkdocs/betalens-cnn-trend/fine-sorts.csv" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>二十组内排序</a></td>
+</tr>
+<tr>
+<td>组内差值与多因子检验</td>
+<td><a href="/linkdocs/betalens-cnn-trend/cross-sections.csv" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>207 期截面估计</a> · <a href="/linkdocs/betalens-cnn-trend/hac-estimates.csv" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>均值与置信区间，含不同滞后期</a></td>
+</tr>
+<tr>
+<td>从组合净值复算收益与回撤</td>
+<td><a href="/linkdocs/betalens-cnn-trend/portfolio-summary.csv" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>四组绩效</a> · <a href="/linkdocs/betalens-cnn-trend/executed-nav.csv" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>每日回测净值</a> · <a href="/linkdocs/betalens-cnn-trend/sources.json" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>数据来源</a></td>
+</tr>
+</tbody></table></div>
+</article>
+<div class="article-tags slide-up"><a class="tag" href="/tags/Betalens/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>Betalens</a><a class="tag" href="/tags/%E5%9B%A0%E5%AD%90%E5%A4%8D%E7%8E%B0/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>因子复现</a><a class="tag" href="/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>深度学习</a><a class="tag" href="/tags/%E4%BB%B7%E6%A0%BC%E8%B6%8B%E5%8A%BF/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>价格趋势</a><a class="tag" href="/tags/CNN/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>CNN</a></div>
+
+
+  <div class="article-share slide-up" id="share">
+    <div class="body">
+      <div class="social-wrap dis-select"><a class="social share-item qrcode ui-interactive is-icon-only" onclick="util.toggle(&quot;share-qrcode&quot;)" aria-label="分享文章: QR Code" title="分享文章: QR Code"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" d="M10.553 13.447c-.424-.424-.95-.596-1.535-.675c-.553-.074-1.25-.074-2.086-.074H5.827c-.58 0-1.065 0-1.459.037c-.411.04-.795.124-1.146.34c-.345.21-.634.5-.845.844c-.216.352-.3.735-.34 1.147C2 15.459 2 15.944 2 16.525v.068c0 .884 0 1.597.055 2.17c.056.592.175 1.108.459 1.571c.288.47.682.864 1.152 1.152c.463.284.979.403 1.57.46C5.81 22 6.524 22 7.407 22h.07c.58 0 1.064 0 1.458-.037c.412-.04.795-.124 1.147-.34c.344-.21.633-.5.844-.844c.216-.352.3-.736.34-1.147c.037-.394.037-.879.037-1.46v-1.104c0-.836 0-1.533-.074-2.086c-.079-.584-.251-1.111-.675-1.535m-1.62-11.41c.412.04.795.124 1.147.34c.344.21.633.5.844.845c.216.351.3.735.34 1.146c.037.394.037.879.037 1.46v1.104c0 .836 0 1.533-.074 2.086c-.079.584-.251 1.111-.675 1.535s-.95.596-1.535.675c-.553.074-1.25.074-2.086.074H5.827c-.58 0-1.065 0-1.459-.037c-.411-.04-.795-.124-1.146-.34a2.56 2.56 0 0 1-.845-.844c-.216-.352-.3-.735-.34-1.147C2 8.54 2 8.056 2 7.475v-.068c0-.884 0-1.597.055-2.17c.056-.592.175-1.108.459-1.571c.288-.47.682-.864 1.152-1.152c.463-.284.979-.403 1.57-.46C5.81 2 6.524 2 7.407 2h.07c.58 0 1.064 0 1.458.037M16.593 2h-.068c-.58 0-1.065 0-1.46.037c-.41.04-.794.124-1.146.34c-.344.21-.633.5-.844.845c-.216.351-.3.735-.34 1.146c-.037.394-.037.879-.037 1.46v1.104c0 .836 0 1.533.074 2.086c.079.584.251 1.111.675 1.535s.95.596 1.535.675c.553.074 1.25.074 2.086.074h1.105c.58 0 1.065 0 1.459-.037c.411-.04.795-.124 1.146-.34c.345-.21.634-.5.845-.844c.216-.352.3-.735.34-1.147C22 8.54 22 8.056 22 7.475v-.068c0-.884 0-1.597-.055-2.17c-.056-.592-.175-1.108-.459-1.571a3.5 3.5 0 0 0-1.152-1.152c-.463-.284-.979-.403-1.57-.46C18.19 2 17.477 2 16.594 2" opacity=".5"></path><path fill="currentColor" d="M14.093 21.302a.698.698 0 1 1-1.396 0v-2.79h1.396z" opacity=".4"></path><path fill="currentColor" d="M21.302 12.698a.7.7 0 0 0-.697.697v3.256H22v-3.256a.7.7 0 0 0-.698-.697" opacity=".5"></path><path fill="currentColor" d="M16.076 16.617c-.076.184-.076.417-.076.883s0 .699.076.883a1 1 0 0 0 .541.54c.184.077.417.077.883.077s.699 0 .883-.076a1 1 0 0 0 .54-.541c.077-.184.077-.417.077-.883s0-.699-.076-.883a1 1 0 0 0-.541-.54C18.199 16 17.966 16 17.5 16s-.699 0-.883.076a1 1 0 0 0-.54.541"></path><path fill="currentColor" d="M22 18.535v-.023h-1.396c0 .443 0 .74-.016.97c-.015.224-.043.333-.073.405a1.16 1.16 0 0 1-.629.63c-.072.029-.18.056-.405.072c-.23.015-.527.016-.97.016h-1.86V22h1.883c.414 0 .759 0 1.042-.02a2.6 2.6 0 0 0 .844-.175a2.56 2.56 0 0 0 1.384-1.384c.112-.27.156-.549.176-.844c.02-.283.02-.628.02-1.042" opacity=".7"></path><path fill="currentColor" d="M12.697 16.616v.035h1.396c0-.668 0-1.116.035-1.458c.034-.33.093-.482.16-.583a1.2 1.2 0 0 1 .321-.32c.101-.068.254-.128.584-.161c.342-.035.79-.036 1.458-.036h1.86v-1.395h-1.896c-.623 0-1.142 0-1.563.043c-.44.044-.85.142-1.218.388c-.28.187-.519.426-.706.706c-.246.368-.343.777-.388 1.217c-.043.421-.043.94-.043 1.564" opacity=".6"></path><path fill="currentColor" d="M5.508 18.69c.219.155.528.155 1.146.155c.619 0 .928 0 1.146-.155a.8.8 0 0 0 .2-.199c.154-.218.154-.527.154-1.146s0-.927-.155-1.146A.8.8 0 0 0 7.8 16c-.218-.155-.527-.155-1.146-.155s-.927 0-1.146.155a.8.8 0 0 0-.199.2c-.155.218-.155.527-.155 1.145c0 .619 0 .928.155 1.146a.8.8 0 0 0 .2.2M6.654 8.155c-.618 0-.927 0-1.146-.155a.8.8 0 0 1-.199-.2c-.155-.217-.155-.527-.155-1.145c0-.619 0-.928.155-1.146a.8.8 0 0 1 .2-.2c.218-.154.527-.154 1.145-.154c.619 0 .928 0 1.146.155a.8.8 0 0 1 .2.199c.154.218.154.527.154 1.146s0 .928-.155 1.146A.8.8 0 0 1 7.8 8c-.218.155-.527.155-1.146.155M16.2 8c.218.155.527.155 1.146.155s.927 0 1.146-.155a.8.8 0 0 0 .199-.199c.155-.218.155-.528.155-1.146c0-.619 0-.928-.155-1.146a.8.8 0 0 0-.2-.2c-.218-.154-.527-.154-1.145-.154c-.619 0-.928 0-1.146.155a.8.8 0 0 0-.2.199c-.154.218-.154.527-.154 1.146s0 .928.155 1.146A.8.8 0 0 0 16.2 8"></path></svg></span></a><a class="social share-item weibo ui-interactive is-icon-only" href="https://service.weibo.com/share/share.php?url=http%3A%2F%2Fjaniszzz.github.io%2F2026%2F12%2F12%2Fbetalens-cnn-trend%2F&amp;title=%E7%9C%8B%E9%94%99%E6%B6%A8%E8%B7%8C%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%98%E8%83%BD%E9%80%89%E8%82%A1%EF%BC%9FA%20%E8%82%A1%20CNN%20%E4%BB%B7%E6%A0%BC%E8%B6%8B%E5%8A%BF%E5%9B%A0%E5%AD%90%E5%A4%8D%E7%8E%B0%20-%20Janiszzz's%20Blog&amp;pics=%2Fimage%2Fbetalens-cnn-trend%2F11-conditional.png&amp;summary=%E4%BB%8E%2090%20%E6%AC%A1%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E5%92%8C%2017%20%E4%B8%AA%E5%AE%8C%E6%95%B4%E6%A0%B7%E6%9C%AC%E5%A4%96%E5%B9%B4%E5%BA%A6%E5%87%BA%E5%8F%91%EF%BC%8C%E6%A3%80%E9%AA%8C%E4%BB%B7%E6%A0%BC%E5%9B%BE%E5%83%8F%E8%83%BD%E5%90%A6%E9%A2%84%E6%B5%8B%E6%B6%A8%E8%B7%8C%E3%80%81%E5%8C%BA%E5%88%86%E4%B8%AA%E8%82%A1%E5%BC%BA%E5%BC%B1%EF%BC%8C%E4%BB%A5%E5%8F%8A%E5%AE%83%E6%AF%94%E7%9F%AD%E6%9C%9F%E5%8F%8D%E8%BD%AC%E5%A4%9A%E7%9C%8B%E5%88%B0%E4%BA%86%E4%BB%80%E4%B9%88%E3%80%82" target="_blank" rel="external nofollow noopener noreferrer" aria-label="分享文章: Weibo" title="分享文章: Weibo"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Simple Icons - https://creativecommons.org/publicdomain/zero/1.0/ --><path fill="currentColor" d="M10.098 20.323c-3.977.391-7.414-1.406-7.672-4.02-.259-2.609 2.759-5.047 6.74-5.441 3.979-.394 7.413 1.404 7.671 4.018.259 2.6-2.759 5.049-6.737 5.439l-.002.004zM9.05 17.219c-.384.616-1.208.884-1.829.602-.612-.279-.793-.991-.406-1.593.379-.595 1.176-.861 1.793-.601.622.263.82.972.442 1.592zm1.27-1.627c-.141.237-.449.353-.689.253-.236-.09-.313-.361-.177-.586.138-.227.436-.346.672-.24.239.09.315.36.18.601l.014-.028zm.176-2.719c-1.893-.493-4.033.45-4.857 2.118-.836 1.704-.026 3.591 1.886 4.21 1.983.64 4.318-.341 5.132-2.179.8-1.793-.201-3.642-2.161-4.149zm7.563-1.224c-.346-.105-.57-.18-.405-.615.375-.977.42-1.804 0-2.404-.781-1.112-2.915-1.053-5.364-.03 0 0-.766.331-.571-.271.376-1.217.315-2.224-.27-2.809-1.338-1.337-4.869.045-7.888 3.08C1.309 10.87 0 13.273 0 15.348c0 3.981 5.099 6.395 10.086 6.395 6.536 0 10.888-3.801 10.888-6.82 0-1.822-1.547-2.854-2.915-3.284v.01zm1.908-5.092c-.766-.856-1.908-1.187-2.96-.962-.436.09-.706.511-.616.932.09.42.511.691.932.602.511-.105 1.067.044 1.442.465.376.421.466.977.316 1.473-.136.406.089.856.51.992.405.119.857-.105.992-.512.33-1.021.12-2.178-.646-3.035l.03.045zm2.418-2.195c-1.576-1.757-3.905-2.419-6.054-1.968-.496.104-.812.587-.706 1.081.104.496.586.813 1.082.707 1.532-.331 3.185.15 4.296 1.383 1.112 1.246 1.429 2.943.947 4.416-.165.48.106 1.007.586 1.157.479.165.991-.104 1.157-.586.675-2.088.241-4.478-1.338-6.235l.03.045z"></path></svg></span></a><a class="social share-item x ui-interactive is-icon-only" href="https://x.com/intent/tweet?text=%E7%9C%8B%E9%94%99%E6%B6%A8%E8%B7%8C%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%98%E8%83%BD%E9%80%89%E8%82%A1%EF%BC%9FA%20%E8%82%A1%20CNN%20%E4%BB%B7%E6%A0%BC%E8%B6%8B%E5%8A%BF%E5%9B%A0%E5%AD%90%E5%A4%8D%E7%8E%B0%20-%20Janiszzz's%20Blog&amp;url=http%3A%2F%2Fjaniszzz.github.io%2F2026%2F12%2F12%2Fbetalens-cnn-trend%2F" target="_blank" rel="external nofollow noopener noreferrer" aria-label="分享文章: X" title="分享文章: X"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Simple Icons - https://creativecommons.org/publicdomain/zero/1.0/ --><path fill="currentColor" d="M14.234 10.162L22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299l-.929-1.329L3.076 1.56h3.182l5.965 8.532l.929 1.329l7.754 11.09h-3.182z"></path></svg></span></a><a class="social share-item telegram ui-interactive is-icon-only" href="https://t.me/share/url?url=http%3A%2F%2Fjaniszzz.github.io%2F2026%2F12%2F12%2Fbetalens-cnn-trend%2F&amp;text=%E7%9C%8B%E9%94%99%E6%B6%A8%E8%B7%8C%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%98%E8%83%BD%E9%80%89%E8%82%A1%EF%BC%9FA%20%E8%82%A1%20CNN%20%E4%BB%B7%E6%A0%BC%E8%B6%8B%E5%8A%BF%E5%9B%A0%E5%AD%90%E5%A4%8D%E7%8E%B0%20-%20Janiszzz's%20Blog" target="_blank" rel="external nofollow noopener noreferrer" aria-label="分享文章: Telegram" title="分享文章: Telegram"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Simple Icons - https://creativecommons.org/publicdomain/zero/1.0/ --><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12a12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.5.5 0 0 1 .171.325c.016.093.036.306.02.472c-.18 1.898-.962 6.502-1.36 8.627c-.168.9-.499 1.201-.82 1.23c-.696.065-1.225-.46-1.9-.902c-1.056-.693-1.653-1.124-2.678-1.8c-1.185-.78-.417-1.21.258-1.91c.177-.184 3.247-2.977 3.307-3.23c.007-.032.014-.15-.056-.212s-.174-.041-.249-.024q-.159.037-5.061 3.345q-.72.495-1.302.48c-.428-.008-1.252-.241-1.865-.44c-.752-.245-1.349-.374-1.297-.789q.04-.324.893-.663q5.247-2.286 6.998-3.014c3.332-1.386 4.025-1.627 4.476-1.635"></path></svg></span></a><a class="social share-item whatsapp ui-interactive is-icon-only" href="https://wa.me/?text=%E7%9C%8B%E9%94%99%E6%B6%A8%E8%B7%8C%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%98%E8%83%BD%E9%80%89%E8%82%A1%EF%BC%9FA%20%E8%82%A1%20CNN%20%E4%BB%B7%E6%A0%BC%E8%B6%8B%E5%8A%BF%E5%9B%A0%E5%AD%90%E5%A4%8D%E7%8E%B0%20-%20Janiszzz's%20Blog%0Ahttp%3A%2F%2Fjaniszzz.github.io%2F2026%2F12%2F12%2Fbetalens-cnn-trend%2F" target="_blank" rel="external nofollow noopener noreferrer" aria-label="分享文章: WhatsApp" title="分享文章: WhatsApp"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Simple Icons - https://creativecommons.org/publicdomain/zero/1.0/ --><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967c-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884c2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"></path></svg></span></a><a class="social share-item email ui-interactive is-icon-only" href="mailto:?subject=%E7%9C%8B%E9%94%99%E6%B6%A8%E8%B7%8C%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%98%E8%83%BD%E9%80%89%E8%82%A1%EF%BC%9FA%20%E8%82%A1%20CNN%20%E4%BB%B7%E6%A0%BC%E8%B6%8B%E5%8A%BF%E5%9B%A0%E5%AD%90%E5%A4%8D%E7%8E%B0%20-%20Janiszzz's%20Blog&amp;body=http%3A%2F%2Fjaniszzz.github.io%2F2026%2F12%2F12%2Fbetalens-cnn-trend%2F" aria-label="分享文章: Email" title="分享文章: Email"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" fill-rule="evenodd" d="M3.172 5.172C2 6.343 2 8.229 2 12s0 5.657 1.172 6.828C4.343 20 6.229 20 10 20h4c3.771 0 5.657 0 6.828-1.172C22 17.657 22 15.771 22 12s0-5.657-1.172-6.828C19.657 4 17.771 4 14 4h-4C6.229 4 4.343 4 3.172 5.172m15.404 2.348a.75.75 0 0 1-.096 1.056l-2.196 1.83c-.887.739-1.605 1.338-2.24 1.746-.66.424-1.303.693-2.044.693s-1.384-.269-2.045-.693c-.634-.408-1.352-1.007-2.239-1.745L5.52 8.576a.75.75 0 1 1 .96-1.152l2.159 1.799c.933.777 1.58 1.315 2.128 1.667.529.34.888.455 1.233.455s.704-.115 1.233-.455c.547-.352 1.195-.89 2.128-1.667l2.159-1.8a.75.75 0 0 1 1.056.097" clip-rule="evenodd"></path></svg></span></a></div>
+      <div class="share-qrcode" id="share-qrcode" style="opacity:0;height:0"><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://api.qrserver.com/v1/create-qr-code/?size=256x256&amp;data=http%3A%2F%2Fjaniszzz.github.io%2F2026%2F12%2F12%2Fbetalens-cnn-trend%2F" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;"></div>
+    </div>
+  </div>
+
+<div class="article-footer slide-up">
+    <section id="license">
+      <div class="header"><span>许可协议</span></div>
+      <div class="body"><p>本文采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">署名-非商业性使用-相同方式共享 4.0 国际</a> 许可协议，转载请注明出处。</p>
+</div>
+    </section></div>
+
+<div class="related-wrap slide-up" id="read-next"><section class="body"><div class="item" id="prev"></div><div class="item" id="next"><div class="note">较早文章 <svg class="icon" viewBox="0 0 1 1" data-icon="default:arrow-right" aria-hidden="true"></svg></div><a href="/2026/12/09/market-state-sharpe-rules/" data-stellar-navigation="">同一道门槛，为什么帮了双均线，却拖累了动量？</a></div></section></div>
+
+
+
+
+
+
+<footer class="page-footer slide-up footnote"><hr><div class="text"><p>本站由 <a href="/">Janiszzz</a> 使用 <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar/tree/2.0.0">Stellar 2.0.0</a> 主题创建。<br>本博客所有文章除特别声明外，均采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 许可协议，转载请注明出处。</p>
+</div></footer>
+</main>
+<aside data-stellar-runtime-region="" id="rightbar-region" class="site-region site-region--rightbar" data-region="rightbar" aria-label="Rightbar"><div class="site-region__surface ui-drawer-surface"><div class="site-region__viewport"><div class="widgets widget-stack widget-stack--rightbar widget-stack--rightbar"><div class="widget-instance widget-instance--ghuser" data-widget-id="rightbar:0:ghuser" data-presentation="rightbar">
+<widget class="widget-wrapper slide-up user-card ghuser"><div class="widget-body data-service ds-ghinfo" data-api="https://api.github.com/users/Janiszzz"><div class="avatar"><img no-lazy="" type="img" id="avatar_url" src="https://avatars.githubusercontent.com/u/23077509?v=4" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;"></div><p class="username" type="text" id="name">&nbsp;</p><p class="bio" type="text" id="bio">&nbsp;</p><div class="buttons"><a class="btn" target="_blank" rel="noopener" href="https://github.com/Janiszzz?tab=followers"><span class="title" type="text" id="followers">0</span><span class="desc">followers</span></a><a class="btn" target="_blank" rel="noopener" href="https://github.com/Janiszzz?tab=following"><span class="title" type="text" id="following">0</span><span class="desc">following</span></a><a class="btn" target="_blank" rel="noopener" href="https://github.com/Janiszzz?tab=repositories"><span class="title" type="text" id="public_repos">0</span><span class="desc">repos</span></a></div></div></widget>
+</div><div class="widget-instance widget-instance--toc" data-widget-id="rightbar:1:toc" data-presentation="rightbar">
+
+
+<widget class="widget-wrapper slide-up toc" id="data-toc" collapse="false">
+  
+    <div class="widget-header dis-select">
+      <span class="name">本文目录</span>
+      <button type="button" class="cap-action ui-interactive card-hover card-hover--spotlight" data-shell-action="toggle-toc" aria-label="Toggle table of contents" aria-pressed="false"><span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6h11m-11 6h11m-11 6h11M4 6h1v4m-1 0h2m0 8H4c0-1 2-2 2-3s-1-1.5-2-1"></path></svg></span></button>
+    </div>
+  
+  <div class="widget-body"><ol class="toc ui-collection-adapter"><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E4%B8%80%E3%80%81%E5%90%8C%E6%A0%B7%E6%B6%A8%E4%BA%86-10-%EF%BC%8C%E4%B8%A4%E5%BC%A0%E5%9B%BE%E8%83%BD%E5%91%8A%E8%AF%89%E6%88%91%E4%BB%AC%E4%BB%80%E4%B9%88" data-stellar-navigation=""><span class="toc-text">一、同样涨了 10%，两张图能告诉我们什么</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E5%93%AA%E4%BA%9B%E8%82%A1%E7%A5%A8%E6%9C%89%E8%B5%84%E6%A0%BC%E8%BF%9B%E5%85%A5%E8%BF%99%E5%BC%A0%E5%9B%BE" data-stellar-navigation=""><span class="toc-text">哪些股票有资格进入这张图</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E4%BA%8C%E3%80%81%E6%8A%8A%E6%94%B6%E7%9B%8A%E5%8F%98%E6%88%90%E6%B6%A8%E8%B7%8C%EF%BC%8C%E6%A8%A1%E5%9E%8B%E5%AD%A6%E4%BC%9A%E4%BA%86%E4%BB%80%E4%B9%88" data-stellar-navigation=""><span class="toc-text">二、把收益变成涨跌，模型学会了什么</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E8%AE%AD%E7%BB%83%E6%97%B6%EF%BC%8C%E6%9C%80%E9%9A%BE%E5%88%92%E6%B8%85%E7%9A%84%E6%98%AF%E5%B9%B4%E6%9C%AB%E9%82%A3%E4%BA%8C%E5%8D%81%E5%A4%A9" data-stellar-navigation=""><span class="toc-text">训练时，最难划清的是年末那二十天</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E8%AE%AD%E7%BB%83%E6%8D%9F%E5%A4%B1%E8%BF%98%E5%9C%A8%E9%99%8D%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E5%B7%B2%E7%BB%8F%E8%AF%A5%E5%81%9C%E4%BA%86" data-stellar-navigation=""><span class="toc-text">训练损失还在降，为什么已经该停了</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E6%9C%80%E5%90%8E%E6%8B%BF%E5%8E%BB%E9%80%89%E8%82%A1%E7%9A%84%E6%A8%A1%E5%9E%8B%EF%BC%8C%E8%AF%AF%E5%B7%AE%E6%9C%89%E5%A4%9A%E5%A4%A7" data-stellar-navigation=""><span class="toc-text">最后拿去选股的模型，误差有多大</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E5%92%8C%E8%AF%86%E5%88%AB%E6%99%AE%E9%80%9A%E5%9B%BE%E7%89%87%E7%9A%84-CNN-%E7%9B%B8%E6%AF%94%E5%91%A2" data-stellar-navigation=""><span class="toc-text">和识别普通图片的 CNN 相比呢</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E4%B8%89%E3%80%81%E6%A8%A1%E5%9E%8B%E6%8A%A5%E5%85%AD%E6%88%90%EF%BC%8C%E7%A9%B6%E7%AB%9F%E6%9C%89%E5%87%A0%E6%88%90%E4%BC%9A%E4%B8%8A%E6%B6%A8" data-stellar-navigation=""><span class="toc-text">三、模型报六成，究竟有几成会上涨</span></a></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E5%9B%9B%E3%80%81CNN-%E5%8F%AA%E6%98%AF%E5%9C%A8%E4%B9%B0%E5%85%A5%E4%B8%8A%E4%B8%AA%E6%9C%88%E7%9A%84%E8%BE%93%E5%AE%B6%E5%90%97" data-stellar-navigation=""><span class="toc-text">四、CNN 只是在买入上个月的输家吗</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E5%85%88%E7%BB%99%E7%BD%91%E7%BB%9C%E6%89%BE%E4%B8%80%E4%B8%AA%E5%8F%AA%E7%9C%8B%E4%B8%A4%E4%B8%AA%E4%BB%B7%E6%A0%BC%E7%9A%84%E5%AF%B9%E6%89%8B" data-stellar-navigation=""><span class="toc-text">先给网络找一个只看两个价格的对手</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E5%8F%8C%E9%87%8D%E6%8E%92%E5%BA%8F%EF%BC%9A%E4%B8%8A%E4%B8%AA%E6%9C%88%E6%B6%A8%E8%B7%8C%E7%9B%B8%E8%BF%91%EF%BC%8CCNN-%E9%AB%98%E5%88%86%E8%82%A1%E8%BF%98%E8%83%BD%E8%B7%91%E8%B5%A2%E5%90%97" data-stellar-navigation=""><span class="toc-text">双重排序：上个月涨跌相近，CNN 高分股还能跑赢吗</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E4%BA%A4%E4%BA%92%E6%95%88%E5%BA%94%EF%BC%9A%E5%90%8C%E6%A0%B7%E6%8C%91%E9%AB%98%E5%88%86%E8%82%A1%EF%BC%8C%E5%9C%A8%E5%93%AA%E4%B8%80%E8%A1%8C%E6%9B%B4%E6%9C%89%E7%94%A8" data-stellar-navigation=""><span class="toc-text">交互效应：同样挑高分股，在哪一行更有用</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E5%A4%9A%E5%9B%A0%E5%AD%90%E5%9B%9E%E5%BD%92%EF%BC%9A%E6%8A%8A%E8%A7%84%E6%A8%A1%E5%92%8C%E4%B8%AD%E6%9C%9F%E5%8A%A8%E9%87%8F%E4%B9%9F%E8%80%83%E8%99%91%E8%BF%9B%E6%9D%A5" data-stellar-navigation=""><span class="toc-text">多因子回归：把规模和中期动量也考虑进来</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E4%BA%94%E3%80%81%E5%8F%8D%E8%BD%AC%E6%8E%92%E5%BE%97%E6%9B%B4%E5%87%86%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E5%A4%9A%E5%A4%B4%E6%94%B6%E7%9B%8A%E5%8F%8D%E8%80%8C%E4%BD%8E%E4%B8%80%E4%BA%9B" data-stellar-navigation=""><span class="toc-text">五、反转排得更准，为什么多头收益反而低一些</span></a></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E5%85%AD%E3%80%81%E6%8A%8A%E6%9C%80%E9%AB%98%E5%88%86%E7%9A%84%E4%B8%80%E6%88%90%E8%82%A1%E7%A5%A8%E4%B9%B0%E4%B8%8B%E6%9D%A5" data-stellar-navigation=""><span class="toc-text">六、把最高分的一成股票买下来</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#2015-%E5%B9%B4%E8%B5%9A%E4%BA%86%E4%B8%80%E5%80%8D%EF%BC%8C%E4%B9%9F%E7%BB%8F%E5%8E%86%E4%BA%86%E5%9B%9B%E6%88%90%E5%9B%9E%E6%92%A4" data-stellar-navigation=""><span class="toc-text">2015 年赚了一倍，也经历了四成回撤</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#CNN-%E9%A2%86%E5%85%88%E5%8F%8D%E8%BD%AC%EF%BC%8C%E9%A2%86%E5%85%88%E5%8F%91%E7%94%9F%E5%9C%A8%E5%93%AA%E5%87%A0%E5%B9%B4" data-stellar-navigation=""><span class="toc-text">CNN 领先反转，领先发生在哪几年</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E6%AF%8F%E6%9C%88%E6%8D%A2%E4%B8%80%E6%AC%A1%E4%BB%93%EF%BC%8C%E6%88%90%E6%9C%AC%E6%9C%89%E5%A4%9A%E9%87%8D" data-stellar-navigation=""><span class="toc-text">每月换一次仓，成本有多重</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E4%B8%83%E3%80%81%E5%9B%9E%E5%88%B0%E9%82%A3%E4%B8%A4%E5%8F%AA%E5%90%8C%E6%A0%B7%E6%B6%A8%E4%BA%86-10-%E7%9A%84%E8%82%A1%E7%A5%A8" data-stellar-navigation=""><span class="toc-text">七、回到那两只同样涨了 10% 的股票</span></a></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E8%AE%BA%E6%96%87%E4%B8%8E%E6%95%B0%E6%8D%AE" data-stellar-navigation=""><span class="toc-text">论文与数据</span></a></li></ol></div>
+  <div class="widget-footer"><a class="top ui-interactive" onclick="util.scrollTop()"><span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" d="M20.536 3.464C22 4.93 22 7.286 22 12s0 7.071-1.465 8.535C19.072 22 16.714 22 12 22s-7.071 0-8.536-1.465C2 19.072 2 16.714 2 12s0-7.071 1.464-8.536C4.93 2 7.286 2 12 2s7.071 0 8.535 1.464" opacity=".5"></path><path fill="currentColor" d="M9.53 12.03a.75.75 0 0 1-1.06-1.06l3-3a.75.75 0 0 1 1.06 0l3 3a.75.75 0 1 1-1.06 1.06L12 9.56z"></path><path fill="currentColor" d="M9.53 16.03a.75.75 0 0 1-1.06-1.06l3-3a.75.75 0 0 1 1.06 0l3 3a.75.75 0 1 1-1.06 1.06L12 13.56z"></path></svg></span><span>回到顶部</span></a></div>
+</widget>
+
+
+</div></div></div></div></aside>
+</div><button type="button" class="site-scrim" data-shell-action="dismiss-drawer" aria-label="Close navigation" tabindex="-1"></button><div data-stellar-runtime-region="" class="site-dock" role="group" aria-label="Layout panels">
+  <button type="button" class="site-dock__button site-dock__button--rightbar ui-interactive" aria-label="Open rightbar" aria-controls="rightbar-region" aria-expanded="false" data-shell-action="toggle-rightbar-drawer">
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6h11m-11 6h11m-11 6h11M4 6h1v4m-1 0h2m0 8H4c0-1 2-2 2-3s-1-1.5-2-1"></path></svg>
+  </button>
+  <button type="button" class="site-dock__button site-dock__button--leftbar ui-interactive" aria-label="Open leftbar" aria-controls="leftbar-region" aria-expanded="false" data-shell-action="toggle-leftbar-drawer">
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 11c0-3.771 0-5.657 1.172-6.828C4.343 3 6.229 3 10 3h4c3.771 0 5.657 0 6.828 1.172C22 5.343 22 7.229 22 11v2c0 3.771 0 5.657-1.172 6.828C19.657 21 17.771 21 14 21h-4c-3.771 0-5.657 0-6.828-1.172C2 18.657 2 16.771 2 13z"></path><path id="sep" stroke-linecap="round" d="M5.5 10h6m-5 4h4m4.5 7V3"></path></g></svg>
+  </button>
+</div>
+
+<dialog data-stellar-runtime-region="" class="search-dialog" id="site-search-dialog" aria-labelledby="site-search-title">
+  <div class="search-dialog__panel search-wrapper" id="site-search-wrapper" searching="false">
+    <div class="search-dialog__header">
+      <div class="search-form" role="search">
+        <span class="search-button" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Adapted from Google Material Icons by Material Design Authors - https://github.com/material-icons/material-icons/blob/master/LICENSE --><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3M3 13h3M3 18h8M16.83 13.83l3.76 3.76"></path><circle cx="14" cy="11" r="4"></circle></g></svg></span>
+        <input type="search" class="search-input" id="site-search-input" aria-labelledby="site-search-title" placeholder="搜索">
+      </div>
+      <button type="button" class="search-dialog__close" data-shell-action="close-search" aria-label="关闭搜索">×</button>
+    </div>
+    
+      <div class="search-dialog__scope" role="radiogroup" aria-labelledby="site-search-title" hidden="">
+        <label class="search-dialog__scope-option" data-search-scope-option="all">
+          <input class="ui-radio" type="radio" name="site-search-scope" value="all">
+          <span>全站</span>
+        </label>
+        <label class="search-dialog__scope-option" data-search-scope-option="blog" hidden="">
+          <input class="ui-radio" type="radio" name="site-search-scope" value="blog">
+          <span>博客</span>
+        </label>
+        <label class="search-dialog__scope-option" data-search-scope-option="current" hidden="">
+          <input class="ui-radio" type="radio" name="site-search-scope" value="current">
+          <span data-search-scope-current-label=""></span>
+        </label>
+      </div>
+    
+    <h2 class="search-dialog__title" id="site-search-title">站内搜索</h2>
+    <div class="search-result" id="site-search-result"></div>
+    <div class="search-no-result">没有找到内容！</div>
+  </div>
+</dialog>
+</div><div class="site-scripts">
+<script data-stellar-script="core" src="/js/stellar-icons.js?v=39c6ac17e854ffe2"></script>
+
+<script data-stellar-script="defines">
+  window.canonical = window.stellarClientData.canonical;
+  const ctx = window.stellarClientData.ctx;
+  window.canonical.param = {permalink: "http://janiszzz.github.io/2026/12/12/betalens-cnn-trend/", checklink: ctx.services.video.js};
+  ctx.date_suffix = {"just":"刚刚","min":"分钟前","hour":"小时前","day":"天前"};
+  if (ctx.search) Object.assign(ctx.search, {"more":"更多","no_more":"没有更多了"});
+  const def = window.stellarClientData.def;
+  window.ctx = ctx;
+  window.def = def;
+</script>
+
+
+<!-- core: 迁移期 DOM/资源兼容工具；Extension 注册与生命周期由 ESM runtime 所有 -->
+<script data-stellar-script="core" src="/js/utils.js?v=2.0.0"></script>
+<script data-stellar-script="core" src="/js/main.js?v=2.0.0" defer=""></script>
+<script data-stellar-script="core" defer="" src="/js/profile.js?v=2.0.0"></script>
+
+
+
+
+
+<script data-stellar-script="core" type="application/json" id="stellar-runtime-config">{"version":1,"root":"/","policy":{"cache":{"enabled":true,"defaultTtl":3600,"ttl":{"giscus":600,"waline":600,"artalk":600,"memos":600,"memos-user":86400,"sites":86400,"friends":86400,"friends_and_posts":86400,"siteinfo":86400},"maxEntries":200},"request":{"retries":2,"timeoutMs":5000,"idleTimeoutMs":3000,"maxCacheEntryBytes":204800},"features":{"codeCopyToastMs":2500},"providers":{"linkPrefetch":"flying_pages","lightbox":"fancybox","diagrams":"mermaid"}},"extensions":[{"id":"pin-slider","module":"/js/runtime/extensions/pin-slider.js","scope":"region","when":{"selector":".pin-slider"},"config":{}},{"id":"page-controls","module":"/js/runtime/extensions/page-controls.js","scope":"region","when":{"always":true},"config":{"highlight":"/js/search/highlight.js","tagtree":"/js/tagtree.js"}},{"id":"partial-navigation","module":"/js/runtime/extensions/partial-navigation.js","scope":"document","when":{"always":true},"config":{}},{"id":"search","module":"/js/runtime/extensions/search.js","scope":"document","when":{"selector":".search-input"},"config":{"provider":"local","options":{"scope":"all","includeContent":true,"cacheTtlSeconds":86400},"assets":{"client":null,"provider":"/js/search/local-search.js","shortcut":"/js/search/shortcut.js"}}},{"id":"hero-parallax","module":"/js/runtime/extensions/hero-parallax.js","scope":"region","when":{"selector":".wiki-hero"},"config":{}},{"id":"hero-effect","module":"/js/runtime/extensions/hero-effect.js","scope":"region","when":{"selector":"canvas[data-hero-effect]"},"config":{}},{"id":"lazy-loading","module":"/js/runtime/extensions/lazy-loading.js","scope":"document","when":{"always":true},"config":{"asset":"https://gcore.jsdelivr.net/npm/vanilla-lazyload@19.1/dist/lazyload.min.js"}},{"id":"deferred-icons","module":"/js/runtime/extensions/deferred-icons.js","scope":"region","when":{"selector":"svg.icon[data-icon]"},"config":{}},{"id":"dropdown","module":"/js/runtime/extensions/dropdown.js","scope":"region","when":{"selector":"details.dropdown"},"config":{}},{"id":"services","module":"/js/runtime/extensions/services.js","scope":"region","when":{"selector":"#artalk_container, #twikoo_container, #waline_container, .data-service, [class*='ds-'], a[cardlink], a[data-md-link][data-siteinfo-api], .site-card [data-siteinfo-api], .voice\u003eaudio, .video\u003evideo, .chat-file"},"config":{"marked":"https://gcore.jsdelivr.net/npm/marked@13.0/lib/marked.umd.min.js"}},{"id":"settings","module":"/js/runtime/extensions/settings.js","scope":"region","when":{"selector":".settings-page"},"config":{}},{"id":"link-prefetch","module":"/js/runtime/extensions/link-prefetch.js","scope":"document","when":{"always":true},"config":{"asset":"https://gcore.jsdelivr.net/npm/flying-pages@2/flying-pages.min.js"}},{"id":"lightbox","module":"/js/runtime/extensions/lightbox.js","scope":"region","when":{"selector":"[data-fancybox]:not(.error), .with-fancybox, .ds-memos, .timenode p\u003eimg"},"config":{"enabled":true,"selector":".timenode p\u003eimg","assets":{"localCss":"/css/plugins/fancybox.css","js":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js","css":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css"}}},{"id":"reveal","module":"/js/runtime/extensions/reveal.js","scope":"region","when":{"selector":".slide-up"},"config":{"enabled":true,"duration":800,"interval":200,"distance":8,"blur":4}},{"id":"mathjax","module":"/js/runtime/extensions/mathjax.js","scope":"region","when":{"selector":".has-jax, script[type^='math/tex']"},"config":{"options":{},"asset":"https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"}},{"id":"code-copy","module":"/js/runtime/extensions/code-copy.js","scope":"region","when":{"selector":".code"},"config":{"assets":{"js":"/js/plugins/copycode.js"},"messages":{"label":"复制","copied":"复制成功","denied":"未获得剪贴板权限","unsupported":"当前浏览器不支持剪贴板或页面不是 HTTPS"}}},{"id":"adaptive-text","module":"/js/runtime/extensions/adaptive-text.js","scope":"region","when":{"selector":"[data-text-adaptive]"},"config":{"assets":{"colorJs":"/js/color.js","js":"/js/plugins/adaptive-text.js"}}},{"id":"swiper","module":"/js/runtime/extensions/swiper.js","scope":"region","when":{"selector":"#swiper-api"},"config":{"assets":{"localCss":"/css/plugins/swiper.css","js":"https://unpkg.com/swiper@10.3/swiper-bundle.min.js","css":"https://unpkg.com/swiper@10.3/swiper-bundle.min.css"}}}]}</script>
+<script data-stellar-script="core" type="module" src="/js/runtime/index.js?v=2.0.0&amp;runtime=1"></script>
+
+
+<!-- inject -->
+
+
+<script data-stellar-script="core" defer="" src="/js/navigation-init.js?v=2.0.0"></script>
+</div>
+
+<script type="application/json" id="stellar-navigation-config">{"collection":"[\"post\",\"post\"]","url":"http://janiszzz.github.io/2026/12/12/betalens-cnn-trend/","signature":"d397d2f66e7bff68d64cfb0c973d452fb58aa7998d9217b2419e397ce3c838ec"}</script></body></html>

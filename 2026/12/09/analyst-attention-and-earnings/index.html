@@ -1,0 +1,1250 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="dark"><head>
+  
+  <meta charset="utf-8">
+  <meta name="hexo-theme" content="https://github.com/xaoxuu/hexo-theme-stellar/tree/2.0.0" theme-name="Stellar" theme-version="2.0.0">
+  
+  
+  <meta name="generator" content="Hexo 8.1.2">
+  <meta http-equiv="x-dns-prefetch-control" content="on">
+  
+  <meta name="renderer" content="webkit">
+  <meta name="force-rendering" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+  <meta name="HandheldFriendly" content="True">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000">
+  <meta name="theme-color" content="#f9fafb">
+  <title data-stellar-page-meta="">分析师预测的两重信息：盈利修正与机构关注 - Janiszzz's Blog</title>
+  <script data-stellar-script="core">
+    (function () {
+      var key = 'stellar:v2:leftbar-state';
+      var fallback = "expanded";
+      try {
+        var value = localStorage.getItem(key);
+        document.documentElement.dataset.leftbarState = value === 'collapsed' || value === 'expanded' ? value : fallback;
+      } catch (error) {
+        document.documentElement.dataset.leftbarState = fallback;
+      }
+    })();
+  </script>
+
+  <meta name="description" content="盈利预期从 10 亿元上调到 11 亿元，是原有机构改变了判断，还是新来了一家更乐观的机构？从 Wind 盈利预测出发，考察两种变化与财报、股价的关系。" data-stellar-page-meta="">
+<meta property="og:type" content="article" data-stellar-page-meta="">
+<meta property="og:title" content="分析师预测的两重信息：盈利修正与机构关注" data-stellar-page-meta="">
+<meta property="og:url" content="http://janiszzz.github.io/2026/12/09/analyst-attention-and-earnings/" data-stellar-page-meta="">
+<meta property="og:site_name" content="Janiszzz's Blog" data-stellar-page-meta="">
+<meta property="og:description" content="盈利预期从 10 亿元上调到 11 亿元，是原有机构改变了判断，还是新来了一家更乐观的机构？从 Wind 盈利预测出发，考察两种变化与财报、股价的关系。" data-stellar-page-meta="">
+<meta property="og:locale" content="zh_CN" data-stellar-page-meta="">
+<meta property="og:image" content="http://janiszzz.github.io/image/analyst-attention-and-earnings/portfolio-nav.png" data-stellar-page-meta="">
+<meta property="article:author" content="Janiszzz" data-stellar-page-meta="">
+<meta property="article:published_time" content="2026-12-09T04:00:00.000Z" data-stellar-page-meta="">
+<meta property="article:modified_time" content="2026-12-12T17:47:00.000Z" data-stellar-page-meta="">
+<meta property="article:tag" content="Wind" data-stellar-page-meta="">
+<meta property="article:tag" content="分析师预测" data-stellar-page-meta="">
+<meta property="article:tag" content="因子投资" data-stellar-page-meta="">
+<meta property="article:tag" content="机构覆盖" data-stellar-page-meta="">
+<meta property="article:tag" content="财报研究" data-stellar-page-meta="">
+<meta name="twitter:card" content="summary_large_image" data-stellar-page-meta="">
+<meta name="twitter:image" content="http://janiszzz.github.io/image/analyst-attention-and-earnings/portfolio-nav.png" data-stellar-page-meta=""><meta name="twitter:title" content="分析师预测的两重信息：盈利修正与机构关注" data-stellar-page-meta="">
+  
+  
+  <meta name="keywords" content="分析师预测,因子投资,机构覆盖,Wind,财报研究" data-stellar-page-meta="">
+
+  <!-- feed -->
+  
+
+  <link rel="preload" href="/css/main.css?v=2.0.0" as="style">
+  <link rel="stylesheet" href="/css/main.css?v=2.0.0">
+  <style>:root{--text-loading:"正在加载";--text-loading-error:"加载失败，请稍后重试。"}</style>
+
+
+  
+
+  
+
+  <script type="application/ld+json" data-stellar-page-meta="">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Janiszzz","sameAs":[],"image":"https://avatars.githubusercontent.com/u/23077509?v=4"},"dateCreated":"2026-12-09T12:00:00+08:00","dateModified":"2026-12-13T01:47:00+08:00","datePublished":"2026-12-09T12:00:00+08:00","description":"一家公司的盈利预期从 10 亿元上调至 11 亿元，可能只是多了一家机构。在 31,849 个可比的上修样本中，固定机构名单后，53.02% 的预测中位数保持不变。沿着这条线索，我们从财报误差追踪到股票收益，比较盈利修正与异常关注各自提供了什么信息。","headline":"分析师预测的两重信息：盈利修正与机构关注","mainEntityOfPage":{"@type":"WebPage","@id":"http://janiszzz.github.io/2026/12/09/analyst-attention-and-earnings/"},"publisher":{"@type":"Organization","name":"Janiszzz","sameAs":[],"image":"https://avatars.githubusercontent.com/u/23077509?v=4","logo":{"@type":"ImageObject","url":"https://avatars.githubusercontent.com/u/23077509?v=4"}},"url":"http://janiszzz.github.io/2026/12/09/analyst-attention-and-earnings/","image":["/image/analyst-attention-and-earnings/portfolio-nav.png"],"keywords":"分析师预测, 因子投资, 机构覆盖, Wind, 财报研究","thumbnailUrl":"/image/analyst-attention-and-earnings/portfolio-nav.png"}</script>
+  
+
+  <link rel="stylesheet" href="/css/stellar-icons.css?v=7c185ad1a9a79674">
+  <link rel="preload" as="script" href="/js/stellar-icons.js?v=39c6ac17e854ffe2">
+  
+  
+</head>
+<body data-page-type="content" data-page-layout="post" data-article-style="tech"><div data-stellar-runtime-region="" id="site-cover" class="site-cover"></div><div class="site-shell" id="start" data-regions="leftbar rightbar"><div class="site-workspace">
+<aside data-stellar-runtime-region="" id="leftbar-region" class="site-region site-region--leftbar" data-region="leftbar" aria-label="Leftbar"><div class="site-region__surface ui-surface"><div class="site-region__decoration" aria-hidden="true"></div><div class="site-region__viewport"><header class="site-region__header site-region__zone site-region__zone--top">
+    <div class="widget-instance widget-instance--brand" data-widget-id="leftbar:fixed:brand" data-presentation="leftbar" data-leftbar-rail="">
+<header class="brand-header brand-header--regular brand-header--site"><div class="brand-wrap"><a class="brand-image brand-image--avatar" href="/"><img no-lazy="" src="https://avatars.githubusercontent.com/u/23077509?v=4" alt="" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;"></a><a class="brand-title" href="/"><div class="brand-name">Janiszzz's Blog</div><div class="brand-tagline cap">2026Ver. | 用产出对抗孤独。</div></a></div><div class="brand-search">
+
+<div class="ui-collection" data-layout="list" data-variant="nav" data-density="auto">
+  
+    
+<button class="ui-collection__item ui-interactive card-hover card-hover--spotlight search-trigger has-hover-surface" type="button" title="搜索" aria-label="搜索" data-shell-action="open-search" data-search-instance="leftbar-brand-search" data-search-domain="blog" data-search-domain-label="博客" data-search-domain-blog="true">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Adapted from Google Material Icons by Material Design Authors - https://github.com/material-icons/material-icons/blob/master/LICENSE --><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3M3 13h3M3 18h8M16.83 13.83l3.76 3.76"></path><circle cx="14" cy="11" r="4"></circle></g></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">搜索</span>
+      
+      
+    </span>
+  
+  <kbd class="search-shortcut" aria-hidden="true">⌘K</kbd>
+
+  
+</button>
+
+  
+</div>
+
+
+</div></header>
+</div>
+  </header>
+  <div class="site-region__body site-region__zone site-region__zone--body">
+    <div class="widget-instance widget-instance--menu" data-widget-id="leftbar:fixed:menu" data-presentation="leftbar" data-leftbar-rail="">
+
+
+<nav class="menu dis-select">
+<div class="ui-collection" data-layout="grid" data-variant="icon" data-density="auto" style="--ui-columns:4">
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-active is-themed" href="/" title="博客" aria-current="page" style="--item-theme:#4db6ac;" aria-label="博客">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M5.87868 2.87868C5 3.75736 5 5.17157 5 8V16C5 18.8284 5 20.2426 5.87868 21.1213C6.75736 22 8.17157 22 11 22H13C15.8284 22 17.2426 22 18.1213 21.1213C19 20.2426 19 18.8284 19 16V8C19 5.17157 19 3.75736 18.1213 2.87868C17.2426 2 15.8284 2 13 2H11C8.17157 2 6.75736 2 5.87868 2.87868ZM8.25 17C8.25 16.5858 8.58579 16.25 9 16.25H12C12.4142 16.25 12.75 16.5858 12.75 17C12.75 17.4142 12.4142 17.75 12 17.75H9C8.58579 17.75 8.25 17.4142 8.25 17ZM9 12.25C8.58579 12.25 8.25 12.5858 8.25 13C8.25 13.4142 8.58579 13.75 9 13.75H15C15.4142 13.75 15.75 13.4142 15.75 13C15.75 12.5858 15.4142 12.25 15 12.25H9ZM8.25 9C8.25 8.58579 8.58579 8.25 9 8.25H15C15.4142 8.25 15.75 8.58579 15.75 9C15.75 9.41421 15.4142 9.75 15 9.75H9C8.58579 9.75 8.25 9.41421 8.25 9Z" clip-rule="evenodd"></path><path d="M5.23525 4.05811C5 4.94139 5 6.17689 5 7.99985V15.9999C5 17.8229 5 19.0584 5.23527 19.9417L5 19.9238C4.02491 19.8279 3.36857 19.6111 2.87868 19.1212C2 18.2425 2 16.8283 2 13.9999V9.99991C2 7.17148 2 5.75726 2.87868 4.87859C3.36857 4.3887 4.02491 4.17194 5 4.07602L5.23525 4.05811Z" opacity=".5"></path><path d="M18.7646 19.9417C18.9999 19.0584 18.9999 17.8229 18.9999 15.9999V7.99985C18.9999 6.17689 18.9999 4.94139 18.7647 4.05811L18.9999 4.07602C19.975 4.17194 20.6314 4.3887 21.1212 4.87859C21.9999 5.75726 21.9999 7.17148 21.9999 9.99991V13.9999C21.9999 16.8283 21.9999 18.2425 21.1212 19.1212C20.6314 19.6111 19.975 19.8279 18.9999 19.9238L18.7646 19.9417Z" opacity=".5"></path></g></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">博客</span>
+      
+      
+    </span>
+  
+  
+  <span class="ui-collection__indicator"></span>
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-themed" href="/wiki/betalens/" title="教程" style="--item-theme:#7e57c2;" aria-label="教程">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="currentColor"><path d="M12 20.0283V18H8L8 20.0283C8 20.3054 8 20.444 8.09485 20.5C8.18971 20.556 8.31943 20.494 8.57888 20.3701L9.82112 19.7766C9.9089 19.7347 9.95279 19.7138 10 19.7138C10.0472 19.7138 10.0911 19.7347 10.1789 19.7767L11.4211 20.3701C11.6806 20.494 11.8103 20.556 11.9051 20.5C12 20.444 12 20.3054 12 20.0283Z" opacity=".5"></path><path d="M8 18H7.42598C6.34236 18 5.96352 18.0057 5.67321 18.0681C5.15982 18.1785 4.71351 18.4151 4.38811 18.7347C4.27837 18.8425 4.22351 18.8964 4.09696 19.2397C3.97041 19.5831 3.99045 19.7288 4.03053 20.02C4.03761 20.0714 4.04522 20.1216 4.05343 20.1706C4.16271 20.8228 4.36259 21.1682 4.66916 21.4142C4.97573 21.6602 5.40616 21.8206 6.21896 21.9083C7.05566 21.9986 8.1646 22 9.75461 22H14.1854C15.7754 22 16.8844 21.9986 17.7211 21.9083C18.5339 21.8206 18.9643 21.6602 19.2709 21.4142C19.5774 21.1682 19.7773 20.8228 19.8866 20.1706C19.9784 19.6228 19.9965 18.9296 20 18H12V20.0283C12 20.3054 12 20.444 11.9051 20.5C11.8103 20.556 11.6806 20.494 11.4211 20.3701L10.1789 19.7767C10.0911 19.7347 10.0472 19.7138 10 19.7138C9.95279 19.7138 9.9089 19.7347 9.82112 19.7766L8.57888 20.3701C8.31943 20.494 8.18971 20.556 8.09485 20.5C8 20.444 8 20.3054 8 20.0283V18Z"></path><path d="M4.72718 2.73332C5.03258 2.42535 5.46135 2.22456 6.27103 2.11478C7.10452 2.00177 8.2092 2 9.7931 2H14.2069C15.7908 2 16.8955 2.00177 17.729 2.11478C18.5387 2.22456 18.9674 2.42535 19.2728 2.73332C19.5782 3.0413 19.7773 3.47368 19.8862 4.2902C19.9982 5.13073 20 6.24474 20 7.84202L20 18H7.42598C6.34236 18 5.96352 18.0057 5.67321 18.0681C5.15982 18.1785 4.71351 18.4151 4.38811 18.7347C4.27837 18.8425 4.22351 18.8964 4.09696 19.2397C4.02435 19.4367 4 19.5687 4 19.7003V7.84202C4 6.24474 4.00176 5.13073 4.11382 4.2902C4.22268 3.47368 4.42179 3.0413 4.72718 2.73332Z" opacity=".5"></path><path d="M7.25 7C7.25 6.58579 7.58579 6.25 8 6.25H16C16.4142 6.25 16.75 6.58579 16.75 7C16.75 7.41421 16.4142 7.75 16 7.75H8C7.58579 7.75 7.25 7.41421 7.25 7Z"></path><path d="M8 9.75C7.58579 9.75 7.25 10.0858 7.25 10.5C7.25 10.9142 7.58579 11.25 8 11.25H13C13.4142 11.25 13.75 10.9142 13.75 10.5C13.75 10.0858 13.4142 9.75 13 9.75H8Z"></path></g></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">教程</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-themed" href="/about/" title="关于" style="--item-theme:#81c784;" aria-label="关于">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="currentColor"><path d="M20 12C20 16.4183 16.4183 20 12 20C7.58172 20 4 16.4183 4 12C4 7.58172 7.58172 4 12 4C16.4183 4 20 7.58172 20 12Z" opacity=".5"></path><path d="M17.7124 5.45331C18.7593 5.25995 19.7184 5.19444 20.5094 5.30066C21.2797 5.40411 22.0451 5.69443 22.4649 6.36546C22.9112 7.07875 22.7767 7.90702 22.4527 8.62306C22.1234 9.35067 21.5345 10.1218 20.7806 10.8912C19.2652 12.4379 16.9446 14.1173 14.1835 15.5883C11.4214 17.0599 8.68924 18.0721 6.49015 18.5079C5.39463 18.7249 4.39197 18.807 3.56745 18.709C2.76731 18.614 1.96779 18.3262 1.53503 17.6345C1.06423 16.882 1.23859 16.0043 1.60462 15.2551C1.97963 14.4875 2.63744 13.6693 3.47686 12.8522L4 12.4165C4 12.6349 4.08336 13.1257 4.16811 13.5624C4.21263 13.7918 4.25753 14.0062 4.29093 14.1584C3.6391 14.8237 3.19304 15.421 2.95236 15.9136C2.67513 16.481 2.74418 16.7391 2.80665 16.8389C2.87948 16.9553 3.1117 17.1443 3.74441 17.2195C4.35275 17.2918 5.18406 17.2375 6.1986 17.0365C8.21962 16.636 10.8118 15.685 13.4782 14.2644C16.1457 12.8433 18.3298 11.2493 19.7092 9.84143C20.4027 9.13359 20.8587 8.50726 21.0861 8.00467C21.3187 7.4905 21.2526 7.25586 21.1933 7.16105C21.1231 7.04882 20.9042 6.86715 20.3097 6.78731C19.7683 6.7146 19.0378 6.74602 18.1466 6.89948L16.8697 5.65597C17.2085 5.55454 17.5278 5.48526 17.7124 5.45331Z"></path></g></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">关于</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-themed" href="/album/" title="相册" style="--item-theme:#ef9a9a;" aria-label="相册">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="currentColor"><path d="M13.6288 20.4718L13.0867 21.3877C12.6035 22.204 11.3965 22.204 10.9133 21.3877L10.3712 20.4718C9.95073 19.7614 9.74049 19.4063 9.40279 19.2098C9.06509 19.0134 8.63992 19.0061 7.78958 18.9915C6.53422 18.9698 5.74689 18.8929 5.08658 18.6194C3.86144 18.1119 2.88807 17.1386 2.3806 15.9134C2 14.9946 2 13.8297 2 11.5V10.5C2 7.22657 2 5.58985 2.7368 4.38751C3.14908 3.71473 3.71473 3.14908 4.38751 2.7368C5.58985 2 7.22657 2 10.5 2H13.5C16.7734 2 18.4101 2 19.6125 2.7368C20.2853 3.14908 20.8509 3.71473 21.2632 4.38751C22 5.58985 22 7.22657 22 10.5V11.5C22 13.8297 22 14.9946 21.6194 15.9134C21.1119 17.1386 20.1386 18.1119 18.9134 18.6194C18.2531 18.8929 17.4658 18.9698 16.2104 18.9915C15.36 19.0061 14.9349 19.0134 14.5972 19.2098C14.2595 19.4062 14.0492 19.7614 13.6288 20.4718Z" opacity=".5"></path><path d="M10.9901 14.3082C9.6633 13.3304 7.5 11.4674 7.5 9.71476C7.5 7.03759 9.97507 6.03807 12 8.10615C14.0249 6.03807 16.5 7.03759 16.5 9.71475C16.5 11.4674 14.3367 13.3304 13.0099 14.3082C12.5558 14.643 12.3287 14.8103 12 14.8103C11.6713 14.8103 11.4442 14.643 10.9901 14.3082Z"></path></g></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">相册</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+</div>
+
+</nav>
+
+</div>
+    <div class="widgets widget-stack widget-stack--leftbar widget-stack--body"><div class="widget-instance widget-instance--recent" data-widget-id="leftbar:1:recent" data-presentation="leftbar">
+
+<widget class="widget-wrapper slide-up recent-widget">
+  
+    <div class="widget-header dis-select">
+      <span class="name">最近更新</span>
+      
+    </div>
+  
+  <div class="widget-body"><div class="ui-collection" data-layout="list" data-variant="nav" data-density="compact">
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/12/09/market-state-sharpe-rules/" title="同一道门槛，为什么帮了双均线，却拖累了动量？" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">同</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">同一道门槛，为什么帮了双均线，却拖累了动量？</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/12/09/analyst-attention-and-earnings/" title="分析师预测的两重信息：盈利修正与机构关注" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">分</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">分析师预测的两重信息：盈利修正与机构关注</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/12/12/betalens-cnn-trend/" title="看错涨跌，为什么还能选股？A 股 CNN 价格趋势因子复现" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">看</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">看错涨跌，为什么还能选股？A 股 CNN 价格趋势因子复现</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/12/09/informed-trading-and-manipulation/" title="订单流中的信息、流动性与收益预测：市场微观结构与实证资产定价文献综述" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">订</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">订单流中的信息、流动性与收益预测：市场微观结构与实证资产定价文献综述</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/10/26/market-tail-risk-review/" title="市场尾部风险综述：从极端损失的度量到风险溢价与组合管理" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">市</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">市场尾部风险综述：从极端损失的度量到风险溢价与组合管理</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/10/11/%E6%96%87%E7%8C%AE%E7%BB%BC%E8%BF%B0-%E6%8B%A9%E6%97%B6%E7%AD%96%E7%95%A5%E6%95%88%E6%9E%9C%E8%AF%84%E4%BB%B7%E4%BD%93%E7%B3%BB/" title="从高 Sharpe 到可信择时：量化金融择时策略的效果评价体系" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">从</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">从高 Sharpe 到可信择时：量化金融择时策略的效果评价体系</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/08/30/Alpha12%E5%8F%82%E6%95%B0%E6%8C%96%E6%8E%98%E5%88%86%E6%9E%90-%E9%87%8F%E4%BB%B7%E8%83%8C%E7%A6%BB%E5%9B%A0%E5%AD%90%E7%9A%84%E5%8F%82%E6%95%B0%E6%95%8F%E6%84%9F%E6%80%A7%E7%A0%94%E7%A9%B6/" title="Alpha12参数挖掘分析：量价背离因子的参数敏感性研究" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">A</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">Alpha12参数挖掘分析：量价背离因子的参数敏感性研究</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2021/06/15/%E8%A5%BF%E6%96%B9%E7%BB%8F%E6%B5%8E%E6%80%9D%E6%83%B3%E5%8F%B2%E7%AC%94%E8%AE%B0/" title="西方经济思想史笔记" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">西</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">西方经济思想史笔记</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2021/02/09/%E7%BB%8F%E6%B5%8E%E5%AD%A6%E8%A7%86%E8%A7%92%E4%B8%8B%E7%9A%84%E7%8A%AF%E7%BD%AA%E8%A1%8C%E4%B8%BA/" title="经济学视角下的犯罪行为" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">经</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">经济学视角下的犯罪行为</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2021/02/09/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E7%9A%84%E5%87%BA%E7%8E%B0%E6%B6%88%E9%99%A4%E5%89%A5%E5%89%8A%E4%BA%86%E5%90%97%EF%BC%9F/" title="人工智能的出现消除剥削了吗？" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">人</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">人工智能的出现消除剥削了吗？</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+</div></div>
+  
+</widget>
+
+
+</div></div>
+  </div>
+  <footer class="site-region__footer">
+    
+    <div class="site-region__system ui-collection" data-layout="inline" data-variant="nav" data-density="compact">
+      <div class="site-region__settings"><div class="widget-instance widget-instance--settings" data-widget-id="leftbar:fixed:settings" data-presentation="leftbar" data-leftbar-rail="">
+<a class="settings-widget ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/settings/" data-profile-provider="" data-profile-identity-enabled="false" data-profile-fallback-avatar="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/avatar/round/3442075.svg" data-settings-placement="leftbar" data-settings-label="设置" aria-label="设置" title="设置">
+  <span class="settings-widget__avatar" aria-hidden="true">
+    <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M12.4277 2C11.3139 2 10.2995 2.6007 8.27081 3.80211L7.58466 4.20846C5.55594 5.40987 4.54158 6.01057 3.98466 7C3.42773 7.98943 3.42773 9.19084 3.42773 11.5937V12.4063C3.42773 14.8092 3.42773 16.0106 3.98466 17C4.54158 17.9894 5.55594 18.5901 7.58466 19.7915L8.27081 20.1979C10.2995 21.3993 11.3139 22 12.4277 22C13.5416 22 14.5559 21.3993 16.5847 20.1979L17.2708 19.7915C19.2995 18.5901 20.3139 17.9894 20.8708 17C21.4277 16.0106 21.4277 14.8092 21.4277 12.4063V11.5937C21.4277 9.19084 21.4277 7.98943 20.8708 7C20.3139 6.01057 19.2995 5.40987 17.2708 4.20846L16.5847 3.80211C14.5559 2.6007 13.5416 2 12.4277 2Z" clip-rule="evenodd" opacity=".5"></path><path d="M12.4277 8.25C10.3567 8.25 8.67773 9.92893 8.67773 12C8.67773 14.0711 10.3567 15.75 12.4277 15.75C14.4988 15.75 16.1777 14.0711 16.1777 12C16.1777 9.92893 14.4988 8.25 12.4277 8.25Z"></path></g></svg></span>
+  </span>
+  <span class="settings-widget__name ui-collection__title">设置</span>
+</a>
+</div></div>
+      <button type="button" class="leftbar-state-toggle ui-collection__item ui-interactive card-hover card-hover--spotlight is-icon-only" aria-label="Collapse leftbar" aria-expanded="true" data-shell-action="toggle-leftbar"><span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M3.172 4.172C2 5.343 2 7.229 2 11v2c0 3.771 0 5.657 1.172 6.828S6.229 21 10 21h5V3h-5C6.229 3 4.343 3 3.172 4.172" clip-rule="evenodd" opacity=".5"></path><path fill="currentColor" d="M5.5 9.25a.75.75 0 0 0 0 1.5h6a.75.75 0 0 0 0-1.5zm1 4a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 0-1.5zM22 13v-2c0-3.771 0-5.657-1.172-6.828c-.974-.975-3.192-1.139-5.828-1.166v17.988c2.636-.027 4.854-.191 5.828-1.166C22 18.657 22 16.771 22 13"></path></svg></span></button>
+    </div>
+  </footer></div></div></aside>
+<main data-stellar-runtime-region="" class="site-main" id="main">
+
+
+<div class="article-banner-wrap slide-up"><div class="article banner top" style="--bg-url:url('/image/analyst-attention-and-earnings/portfolio-nav.png')"><img class="lazy bg" data-src="/image/analyst-attention-and-earnings/portfolio-nav.png" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1546" height="1161" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[215.8493,12.8053,96.0299,1]}" data-stellar-image-source="/image/analyst-attention-and-earnings/portfolio-nav.png">
+  <div class="content" data-text-adaptive="split">
+    <div class="banner-mask banner-mask-top" aria-hidden="true"></div><div class="banner-mask banner-mask-bottom" aria-hidden="true"></div>
+    <div class="top bread-nav footnote"><div class="top-row"><div class="left" id="breadcrumb"><a class="cap breadcrumb" href="/">主页</a>
+<span class="sep"></span><a class="cap breadcrumb" href="/">文章</a><span class="sep"></span><a class="cap breadcrumb-link" href="/categories/%E9%87%8F%E5%8C%96%E7%A0%94%E7%A9%B6/">量化研究</a>
+</div></div><div class="meta-row">
+<div class="flex-row" id="post-meta"><span class="text created">发布于：<time datetime="2026-12-09T04:00:00.000Z">2026年12月9日</time></span><span class="sep updated"></span><span class="text updated">更新于：<time datetime="2026-12-12T17:47:00.000Z">2026年12月13日</time></span></div>
+</div></div>
+    
+    <div class="bottom only-title">
+      
+      <div class="text-area">
+        <h1 class="text title"><span>分析师预测的两重信息：盈利修正与机构关注</span></h1>
+        
+      </div>
+    </div>
+    
+  </div>
+  </div></div>
+<article class="md-text content slide-up"><div class="has-jax" data-mathjax-marker="" hidden="" aria-hidden="true"></div>
+
+<p>三家机构预测同一家公司今年的归母净利润，分别报出 8 亿、10 亿和 12 亿元。取中位数，市场的一致预期是 10 亿元。</p>
+<p>一个月后，一致预期升至 11 亿元。可能是第二家机构把预测从 10 亿调到了 11 亿，也可能是原来三家都没动，第四家报出了 16 亿。后一种情形下，排在中间的两个数是 10 亿和 12 亿，平均起来恰好也是 11 亿。</p>
+<p><strong>同样是上修一亿元，一次变的是判断，另一次变的是参与判断的人。</strong></p>
+<p>我们用 Wind 的 A 股盈利预测重算了一致预期。比较相隔 20 个交易日的两份名单，共有 31,849 个上修样本在两期都能找到至少三家共同机构。只用这些共同机构重算，<strong>53.02% 的样本中，预测中位数持平；另有 3.58% 反而下降。</strong></p>
+<p>那么，研究盈利预期时，应该固定机构名单，还是把名单的变化也当作一条消息？</p>
+<!--more-->
+
+<h2 id="一、财报与股价给出两种答案"><a href="#一、财报与股价给出两种答案" class="headerlink" title="一、财报与股价给出两种答案" data-stellar-navigation=""></a>一、财报与股价给出两种答案</h2><p>如果想知道分析师对经营状况的判断有没有改善，固定名单是很自然的做法。新来的机构报出 16 亿元，并没有改变原来三家对公司的看法。等年报公布，我们还可以逐一核对，谁的预测更接近实际利润。</p>
+<p>但对投资者而言，第四家机构为什么偏偏在这个月开始跟踪，同样值得问。它可能率先看到了订单回暖，也可能只是注意到了股价上涨。前一种情形下，研究活动可能走在价格之前；后一种情形下，买入时机也许已经过去。</p>
+<p>这就需要两种检验。<strong>用财报衡量分析师对经营变化的判断，用预测发布后的收益衡量当时的价格还留下了多少机会。</strong> 两者可以相去甚远。一份报告即使准确预见了利润增长，只要股价在我们能买入之前就已充分反应，预测得再准，交易也未必有利可图。</p>
+<p>我们先看分析师的预测比依据公开财报所作的推算准多少，再考察机构选择研究哪些公司，最后把盈利修正与机构关注分别做成因子。在 2016 至 2025 年的零费用多空回测中，一致预期上修组合的年化收益最高，为 9.78%；异常关注组合的最大回撤最小，为 8.35%。理解这两条净值曲线，恰好要回到开头的第四家机构。</p>
+<h2 id="二、从一行预测到一份可比的共识"><a href="#二、从一行预测到一份可比的共识" class="headerlink" title="二、从一行预测到一份可比的共识" data-stellar-navigation=""></a>二、从一行预测到一份可比的共识</h2><p>Wind「机构预测大全」的 5 个工作簿共含 34 张工作表、767,673 条记录。每行列出股票、预测日期、机构和研究员，以及归母净利润、营业收入和每股收益（EPS）的上年实际值、当年预测值与次年预测值。</p>
+<p>比较两次预测，先要对准财年。以 2020 年为基准的工作表中，<code>YE</code> 指向 2020 年，<code>Y+1E</code> 指向 2021 年。到了 2021 年，后一个数字就该与新表中的 <code>YE</code> 比较。若一直沿用同一列，即使分析师完全没有修改预测，也会把两个年度之间的预期增长误算成一次上修。</p>
+<p>入库时，<code>analyst_forecast_export</code> 按工作表保存基准财年和查询区间，<code>analyst_forecast_record</code> 保留原始明细。研究时再把每行拆成两个目标财年的观测。合并 16 条重复来源后，共有 1,535,330 条观测，每条都能追溯到原文件、工作表和行号。各项指标的有效样本量取决于预测值和财报实际值能否配对。</p>
+<p>这里有三个容易混用的概念。</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>计量方法</th>
+<th>它回答的问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>预测覆盖</td>
+<td>窗口内出现过预测记录，匿名也计入</td>
+<td>有没有机构给出过预测？</td>
+</tr>
+<tr>
+<td>机构家数</td>
+<td>机构与署名均可识别，按机构去重，跨财年、多次更新只计一家</td>
+<td>有多少家机构在跟踪？</td>
+</tr>
+<tr>
+<td>一致预期</td>
+<td>对同一财年，取近 120 个自然日内各机构最近一次有效预测的中位数，至少三家</td>
+<td>这些机构对利润的典型判断是多少？</td>
+</tr>
+</tbody></table></div>
+<p>原始数据中有 66,487 条记录隐去了身份。它们可以证明某只股票受到关注，却无法告诉我们背后有几家机构。计算一致预期时，同一家机构同日有多个署名，先在机构内部取中位数，再与其他机构汇总。按完整身份、股票、日期和目标财年核对，三项指标的实名记录均未发现数值冲突。</p>
+<p>利润和收入由万元换算为元，EPS 保留元/股。导出表中的上年实际值只用来核对单位与口径。回到历史上的某一天，已知业绩取自当时已披露的合并利润表，收益和交易状态取自行情库，行业按申万一级行业的历史成分区间匹配。</p>
+<p><strong>样本有两处空白会影响后文。</strong> 一是预测记录覆盖 2009 至 2011 年及 2015 至 2026 年，中间三年缺失，不能记作零覆盖。二是本地证券库中的 343 只已退市股票，只有 3 只出现在这批预测中。历史样本明显偏向存续公司。预测数据截至 2026 年 11 月 27 日，行情截至 11 月 6 日；主要收益检验使用 2016 至 2025 年的信号。</p>
+<h2 id="三、分析师最擅长预测什么？"><a href="#三、分析师最擅长预测什么？" class="headerlink" title="三、分析师最擅长预测什么？" data-stellar-navigation=""></a>三、分析师最擅长预测什么？</h2><h3 id="1-收入比利润容易预测，亏损最容易漏判"><a href="#1-收入比利润容易预测，亏损最容易漏判" class="headerlink" title="1. 收入比利润容易预测，亏损最容易漏判" data-stellar-navigation=""></a>1. 收入比利润容易预测，亏损最容易漏判</h3><p>先看 2015 至 2025 财年。预测须早于本地留存的首次正式年报披露日，披露日距财年末不超过 370 天。比较对象是一条只依赖公开财报的基准：用年报和最新季报计算过去十二个月（TTM）的业绩，再按最近两年的年度变化外推，并限制外推幅度。</p>
+<p>误差采用对称平均绝对百分比误差（sMAPE）。对单条预测，记预测值为 $\widehat P$、实际值为 $P$，则</p>
+$$
+\operatorname{sMAPE}(\widehat P,P)=\frac{2|\widehat P-P|}{|\widehat P|+|P|}.
+$$
+
+<p>两者均为零时记为零。误差介于 0 和 200% 之间，越低越好。预测与实际一盈一亏时，误差达到 200%。表中的增减方向均相对于预测时最近一期已公开的年度数值判断。</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th align="right">有效预测数</th>
+<th align="right">分析师平均 sMAPE</th>
+<th align="right">公开财报基准平均 sMAPE</th>
+<th align="right">增减方向正确率</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>归母净利润</td>
+<td align="right">1,160,207</td>
+<td align="right">45.63%</td>
+<td align="right">55.07%</td>
+<td align="right">73.89%</td>
+</tr>
+<tr>
+<td>营业收入</td>
+<td align="right">1,149,098</td>
+<td align="right">18.35%</td>
+<td align="right">22.70%</td>
+<td align="right">84.70%</td>
+</tr>
+<tr>
+<td>EPS 可比子样本</td>
+<td align="right">696,548</td>
+<td align="right">45.25%</td>
+<td align="right">—</td>
+<td align="right">—</td>
+</tr>
+</tbody></table></div>
+<p>分析师判断利润增减的正确率接近四分之三。可一旦把问题换成“公司会不会亏钱”，结果就大不相同：<strong>在实际亏损的样本中，只有 11.37% 的预测报出了亏损。</strong> 实际盈亏状态相较已公开年报发生转折时，预测对新状态的判断也只有 36.30% 正确。</p>
+<p>这两组数字可以同时成立。一家公司从盈利 10 亿元滑向亏损 1 亿元，分析师若预计仍能赚 2 亿元，就判断对了利润下降的方向，却错过了由盈转亏的关口。对依赖盈利估值的投资者，后一项错误往往更要紧。</p>
+<p>离年报更近一些，判断会改善多少？我们从实际公告日分别往前推 180、90 和 30 天，在每个截点，为每个研究员、每只股票和每个目标财年保留此前 120 天内最近的一次预测。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/analyst-attention-and-earnings/earnings-error.png" alt="财报披露前 180、90、30 天的归母净利润预测误差及公开财报基准" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1476" height="855" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[183.216,24.9832,82.5313,1]}" data-stellar-image-source="/image/analyst-attention-and-earnings/earnings-error.png"></p>
+<p><em>图 1　离年报越近，双方误差都在下降。三个截点分别有 154,963、134,793 和 48,892 条实名利润预测。这里按实际公告日回溯，在全部可用年份中独立选样。</em></p>
+<p>公告前 180 天，分析师与公开基准的平均误差分别为 29.60% 和 36.89%；到公告前 30 天，已降至 18.82% 和 25.35%。有意思的是，分析师的领先幅度从 7.29 个百分点略收窄至 6.53 个百分点，中间的 90 天截点为 6.70 个百分点。</p>
+<p>对投资者来说，等待的代价是这五个月里的价格变化。要衡量多等五个月是否值得，可以固定三个截点都有预测的股票和财年，把这段时间里少犯的预测错误，与已经发生的股价涨跌放在一起看。</p>
+<h3 id="2-接近-0-98-的相关系数，多少来自公司规模？"><a href="#2-接近-0-98-的相关系数，多少来自公司规模？" class="headerlink" title="2. 接近 0.98 的相关系数，多少来自公司规模？" data-stellar-navigation=""></a>2. 接近 0.98 的相关系数，多少来自公司规模？</h3><p>预测利润与实际利润的 Pearson 相关系数高达 0.978。即使只知道一家大型银行通常比一家小型制造企业赚得多，也能排对不少公司的利润高低。真正考验分析师的地方，是判断同一家公司的盈利会怎样变化。</p>
+<p>我们从预测值和实际值中分别减去当时已公开的最近年度金额，再除以该年度金额的绝对值。分母下限为 100 万元，以免微利企业的微小变化被过度放大。</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>预测值与实际值的相关性</th>
+<th align="right">归母净利润</th>
+<th align="right">营业收入</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>金额水平，Pearson</td>
+<td align="right">0.978</td>
+<td align="right">0.987</td>
+</tr>
+<tr>
+<td>缩放后的变化，Pearson</td>
+<td align="right">0.592</td>
+<td align="right">0.708</td>
+</tr>
+<tr>
+<td>缩放后的变化，Spearman</td>
+<td align="right">0.534</td>
+<td align="right">0.683</td>
+</tr>
+</tbody></table></div>
+<p>改看变化后，相关性明显下降，收入仍比利润更容易预测。接下来要问的是，公开财报本身已经透露了多少变化，分析师又补充了多少？</p>
+<h3 id="3-加入分析师预测，利润方向判断提高了-9-37-个百分点"><a href="#3-加入分析师预测，利润方向判断提高了-9-37-个百分点" class="headerlink" title="3. 加入分析师预测，利润方向判断提高了 9.37 个百分点" data-stellar-navigation=""></a>3. 加入分析师预测，利润方向判断提高了 9.37 个百分点</h3><p>我们用两套模型预测上节定义的利润变化。基准模型使用公开财报外推值和距实际公告的天数，第二套模型再加入分析师预测。两者都用 2015 至 2020 年间发布、且在 2020 年末前已知结果的样本估计，随后固定参数。</p>
+<p>下表按预测发布年份取 2023 至 2025 年，共有 160,208 条观测，涉及 6,857 个股票与财年的组合。每个股票年度权重相同，避免热门公司的密集更新主导结果。</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>评价指标</th>
+<th align="right">公开财报模型</th>
+<th align="right">加入分析师预测</th>
+<th align="right">改善幅度</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>平均绝对误差</td>
+<td align="right">0.861</td>
+<td align="right">0.679</td>
+<td align="right">下降 21.2%</td>
+</tr>
+<tr>
+<td>均方根误差</td>
+<td align="right">1.550</td>
+<td align="right">1.404</td>
+<td align="right">下降 9.4%</td>
+</tr>
+<tr>
+<td>利润变化方向正确率</td>
+<td align="right">61.41%</td>
+<td align="right">70.78%</td>
+<td align="right">提高 9.37 个百分点</td>
+</tr>
+</tbody></table></div>
+<p>这里的 70.78% 是模型在后续年份的成绩。前文的 73.89% 直接统计单条预测的方向，两者的样本和权重不同。实际公告日也只用于这类事后比较，后文构造交易信号时另按当日能够取得的信息计算。</p>
+<h3 id="4-偏离共识越远，研究水平越高吗？"><a href="#4-偏离共识越远，研究水平越高吗？" class="headerlink" title="4. 偏离共识越远，研究水平越高吗？" data-stellar-navigation=""></a>4. 偏离共识越远，研究水平越高吗？</h3><p>把一份新预测与发布前其他机构的预测中位数比较，便能观察它给旧共识带来了多大修正。我们把偏离幅度超过 5% 的预测单列出来。分母取旧共识和最近已公开年度利润两者绝对值中的较大者，最低为 100 万元。每家机构对同一股票、同一财年，在每个提前期区间只保留最近一次预测。</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>距年报披露</th>
+<th>与旧共识的距离</th>
+<th align="right">观测数</th>
+<th align="right">新预测平均误差</th>
+<th align="right">旧共识平均误差</th>
+<th align="right">平均改善（百分点）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>91 至 180 天</td>
+<td>超过 5%</td>
+<td align="right">38,825</td>
+<td align="right">28.78%</td>
+<td align="right">35.45%</td>
+<td align="right">6.66</td>
+</tr>
+<tr>
+<td>91 至 180 天</td>
+<td>不超过 5%</td>
+<td align="right">49,565</td>
+<td align="right">13.15%</td>
+<td align="right">13.37%</td>
+<td align="right">0.23</td>
+</tr>
+<tr>
+<td>181 至 365 天</td>
+<td>超过 5%</td>
+<td align="right">69,567</td>
+<td align="right">42.09%</td>
+<td align="right">46.54%</td>
+<td align="right">4.45</td>
+</tr>
+<tr>
+<td>181 至 365 天</td>
+<td>不超过 5%</td>
+<td align="right">81,094</td>
+<td align="right">23.54%</td>
+<td align="right">23.68%</td>
+<td align="right">0.13</td>
+</tr>
+</tbody></table></div>
+<p><em>误差均为 sMAPE。改善幅度先按逐条误差之差求均值，再四舍五入。</em></p>
+<p>提前三到六个月时，明显偏离共识的预测平均把误差缩小了 6.66 个百分点。可这组预测自身的误差仍有 28.78%，是贴近共识组的两倍多。<strong>纠正旧共识最多的人，未必是绝对误差最小的人。</strong> 两组面对的预测难度原本就不同。</p>
+<p>这也给“研究深度”提供了一个可检验的尺度：在同一家公司、同一财年、相近的提前期内，谁能持续比同行更准？至于判断来自行业跟踪、公开预告还是独立推算，需要把研报原文与业绩预告、快报的发布时间逐一对齐。</p>
+<h2 id="四、谁能持续比同行更准？"><a href="#四、谁能持续比同行更准？" class="headerlink" title="四、谁能持续比同行更准？" data-stellar-navigation=""></a>四、谁能持续比同行更准？</h2><h3 id="1-相对优势比绝对误差更适合评价研究能力"><a href="#1-相对优势比绝对误差更适合评价研究能力" class="headerlink" title="1. 相对优势比绝对误差更适合评价研究能力" data-stellar-navigation=""></a>1. 相对优势比绝对误差更适合评价研究能力</h3><p>一家机构专门跟踪经营稳定的公司，另一家常在行业转折期率先发布预测。直接按绝对误差排名，前者往往占优。我们换一个标准：每次发布新预测时，与当时其他机构的共识相比，它把误差缩小了多少？</p>
+$$
+G_{j,i,y}=\operatorname{sMAPE}(C_{-j},P_{i,y})-\operatorname{sMAPE}(\widehat P_{j,i,y},P_{i,y}).
+$$
+
+<p>其中，$P_{i,y}$ 是公司 $i$ 在财年 $y$ 的实际利润，$C_{-j}$ 是新预测发布日前、剔除本机构后至少两家同行的预测中位数。$G$ 为正，表示这次预测比旧共识更接近实际利润。</p>
+<p>在 438,560 条观测中，控制同一股票、财年和提前期区间的平均预测难度、公开基准误差及年度效应后，提前天数加一取自然对数的回归系数为 −0.0194，按股票聚类的 95% 置信区间为 [−0.0214, −0.0174]。换算成更直观的时间，距公告 180 天给出的预测，相比提前 90 天给出的预测，平均少了约 1.3 个百分点的相对优势。</p>
+<p>给机构和研究员评分时，先在每个股票年度内汇总，再给各股票年度相同权重。研究员按“机构＋署名”识别，多人联名视为一个团队，同名但任职机构不同则分开统计。按至少覆盖 10 只股票、3 个财年和 30 个股票年度的标准，共有 97 家机构、2,097 名研究员或署名团队达到评分门槛。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/analyst-attention-and-earnings/skill-stability.png" alt="机构与研究员或署名团队相邻两个财年的相对准确性排名相关系数" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1476" height="855" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[171.0643,7.1599,97.088,1]}" data-stellar-image-source="/image/analyst-attention-and-earnings/skill-stability.png"></p>
+<p><em>图 2　今年预测得更准的机构，明年排名往往仍然靠前。逐年比较相邻两年的 Spearman 秩相关，要求每个参评对象每年至少有 10 个股票年度，两年至少有 10 个共同参评对象。各年实际可比的机构为 56 至 71 家，研究员或团队为 316 至 864 个。</em></p>
+<p>十组相邻年度的排名相关系数取算术平均，机构为 <strong>0.460</strong>，研究员或团队为 <strong>0.338</strong>。机构的相对排名更稳定。研究框架和行业积累可以在团队内延续，而人员流动、联名方式和覆盖范围的改变都可能影响个人排名。若要区分这些解释，可以专门追踪研究员变更机构前后，对同一批公司的预测表现。</p>
+<h3 id="2-多一家机构，增加了多少独立判断？"><a href="#2-多一家机构，增加了多少独立判断？" class="headerlink" title="2. 多一家机构，增加了多少独立判断？" data-stellar-navigation=""></a>2. 多一家机构，增加了多少独立判断？</h3><p>排名有一定延续性，机构之间的错误也有很强的共性。以年报前 90 天为截点，保留两家机构都预测过的股票年度，比较它们各自高估或低估利润的程度。在至少有 100 个共同股票年度的 1,331 对机构中，有符号预测误差的 Spearman 相关系数中位数达到 <strong>0.804</strong>。</p>
+<p>假设两家机构长期在同一批公司上高估利润。某天它们同时调高预测，可能只是对同一份公告作出了相似反应。反过来，两家过去很少在同一处犯错的机构，这次却先后上修，第二份报告或许更有分量。</p>
+<p>这给出了两种使用历史记录的方式：一是给过去更准的机构更高权重；二是看新报告与已有判断有多大重合。第九节检验了第一种做法，第二种则留给新样本。</p>
+<h2 id="五、谁出现在预测名单上？"><a href="#五、谁出现在预测名单上？" class="headerlink" title="五、谁出现在预测名单上？" data-stellar-navigation=""></a>五、谁出现在预测名单上？</h2><h3 id="1-近一年有预测的公司占股票数的-55-，占总市值的-90"><a href="#1-近一年有预测的公司占股票数的-55-，占总市值的-90" class="headerlink" title="1. 近一年有预测的公司占股票数的 55%，占总市值的 90%" data-stellar-navigation=""></a>1. 近一年有预测的公司占股票数的 55%，占总市值的 90%</h3><p>截至 2026 年 11 月 6 日，本地市场库有 5,579 只上市 A 股。过去 365 个自然日内，3,091 只有盈利预测，占 55.40%，合计占可计量总市值的 89.63%。若要求近 120 天内至少有三家实名机构，范围就缩到 1,434 只，占股票数的 25.70%、总市值的 75.10%。再要求三家都对同一财年给出有效利润预测，可用于计算共识的范围还会缩小。</p>
+<p>再看近一年没有预测的 2,488 只股票。把时间往前推，会发现它们有两段很不一样的历史。</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>截至 2026 年 11 月 6 日的覆盖状态</th>
+<th align="right">股票数</th>
+<th align="right">市值中位数（亿元）</th>
+<th align="right">上市年限中位数（年）</th>
+<th align="right">TTM 亏损比例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>近一年有预测</td>
+<td align="right">3,091</td>
+<td align="right">94.44</td>
+<td align="right">9.43</td>
+<td align="right">17.17%</td>
+</tr>
+<tr>
+<td>历史上有预测，近一年沉寂</td>
+<td align="right">1,961</td>
+<td align="right">35.99</td>
+<td align="right">14.91</td>
+<td align="right">52.60%</td>
+</tr>
+<tr>
+<td>观测期内从未出现预测</td>
+<td align="right">527</td>
+<td align="right">27.71</td>
+<td align="right">4.47</td>
+<td align="right">30.92%</td>
+</tr>
+</tbody></table></div>
+<p><em>总市值占比以市值为正的 5,573 只股票为分母，亏损比例只统计已有可用财报的公司。本文的覆盖专指盈利预测记录，定性研报另当别论。</em></p>
+<p>在从未出现预测的 527 只股票中，308 只上市不足五年，其中 87 只上市还不到一年。沉寂组的上市年限中位数则接近 15 年，超过一半的公司最近十二个月亏损，截面日名称中带有 ST 的有 180 只。</p>
+<p>所以，同样记为零覆盖，可能是一家公司尚未进入研究视野，也可能是一家公司曾经有人跟踪，后来逐渐失去了关注。研究覆盖恢复时，最有价值的对照是<strong>同样沉寂了一段时间、截至当天仍未恢复覆盖的公司</strong>。用今天的名单回头挑选对照组，就会提前知道哪些公司后来一直无人问津。</p>
+<h3 id="2-覆盖名单本身就是一次筛选"><a href="#2-覆盖名单本身就是一次筛选" class="headerlink" title="2. 覆盖名单本身就是一次筛选" data-stellar-navigation=""></a>2. 覆盖名单本身就是一次筛选</h3><p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/analyst-attention-and-earnings/coverage-by-size.png" alt="按总市值分成五组后，各组近一年出现盈利预测的股票比例" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1476" height="855" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[175.3132,25.5717,84.7949,1]}" data-stellar-image-source="/image/analyst-attention-and-earnings/coverage-by-size.png"></p>
+<p><em>图 3　从市值最小的一组到最大的一组，覆盖率由 23.68% 升至 92.56%。按 2026 年 11 月 6 日的正值总市值等分，每组约 1,115 只股票，匿名预测计入覆盖。</em></p>
+<p>有预测的股票也更活跃。近 60 个交易日的日均成交额中位数，覆盖组为 1.84 亿元，未覆盖组为 0.82 亿元。用过去十二个月归母净利润除以市值，两组的盈利收益率中位数分别为 2.56% 和 0.19%。</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>板块</th>
+<th align="right">股票数</th>
+<th align="right">近一年无预测</th>
+<th align="right">近一年覆盖率</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>沪市主板</td>
+<td align="right">1,700</td>
+<td align="right">685</td>
+<td align="right">59.71%</td>
+</tr>
+<tr>
+<td>深市主板</td>
+<td align="right">1,495</td>
+<td align="right">746</td>
+<td align="right">50.10%</td>
+</tr>
+<tr>
+<td>创业板</td>
+<td align="right">1,411</td>
+<td align="right">732</td>
+<td align="right">48.12%</td>
+</tr>
+<tr>
+<td>科创板</td>
+<td align="right">618</td>
+<td align="right">150</td>
+<td align="right">75.73%</td>
+</tr>
+<tr>
+<td>北交所</td>
+<td align="right">355</td>
+<td align="right">175</td>
+<td align="right">50.70%</td>
+</tr>
+</tbody></table></div>
+<p>按未覆盖公司数量排序，前五个行业是机械设备（299 家）、医药生物（217 家）、基础化工（204 家）、电力设备（186 家）和电子（176 家）。行业规模越大，未覆盖公司也可能越多，因而不能据此给行业关注度排名。</p>
+<p>McNichols 与 O’Brien（1997）研究了一个更微妙的选择：分析师对公司前景的判断，是否也影响其发布预测的意愿？</p>
+<p>不妨给开头的例子再添两家机构。现在五家的预测依次是 6 亿、8 亿、10 亿、12 亿和 14 亿元。报出 6 亿元的机构没有再更新，等这条预测到期，中位数便从 10 亿升至 11 亿。<strong>这一次，既没有人上调预测，也没有新机构加入，只是最悲观的声音消失了。</strong></p>
+<h2 id="六、过去一年有人跟踪，能预测未来收益吗？"><a href="#六、过去一年有人跟踪，能预测未来收益吗？" class="headerlink" title="六、过去一年有人跟踪，能预测未来收益吗？" data-stellar-navigation=""></a>六、过去一年有人跟踪，能预测未来收益吗？</h2><p>先做最直接的检验。在每个月末 $t$，用 $D_{i,t}$ 表示股票 $i$ 过去 365 个自然日内是否有预测，用 $N_{i,t}$ 表示同期实名机构家数。覆盖与否在全部合格股票中比较；家数则只在至少有一家实名机构的股票中比较，取 $\log_2 N$，从两家增至四家和从四家增至八家都记为增加一个单位。</p>
+<p>收益从信号日后第一个交易日收盘算起，取未来 60 个交易日个股收益减去同期沪深 300 收益。以覆盖状态为例，完整模型写作：</p>
+$$
+r^{\mathrm{excess}}_{i,t;60}=\beta D_{i,t}+\gamma'X_{i,t}+\alpha_i+\delta_{g(i,t),t}+\varepsilon_{i,t}.
+$$
+
+$X$ 包括市值、账面市值比、盈利收益率、亏损状态、上市年限、过去 20 日与 120 日收益、波动率及成交额代理变量。个股固定效应 $\alpha_i$ 吸收公司长期稳定的差异，行业与月份的交互固定效应 $\delta_{g,t}$ 吸收同行业股票当月共同经历的变化。
+
+<p>这时，估计主要依靠<strong>同一只股票在有覆盖和无覆盖的月份之间的变化</strong>。例如，银行股常年比小型制造企业获得更多关注，这种长期差异就不再主导结果。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/analyst-attention-and-earnings/raw-coverage-regressions.png" alt="逐步加入控制变量和固定效应后，覆盖状态与机构家数的 60 日超额收益系数及 95% 置信区间" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1528" height="900" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[181.2404,7.9781,97.7515,1]}" data-stellar-image-source="/image/analyst-attention-and-earnings/raw-coverage-regressions.png"></p>
+<p><em>图 4　2016 至 2025 年，回看窗口为 365 个自然日。系数单位为整个 60 个交易日的收益百分点。相邻月份的持有期重叠，置信区间采用按月汇总、滞后六期的异方差与自相关稳健标准误（HAC6）。早期行业缺失的股票在这轮回归中单列为未知组。</em></p>
+<p>只控制月份时，有覆盖与无覆盖的收益差为 −0.481 个百分点；控制行业当月表现和股票特征后，估计值变为 +0.879；再控制个股固定效应，降到 +0.229。比较对象一换，结论也随之改变。</p>
+<p>同一轮研究还保留了另一组结果。保持持有期与完整模型不变，只把回看窗口缩短到 120 个自然日：</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>回看窗口</th>
+<th>比较方式</th>
+<th align="right">60 日系数（百分点）</th>
+<th>95% 置信区间</th>
+<th align="right">p 值</th>
+<th align="right">股票月数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>365 天</td>
+<td>有覆盖与无覆盖</td>
+<td align="right">+0.229</td>
+<td>[−0.191, +0.649]</td>
+<td align="right">0.283</td>
+<td align="right">446,179</td>
+</tr>
+<tr>
+<td>365 天</td>
+<td>实名机构家数翻倍</td>
+<td align="right">+0.162</td>
+<td>[−0.146, +0.470]</td>
+<td align="right">0.299</td>
+<td align="right">267,411</td>
+</tr>
+<tr>
+<td>120 天</td>
+<td>有覆盖与无覆盖</td>
+<td align="right">+0.812</td>
+<td>[+0.335, +1.289]</td>
+<td align="right">0.0010</td>
+<td align="right">446,179</td>
+</tr>
+<tr>
+<td>120 天</td>
+<td>实名机构家数翻倍</td>
+<td align="right">+0.439</td>
+<td>[+0.183, +0.694]</td>
+<td align="right">0.0009</td>
+<td align="right">216,556</td>
+</tr>
+</tbody></table></div>
+<p>按全年口径，两项估计的置信区间都包含零。机构家数翻倍的系数在 2016 至 2020 年为 +0.503 个百分点（p = 0.005），在 2021 至 2025 年为 −0.201 个百分点（p = 0.262）。相比之下，近期覆盖与后续收益的正向关系更清晰。</p>
+<p>为什么窗口长短会有影响？一家机构上周刚更新预测，另一家上次更新已是十个月前，在全年统计里都算一家。缩短窗口可以保留近期活动，却仍然分不清哪些公司一向热门，哪些公司最近才受到关注。</p>
+<p>于是问题变得更具体：<strong>给定一家公司的规模、行业和历来获得的关注，这个月有多少机构出现在名单上，才算出乎意料？</strong></p>
+<h2 id="七、异常关注：和自己的常态相比"><a href="#七、异常关注：和自己的常态相比" class="headerlink" title="七、异常关注：和自己的常态相比" data-stellar-navigation=""></a>七、异常关注：和自己的常态相比</h2><h3 id="1-怎样定义“平时有多少人看”？"><a href="#1-怎样定义“平时有多少人看”？" class="headerlink" title="1. 怎样定义“平时有多少人看”？" data-stellar-navigation=""></a>1. 怎样定义“平时有多少人看”？</h3><p>同样有八家机构跟踪，对一家常年只有两三家机构覆盖的公司，可能是罕见的热度；对一家通常有二十家机构跟踪的公司，却意味着研究活动正在降温。要把两者区分开，先为每只股票估计一个参照值。</p>
+<p>记过去 120 个自然日内的实名机构数为 $N^{120}_{i,t}$，对家数加一取对数：</p>
+$$
+A_{i,t}=\log_2(1+N^{120}_{i,t}).
+$$
+
+<p>这样既能保留没有实名机构跟踪的股票，也让从一家增加到两家，比从二十家增加到二十一家带来更大的分值变化。只有观察窗口完整时，才把没有实名预测记为零。仅有匿名记录的情形另设标记。</p>
+<p>每个月末做两次横截面回归。第一次用行业和股票特征解释 $A$，并加入市值与流动性的平方项和交叉项，得到<strong>特征调整后的关注水平</strong>。第二次再加入近一年覆盖状态和机构家数、匿名标记、上月覆盖与关注水平、此前至多十二个月的平均关注水平。把第二次回归的残差在当月标准化，得到<strong>异常关注</strong>：</p>
+$$
+S_{i,t}=z_t\left(A_{i,t}-\widehat{\mathrm E}_t[A_{i,t}\mid X_{i,t},g(i,t),H_{i,t}]\right).
+$$
+
+<p>其中 $H$ 表示覆盖历史。加入这组变量后，行业内的月均 $R^2$ 从 50.2% 升至 93.9%。一家公司的历史覆盖情况，已经能解释当月关注度的大部分差异。余下的偏离才是这里要检验的信号。它可以来自新机构加入，也可以来自老机构集中更新。</p>
+<p>这一步还补齐了早期的行业分类。原有的申万 2021 版从 2021 年 12 月 13 日开始使用，此前按申万 2014 版的成分区间匹配。2016 至 2020 年的行业匹配率依次为 99.75%、99.66%、99.97%、99.90% 和 99.34%。后续研究与因子均采用这套历史分类。</p>
+<h3 id="2-异常关注高一个标准差，随后-60-日超额收益高约-0-26-个百分点"><a href="#2-异常关注高一个标准差，随后-60-日超额收益高约-0-26-个百分点" class="headerlink" title="2. 异常关注高一个标准差，随后 60 日超额收益高约 0.26 个百分点" data-stellar-navigation=""></a>2. 异常关注高一个标准差，随后 60 日超额收益高约 0.26 个百分点</h3><p>主样本覆盖 2016 至 2025 年的 119 个月、5,548 只股票，共 434,800 个股票月。在相同样本中，分别把四个信号放入含个股、行业与月份交互固定效应的模型，同时控制股票特征与历史关注。</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>信号（各增加一个当月标准差）</th>
+<th align="right">60 日系数（百分点）</th>
+<th>95% 置信区间</th>
+<th align="right">p 值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>近 120 天原始关注</td>
+<td align="right">+1.230</td>
+<td>[+0.465, +1.995]</td>
+<td align="right">0.00185</td>
+</tr>
+<tr>
+<td>特征调整后的关注水平</td>
+<td align="right">+0.406</td>
+<td>[−0.091, +0.903]</td>
+<td align="right">0.108</td>
+</tr>
+<tr>
+<td>异常关注</td>
+<td align="right">+0.258</td>
+<td>[+0.191, +0.325]</td>
+<td align="right">6.03×10⁻¹²</td>
+</tr>
+<tr>
+<td>特征调整后关注水平的月度变化</td>
+<td align="right">+0.258</td>
+<td>[+0.121, +0.395]</td>
+<td align="right">0.000307</td>
+</tr>
+</tbody></table></div>
+<p>后两行的系数四舍五入后恰好相同，含义却不同。一只股票上个月就已经异乎寻常地受关注，这个月依旧如此，异常关注仍可为正，月度变化却接近零。前者问“比常态高多少”，后者问“比上月高多少”。</p>
+<p>两项主检验经 Benjamini–Hochberg（BH）方法校正后，q 值分别为 1.21×10⁻¹¹ 和 0.000307。将 HAC 滞后期延长至十二个月，或改用个股、月份双向聚类，结论相近。四行各以自身标准差为单位，且使用了重叠的控制变量，不能按系数大小排列策略优劣，也不能把同一信息的多种表达当成多份独立证据。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/analyst-attention-and-earnings/attention-horizons.png" alt="异常关注每高一个横截面标准差，随后 20、60、120 个交易日的超额收益系数" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1476" height="855" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[193.2021,14.7092,98.0838,1]}" data-stellar-image-source="/image/analyst-attention-and-earnings/attention-horizons.png"></p>
+<p><em>图 5　20、60 和 120 个交易日的系数依次为 +0.113、+0.258 和 +0.352 个百分点，竖线为 HAC6 的 95% 置信区间。各点对应从同一起点出发的持有期，不能相加。</em></p>
+<p>如果研究活动只是跟随价格短暂升温，推迟入场或许就会错过收益。将入场日从信号后的第一个交易日推迟至第五个交易日，60 日系数仍为 +0.229 个百分点，95% 置信区间为 [+0.161, +0.298]。改用 Fama–MacBeth 方法，逐月做截面回归再取系数均值，估计值为 +0.311 个百分点，HAC6 的 t 值为 7.26。</p>
+<p>直接看排序也有相似结果。2023 至 2025 年，异常关注与随后 60 日收益在行业内的秩相关系数（Rank IC）月均为 0.0165，t 值为 5.16。按行业内排名分成五组，最高组相对最低组的 60 日平均毛收益差为 0.628 个百分点。</p>
+<h3 id="3-排对相对强弱，和报准收益率是两件事"><a href="#3-排对相对强弱，和报准收益率是两件事" class="headerlink" title="3. 排对相对强弱，和报准收益率是两件事" data-stellar-navigation=""></a>3. 排对相对强弱，和报准收益率是两件事</h3><p>一个模型对两只股票分别预测上涨 2% 和 1%，结果它们分别下跌 3% 和 4%。两只的收益率都错了五个百分点，相对次序却完全正确。异常关注的价值也要从这两个角度分别衡量。</p>
+<p>我们从 2021 年起逐月扩展训练样本。每次至少积累 36 个月的历史数据，且训练样本的持有期必须已在预测日前结束。基准模型已包含股票特征与历史关注，分别加入两个信号，比较对行业相对收益的均方误差（MSE）。</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>2021 至 2025 年加入的信号</th>
+<th align="right">增量预测 $R^2$</th>
+<th align="right">MSE 改善检验 p 值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>异常关注</td>
+<td align="right">0.0039%</td>
+<td align="right">0.602</td>
+</tr>
+<tr>
+<td>特征调整后关注水平的月度变化</td>
+<td align="right">0.0114%</td>
+<td align="right">0.183</td>
+</tr>
+</tbody></table></div>
+<p>增量预测 $R^2$ 衡量加入信号后，均方误差相对于基准模型下降了多少，即 $1-\mathrm{MSE}_{\mathrm{new}}/\mathrm{MSE}_{\mathrm{base}}$。两项改善都很小，均未通过 5% 水平的检验。<strong>这批数据支持用异常关注辅助选股，却很难据此报出某只股票未来能涨多少。</strong></p>
+<p>这几年在此前研究中已经考察过。滚动检验重建了逐月训练和预测的顺序，真正独立的检验仍要留给规则确定之后的新数据。</p>
+<h2 id="八、从研究假设到四个因子"><a href="#八、从研究假设到四个因子" class="headerlink" title="八、从研究假设到四个因子" data-stellar-navigation=""></a>八、从研究假设到四个因子</h2><h3 id="1-为什么保留最普通的一致预期修正？"><a href="#1-为什么保留最普通的一致预期修正？" class="headerlink" title="1. 为什么保留最普通的一致预期修正？" data-stellar-navigation=""></a>1. 为什么保留最普通的一致预期修正？</h3><p>最早一轮研究围绕预测内容提出了六个候选信号。下面是它们在 2023 至 2025 年留出期内与未来 60 个交易日收益的关系。Rank IC 衡量排序，q 值对六次 IC 检验作了 BH 校正，最后一列检验控制股票特征后的回归系数。</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>候选信号</th>
+<th align="right">留出期 Rank IC</th>
+<th align="right">IC 检验 q 值</th>
+<th align="right">控制回归 p 值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>可信少数派提前上修</td>
+<td align="right">0.0437</td>
+<td align="right">0.0339</td>
+<td align="right">0.261</td>
+</tr>
+<tr>
+<td>上修与分歧收敛</td>
+<td align="right">0.0237</td>
+<td align="right">0.3708</td>
+<td align="right">0.668</td>
+</tr>
+<tr>
+<td>下跌期间可信上修</td>
+<td align="right">0.0235</td>
+<td align="right">0.3708</td>
+<td align="right">0.412</td>
+</tr>
+<tr>
+<td>历史能力加权上修</td>
+<td align="right">0.0192</td>
+<td align="right">0.3708</td>
+<td align="right">0.007</td>
+</tr>
+<tr>
+<td>一致预期上修</td>
+<td align="right">0.0145</td>
+<td align="right">0.4247</td>
+<td align="right">0.007</td>
+</tr>
+<tr>
+<td>披露前预期差</td>
+<td align="right">0.0137</td>
+<td align="right">0.4635</td>
+<td align="right">0.323</td>
+</tr>
+</tbody></table></div>
+<p>少数派提前上修的 Rank IC 最高，但控制股票特征后，回归系数转负且不显著。普通上修和能力加权上修则相反：控制回归中的系数显著为正，单独排序的 IC 却未通过多重检验。六个候选中，没有一个同时满足预设的显著性、验证期同向和延迟入场等要求。</p>
+<p>普通上修仍值得保留。它给了我们一个清楚的比较起点：知道各家机构过去预测得有多准，能否比直接取中位数做得更好？同理，有了全市场的异常关注，也可以检验把选股范围限定在下跌股中，是否更容易捕捉反转。</p>
+<h3 id="2-两个基础信号，各做一次改动"><a href="#2-两个基础信号，各做一次改动" class="headerlink" title="2. 两个基础信号，各做一次改动" data-stellar-navigation=""></a>2. 两个基础信号，各做一次改动</h3><div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>因子</th>
+<th>构造方法</th>
+<th>比较目的</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>异常关注</td>
+<td>将近 120 个自然日的实名机构关注度对行业、股票特征和历史关注回归，取标准化残差</td>
+<td>近期研究活动超出常态的股票，随后表现如何？</td>
+</tr>
+<tr>
+<td>左侧异常关注</td>
+<td>先在全市场计算异常关注，再只保留过去 120 个交易日收益为负的股票</td>
+<td>关注升温在下跌之后是否更有价值？</td>
+</tr>
+<tr>
+<td>一致预期上修</td>
+<td>同一财年的预测利润中位数在 20 个交易日内的变化，除以当期总市值</td>
+<td>盈利预期改善后，股价是否继续调整？</td>
+</tr>
+<tr>
+<td>能力加权上修</td>
+<td>将预测中位数换成按历史准确性加权的均值，再计算同口径的变化</td>
+<td>历史上更准的机构能否改善选股？</td>
+</tr>
+</tbody></table></div>
+<p>一致预期上修因子可以取正值、零或负值。记信号日为 $t$，目标财年为信号日所在年份 $y$，$C_{i,s}^{(y)}$ 为在日期 $s$ 能观察到的、对财年 $y$ 的归母净利润预测中位数。则</p>
+$$
+F_{i,t}^{\mathrm{rev}}=\frac{C_{i,t}^{(y)}-C_{i,t-20}^{(y)}}{MV_{i,t}}.
+$$
+
+<p>分子两端都要求至少三家实名机构提供有效预测，名单可以不同。分母是信号日总市值。上调一亿元，对市值 100 亿元和 1,000 亿元的两家公司，因子值分别为 1% 和 0.1%。</p>
+<p>能力加权版需要把第四节的相对优势改写成可逐月更新的分数。对信号年之前三个财年中已经披露的年报，回到公告前 30 天，取当时仍有效的各机构预测。先逐家计算误差，再用<strong>其他机构误差的中位数</strong>减去本机构误差。第四节则是先取同行预测中位数，再计算共识误差。这两个运算的次序会影响结果。</p>
+<p>每个股票年度计一次，机构至少有 30 个股票年度、10 只股票且覆盖三个财年，才获得评分。用 $n$ 表示股票年度数，将平均优势乘以 $n/(n+30)$，让小样本的评分向零收缩。分数限制在 −0.5 至 0.5 之间，再加一作为权重。没有评分的机构权重为一，当前名单中至少要有一家机构获得评分。两端沿用同一套信号日权重，免得仅仅因为历史评分更新，就算出一次盈利上修。</p>
+<h3 id="3-哪些信息在下单前已经可见？"><a href="#3-哪些信息在下单前已经可见？" class="headerlink" title="3. 哪些信息在下单前已经可见？" data-stellar-navigation=""></a>3. 哪些信息在下单前已经可见？</h3><p>每月最后一个交易日结束后形成信号，下一交易日收盘调仓。回看 20 个交易日前的共识时，使用当时可见的记录；计算历史能力时，只纳入信号日已经披露的财报。没有有效信号的月份持有现金。</p>
+<p>旧版 Wind 导出没有逐条记录预测何时进入数据库，<code>available_at</code> 一栏全部为空。回测假定预测在记录日结束后可用，财报在公告次日可用，并将连续有观测年份内的导出视为完整。四项实验均标记为 <code>point_in_time_verified=false</code>。</p>
+<p>程序可以按日期排除后来发布的预测，却无法凭一份事后导出的文件还原历史上每个时点看到的版本。要核实后一件事，需在采集时保留各版本的到达时间、来源及完整覆盖区间。</p>
+<h2 id="九、四个因子的收益与回撤"><a href="#九、四个因子的收益与回撤" class="headerlink" title="九、四个因子的收益与回撤" data-stellar-navigation=""></a>九、四个因子的收益与回撤</h2><p>四个因子采用同一套月度调仓规则。这里检验的是按信号排序、实际模拟下单后的组合表现。前文的 60 日回归则固定持有期，衡量信号与后续收益之间的关系。月度调仓会在下个月重新选股，两种收益不能直接换算。</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>回测设定</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>期间</td>
+<td>2016 年 2 月 1 日至 2025 年 12 月 31 日，共 119 个调仓日</td>
+</tr>
+<tr>
+<td>分组</td>
+<td>按因子值从低到高分成十组，相同值并组</td>
+</tr>
+<tr>
+<td>方向</td>
+<td>做多当期实际最高组，做空实际最低组，组内等权</td>
+</tr>
+<tr>
+<td>目标敞口</td>
+<td>多头 +100%，空头 −100%，总敞口 200%，净敞口 0%</td>
+</tr>
+<tr>
+<td>资金与执行</td>
+<td>初始资金 1 亿元，按整数手交易，假定券源充足</td>
+</tr>
+<tr>
+<td>费用</td>
+<td>交易费用和借券费用均为零</td>
+</tr>
+<tr>
+<td>年化</td>
+<td>每年 252 个交易日，夏普比率按零无风险利率计算</td>
+</tr>
+</tbody></table></div>
+<p>两种关注因子每期都能分满十组。大量机构预测在两次调仓之间没有更新，修正值常常并列。普通上修实际分为 4 至 10 组，能力加权版为 5 至 10 组。另有一项会影响净值的处理：两个关注组合遇到退市持仓时，按事后识别的最后可交易收盘价退出，归档标记为 <code>uses_hindsight=true</code>。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/analyst-attention-and-earnings/portfolio-nav.png" alt="四个分析师预测因子的日度多空净值及相对历史高点的回撤" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1546" height="1161" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[215.8493,12.8053,96.0299,1]}" data-stellar-image-source="/image/analyst-attention-and-earnings/portfolio-nav.png"></p>
+<p><em>图 6　上图为按订单模拟的日净值，下图为相对历史高点的回撤。能力加权组合在 2018 年 2 月首次持有股票，此前持有现金。</em></p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>因子</th>
+<th align="right">年化毛收益</th>
+<th align="right">累计毛收益</th>
+<th align="right">最大回撤</th>
+<th align="right">夏普比率</th>
+<th align="right">月度 IC 均值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>异常关注</td>
+<td align="right">4.36%</td>
+<td align="right">50.42%</td>
+<td align="right">8.35%</td>
+<td align="right"><strong>1.245</strong></td>
+<td align="right"><strong>0.0232</strong></td>
+</tr>
+<tr>
+<td>一致预期上修</td>
+<td align="right"><strong>9.78%</strong></td>
+<td align="right"><strong>144.05%</strong></td>
+<td align="right">30.62%</td>
+<td align="right">0.990</td>
+<td align="right">0.0144</td>
+</tr>
+<tr>
+<td>左侧异常关注</td>
+<td align="right">2.74%</td>
+<td align="right">29.45%</td>
+<td align="right">10.92%</td>
+<td align="right">0.604</td>
+<td align="right">0.0133</td>
+</tr>
+<tr>
+<td>能力加权上修</td>
+<td align="right">5.22%</td>
+<td align="right">62.74%</td>
+<td align="right">39.10%</td>
+<td align="right">0.552</td>
+<td align="right">0.0085</td>
+</tr>
+</tbody></table></div>
+<p>一致预期上修赚取了最高的年化毛收益，也经历了超过 30% 的回撤。异常关注的年化毛收益不到前者的一半，夏普比率却位居第一。两项看似自然的改进，限制在下跌股中选股、提高历史预测较准的机构的权重，都落后于各自的基础版本。</p>
+<h3 id="1-关注度越高越好吗？"><a href="#1-关注度越高越好吗？" class="headerlink" title="1. 关注度越高越好吗？" data-stellar-navigation=""></a>1. 关注度越高越好吗？</h3><p>异常关注有 82.20% 的有效月份取得正 IC，即因子排名与随后持有期的收益排名正相关。但如果把十组分别买入，净值并不随关注度逐级上升。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/analyst-attention-and-earnings/attention-deciles.png" alt="异常关注由低至高十个等权多头组合的期末净值" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1476" height="855" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[174.9997,17.744,83.7949,1]}" data-stellar-image-source="/image/analyst-attention-and-earnings/attention-deciles.png"></p>
+<p><em>图 7　各组初始净值均为 1，G1 的异常关注最低，G10 最高。各组按无费用、等权多头计算；图 6 的多空组合另按订单模拟。</em></p>
+<p>G1 至 G3 的期末净值分别为 1.71、1.50 和 1.59。到 G6、G7，净值升至 3.18 和 3.06，最受关注的 G10 却只有 2.61。若只看期末，似乎买入中等偏上两组更为合算。把十年拆开看，结论就没那么简单了。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/analyst-attention-and-earnings/attention-by-year.png" alt="中高关注组相对最高关注组的逐年收益差，2017 至 2020 年连续为负，2021 至 2025 年连续为正" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1539" height="804" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[157.3034,12.7495,90.9159,1]}" data-stellar-image-source="/image/analyst-attention-and-earnings/attention-by-year.png"></p>
+<p><em>图 8　每年取 G6 和 G7 当年收益率的算术平均，再减去 G10 当年收益率。各组年度收益由相邻年末净值计算，2016 年从 2 月 1 日起算。</em></p>
+<p>中高两组在十年里胜出六次，却在 2017 至 2020 年连续四年落后，2019 年落后将近 10 个百分点。此后五年，胜负又完全倒了过来。相比之下，G10 有八年的收益高于 G1 至 G3 的平均值。</p>
+<p><strong>在这十年里，高关注组跑赢低关注组的结果，比中高组跑赢最高组更稳定。</strong> G10 有时领涨，有时落后，可能取决于研究热度和交易热度谁先上来。若机构刚开始密集跟踪，成交还很平淡，信息或许仍在扩散；若价格和成交早已大幅攀升，密集发布的预测也可能只是行情的回声。要检验这种解释，得看买入前的成交，而非事后选择年份。</p>
+<h3 id="2-共识上修时，原来的机构也上修了吗？"><a href="#2-共识上修时，原来的机构也上修了吗？" class="headerlink" title="2. 共识上修时，原来的机构也上修了吗？" data-stellar-navigation=""></a>2. 共识上修时，原来的机构也上修了吗？</h3><p>现在回到开头那家公司。我们在相隔 20 个交易日的两个时点，各算两遍一致预期。第一遍用各时点全部有效机构，第二遍只用两个时点都有有效预测的共同机构。两次计算的目标财年、回看窗口和市值分母完全相同。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/analyst-attention-and-earnings/revision-common-institutions.png" alt="全部机构共识上修或下修时，固定机构名单后中位数下修、持平和上修的比例" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1539" height="804" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[103.9477,7.2929,83.0509,1]}" data-stellar-image-source="/image/analyst-attention-and-earnings/revision-common-institutions.png"></p>
+<p><em>图 9　119 个信号月中，123,932 个股票月可以计算普通修正，其中 120,936 个至少有三家共同机构。图中两组分别以整体上修的 31,849 个股票月和整体下修的 47,633 个股票月为分母。按市值缩放后，修正绝对值不超过 10⁻¹² 计为持平。</em></p>
+<p>在 31,849 个整体上修的股票月中，固定名单后，13,823 个仍然上修（43.40%），16,886 个持平（53.02%），1,140 个反而下修（3.58%）。整体下修时也有类似现象，固定名单后有 50.46% 的中位数持平。</p>
+<p><strong>中位数没变，和每家机构都没改预测，是两回事。</strong> 开头报出 8 亿元的机构即使把预测提高到 9 亿元，三家机构的中位数仍是 10 亿元。我们能确定的是，若固定名单，过半样本中的那次整体上修就观察不到了。</p>
+<p>把全部机构的修正记作 $R$，共同机构的修正记作 $R_c$。两者之差 $R-R_c$ 衡量修正值对名单变动有多敏感。它同时受新机构加入、旧预测到期，以及进出名单的数字恰好排在什么位置影响。开头第四家报出 16 亿，若改报 20 亿，新的中位数仍是 11 亿；若只报 9 亿，中位数却会降到 9.5 亿。<strong>名单变动的方向和幅度，要结合原有预测的分布来读。</strong></p>
+<p>将三个信号与随后 60 个交易日的收益对齐，在相同股票中分别计算行业内排名相关：</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>信号</th>
+<th align="right">行业内 Rank IC 月均值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>全部机构的共识修正 $R$</td>
+<td align="right">0.0274</td>
+</tr>
+<tr>
+<td>共同机构的共识修正 $R_c$</td>
+<td align="right">0.0198</td>
+</tr>
+<tr>
+<td>两种修正之差 $R-R_c$</td>
+<td align="right">0.0177</td>
+</tr>
+</tbody></table></div>
+<p><em>2016 年 2 月至 2025 年 11 月，共 118 个信号月、114,623 个股票月。使用异常关注研究中的合格样本，取下一交易日收盘起算的 60 日超沪深 300 收益。每个行业每月至少五只股票。信号和收益分别取行业内百分位排名，减去行业均值，再逐月求截面相关，月份等权。</em></p>
+<p>若把名单更替一概当作噪声剔除，也会丢掉一部分与收益相关的变化。第三行的 0.0177 正是值得追踪的线索。它并非名单变化贡献的收益，也不能和第二行的相关系数相加，因为三项信号各自重新排过名。</p>
+<p>直接比较前两行，月度 Rank IC 的平均差为 0.0076，配对差值的 95% 置信区间为 [−0.0007, 0.0160]（HAC6），仍包含零。眼下最值得做的一步，是把新机构加入与旧预测到期拆开，看哪一种变化之后还有收益。</p>
+<h3 id="3-为什么历史能力加权没能胜出？"><a href="#3-为什么历史能力加权没能胜出？" class="headerlink" title="3. 为什么历史能力加权没能胜出？" data-stellar-navigation=""></a>3. 为什么历史能力加权没能胜出？</h3><p>历史评分要积累三个财年的数据。能力加权组合前 27 个调仓日持有现金，2018 年 2 月 1 日才首次持股，共有 92 个有效信号月。将两条净值都从 2018 年 2 月起重新归一，直至 2025 年末，普通上修年化毛收益为 7.82%，能力加权为 6.60%。起步晚只能解释一部分差距。</p>
+<p>剩下的差距也不能全归给机构评分。普通版取中位数，加权版取加权均值，极端预测对两者的影响本来就不同。要单独估计评分的价值，应该在同一批股票、同一份机构名单上，先比较等权均值与能力加权均值。</p>
+<p>还有一种可能：市场对历史上更准的机构反应得更快。若高分机构的预测在发布当天就伴随更大的价格变化，而到下一交易日收盘后差异已经消失，那么同一份能力评分，用于预测财报可能比用于追踪后续收益更合适。</p>
+<h3 id="4-股价下跌之后，关注增加意味着反转吗？"><a href="#4-股价下跌之后，关注增加意味着反转吗？" class="headerlink" title="4. 股价下跌之后，关注增加意味着反转吗？" data-stellar-navigation=""></a>4. 股价下跌之后，关注增加意味着反转吗？</h3><p>只保留过去 120 个交易日收益为负的股票后，异常关注组合的年化毛收益由 4.36% 降至 2.74%，夏普比率由 1.245 降至 0.604，最大回撤从 8.35% 扩大到 10.92%。分组回归中，异常关注的 60 日系数在弱势组为 +0.177 个百分点，在非弱势组为 +0.317 个百分点。两组分别估计，系数之差还需单独检验。</p>
+<p>下跌会引来两类研究。一类在寻找被低估的盈利，另一类在重新估算经营恶化的损失。两者都会带来更多预测记录，盈利修正的方向却可能相反。只按跌幅筛选，就把这两类公司放在了同一边。</p>
+<h2 id="十、六个留给新样本的问题"><a href="#十、六个留给新样本的问题" class="headerlink" title="十、六个留给新样本的问题" data-stellar-navigation=""></a>十、六个留给新样本的问题</h2><p>前面的结果有一个共同之处：预测名单上的每一次变化，都有不止一种解释。要分清它们，最好让两组股票尽可能相似，只在我们关心的那件事上有所不同。以下六项是据此提出的独立实验，尚未计入前文的回测。</p>
+<h3 id="1-同样上修，原有机构改变判断和新机构加入，哪一种更有价值？"><a href="#1-同样上修，原有机构改变判断和新机构加入，哪一种更有价值？" class="headerlink" title="1. 同样上修，原有机构改变判断和新机构加入，哪一种更有价值？" data-stellar-navigation=""></a>1. 同样上修，原有机构改变判断和新机构加入，哪一种更有价值？</h3><p>设甲、乙两家公司本月的共识利润都上调了相当于市值 0.3% 的金额。甲的原有机构也提高了预测；乙的共同机构预测中位数持平，但新增了一家较乐观的机构。甲传递的是原有判断的变化，乙可能预示投资者的关注范围正在扩大。</p>
+<p>每月末，在同行业、市值与整体上修幅度相近的股票中配对。相隔 20 个交易日的两端至少有三家共同机构。<strong>做多共同机构中位数也上修的甲组，做空共同机构中位数持平且确有新机构加入的乙组</strong>，持有 20 个交易日。只有旧预测过期、没有新机构加入的情形另列，观察移除一条悲观预测会带来多大变化。</p>
+<p>分别记录后续收益、共同机构是否继续上修，以及最终预测误差。若甲更接近财报，乙的收益却更高，就应放弃优先买入甲组的假设。此时可以按入场前是否已有业绩预告分组，再看成交放大和预测调整谁先发生。</p>
+<h3 id="2-沉寂一年后，值得等第二家机构出现吗？"><a href="#2-沉寂一年后，值得等第二家机构出现吗？" class="headerlink" title="2. 沉寂一年后，值得等第二家机构出现吗？" data-stellar-navigation=""></a>2. 沉寂一年后，值得等第二家机构出现吗？</h3><p>一家机构重新开始跟踪，可能只反映个别研究员的兴趣。第二家也出现时，市场关注或许才真正恢复。等待确认的风险在于，股价可能已经走完了最有价值的一段。</p>
+<p>选取上市满两年、历史上有过实名预测、随后连续 365 个自然日没有实名预测的公司，要求这段时间的记录完整。从第一家机构重新出现开始计时，若 60 个自然日内出现另一家机构，就在第二家预测可见后的下一交易日收盘买入。</p>
+<p>空头选在同一天、同行业、市值和前期涨幅相近的公司。它们距第一家出现的时间也相近，<strong>截至配对日仍只有一家机构</strong>。即使此后也出现第二家，仍保留原始配对。比较随后 60 个交易日的行业相对收益，并单列第一家至第二家之间的涨幅。若收益集中在确认之前，等待第二家就错过了主要机会。</p>
+<h3 id="3-两家机构同时看好，第二份判断有多独立？"><a href="#3-两家机构同时看好，第二份判断有多独立？" class="headerlink" title="3. 两家机构同时看好，第二份判断有多独立？" data-stellar-navigation=""></a>3. 两家机构同时看好，第二份判断有多独立？</h3><p>第四节中，机构间有符号预测误差的秩相关中位数高达 0.804。我们据此提出一个猜想：两家过去预测误差相关性较低的机构先后上修，可能比两家历来判断相近的机构上修更有信息量。</p>
+<p>每月末只用当时已披露的财报，回看三年。对每对机构，取公告前 90 天仍有效的预测，在共同股票年度上计算有符号误差的秩相关。至少有 30 个共同股票年度才纳入，按相关性分为三组，下月沿用。</p>
+<p>若两家机构在 20 个交易日内先后上修同一家公司同一财年的利润预测，以第二家更新为事件日。多家机构符合时取最早两家，同日无法区分先后的事件另列。按行业、上修幅度与覆盖家数配对，<strong>做多历史误差相关最低一组，做空最高一组</strong>，持有 20 个交易日。</p>
+<p>再核对两份报告是否都紧跟同一则公告。若匹配公告时间后价差消失，就应优先研究公告本身及市场反应速度，可以省去机构配对评分。</p>
+<h3 id="4-同样下调利润，收入放缓和利润率收缩有何区别？"><a href="#4-同样下调利润，收入放缓和利润率收缩有何区别？" class="headerlink" title="4. 同样下调利润，收入放缓和利润率收缩有何区别？" data-stellar-navigation=""></a>4. 同样下调利润，收入放缓和利润率收缩有何区别？</h3><p>一家企业销量尚好，却靠降价保住订单。收入预测也许依然准确，利润预测却可能一降再降。要捕捉这种风险，可以先看分析师对收入和利润的两项预测能否相互印证。</p>
+<p>在利润表可比的非金融企业中，对同一机构、同一股票、同一财年，用预测归母净利润除以预测营业收入，后者须为正。比较相隔 20 个交易日的两个时点，要求至少三家共同机构，先逐家计算隐含净利率的变化，再取中位数。</p>
+<p>只在利润预期下修的股票中配对。<strong>空头选收入共识持平或上修、隐含净利率下降至少 0.5 个百分点的公司；多头选收入共识下修、隐含净利率变动不超过正负 0.1 个百分点的公司。</strong> 两边匹配行业、利润下修幅度、已披露净利率、季节、波动率和市值。</p>
+<p>这项实验有两个结果可看：下一份可比季报中实际归母净利率的同比变化，以及随后 60 个交易日的多空收益。若前者出现明显差异，后者扣费后没有价差，这个指标仍可用于盈利预警。</p>
+<h3 id="5-同样经历下跌，盈利预期先企稳的股票会先反弹吗？"><a href="#5-同样经历下跌，盈利预期先企稳的股票会先反弹吗？" class="headerlink" title="5. 同样经历下跌，盈利预期先企稳的股票会先反弹吗？" data-stellar-navigation=""></a>5. 同样经历下跌，盈利预期先企稳的股票会先反弹吗？</h3><p>Hong、Lim 与 Stein（2000）在美国市场发现，控制公司规模后，低覆盖股票的动量效应更强，且覆盖差异对前期输家的影响更大。这给左侧交易提了一个醒：坏消息若仍在扩散，更多机构开始研究一家下跌的公司，可能恰好伴随着下一轮盈利下修。</p>
+<p>每月末选取过去 120 个交易日收益为负的股票，在同行业、跌幅相近且异常关注处于当月最高三分之一的股票中配对。两边都要求相隔 20 个交易日的两期至少有三家共同机构。<strong>做多共同机构预测中位数上修的股票，做空下修的股票</strong>，持有 60 个交易日。</p>
+<p>再到异常关注最低三分之一的下跌股中，原样做一次。若两组的“上修减下修”价差相近，起作用的是下跌期间的盈利修正。只有高关注组多出来的那部分价差，才支持研究升温有助于识别反转的猜想。</p>
+<h3 id="6-机构集中跟踪时，交易是否已经拥挤？"><a href="#6-机构集中跟踪时，交易是否已经拥挤？" class="headerlink" title="6. 机构集中跟踪时，交易是否已经拥挤？" data-stellar-navigation=""></a>6. 机构集中跟踪时，交易是否已经拥挤？</h3><p>图 8 中，最高关注组既有连续四年领先中高组的经历，也有连续五年落后的经历。与其猜下一年哪一组会赢，不如在同一批最受关注的公司中，观察新增研究出现时，交易已经热到什么程度。</p>
+<p>每月只在异常关注最高的 G10 内比较。用信号日前最近 20 个交易日的日均成交额，除以再往前 60 个交易日的日均成交额，衡量成交升温幅度。在行业、前期涨幅和历史流动性相近的股票间，<strong>做多成交升温幅度最低的三分之一，做空最高的三分之一</strong>，持有 20 个交易日。</p>
+<p>在 G6 和 G7 中做同样的比较。若两处的收益差相近，成交热度本身就能解释结果。若只有 G10 中成交骤热的股票随后落后，交易拥挤才更有可能解释最高关注组的表现。</p>
+<h3 id="如何判断这些想法值得保留？"><a href="#如何判断这些想法值得保留？" class="headerlink" title="如何判断这些想法值得保留？" data-stellar-navigation=""></a>如何判断这些想法值得保留？</h3><p>六项实验都在月末或事件日结束后形成信号，最早在下一交易日收盘成交。月度组合两边等权，事件按触发日配对，同一股票在持有期内重复触发只计一次。分别报告多头、空头、多空价差、换手率与可交易样本数。先沿用零费用口径，再计入双边交易费用、借券成本和当时可得的券源，单列无法成交的股票。</p>
+<p>每项实验事先指定一个持有期，以扣费后的多空收益差为主要检验指标。对 60 日重叠持仓按月汇总，采用 HAC6 区间；六项检验的 p 值统一进行 BH 校正。2016 至 2025 年的数据已经参与了这些想法的形成，独立检验从规则确定后新积累、且持有期已结束的样本开始。</p>
+<p>回到开头的 11 亿元。若只把这个数字放进估值模型，原有机构上调预测、新机构加入、悲观预测到期，得到的是同一个估值。若把两期名单并排放好，就能分别追问：<strong>谁改变了判断，谁开始关注，谁没有再更新？</strong> 年报最终会告诉我们哪一个数字更接近事实。对投资者而言，还要知道在答案揭晓之前，股价先对哪一件事作出了反应。</p>
+<h2 id="研究记录与参考文献"><a href="#研究记录与参考文献" class="headerlink" title="研究记录与参考文献" data-stellar-navigation=""></a>研究记录与参考文献</h2><p>研究资料截至 2026 年 12 月 9 日。财报误差按目标财年或实际公告日前的截点计算；覆盖特征取 2026 年 11 月 6 日的截面；收益回归按信号月份统计，组合净值按实际模拟持仓日统计。下表列出图表所用的本地研究归档。</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>归档</th>
+<th>图表与主要结果文件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>20261207_initial</code></td>
+<td>图 1、图 2。<code>accuracy</code>、<code>cohort_accuracy</code>、<code>forecast_actual_correlations</code>、<code>information_out_of_sample</code>、<code>early_deviation</code>、<code>ability_regression</code>、<code>ability_stability</code>、<code>institution_correlations</code>、<code>candidate_priority</code></td>
+</tr>
+<tr>
+<td><code>20261207_coverage</code></td>
+<td>图 3。<code>coverage_definitions</code>、<code>coverage_group_profiles</code>、<code>by_size_quintile</code>、<code>by_board_name</code>、<code>by_industry_name</code></td>
+</tr>
+<tr>
+<td><code>20261207_coverage_returns</code></td>
+<td>图 4。<code>regressions</code> 中的 365 日与 120 日覆盖窗口、机构家数和固定效应结果</td>
+</tr>
+<tr>
+<td><code>20261207_abnormal_attention</code></td>
+<td>图 5。<code>regressions</code>、<code>first_stage</code>、<code>factor_summary</code>、<code>fama_macbeth</code>、<code>prediction_summary</code>、<code>industry_coverage</code></td>
+</tr>
+<tr>
+<td><code>analyst_research_20261208_q10_ls_zero_cost</code></td>
+<td>图 6 至图 9。<code>factor_comparison</code>、<code>common_period_comparison</code>、四份 <code>nav</code>、异常关注的 <code>group_nav</code> 与一致预期上修的 <code>analyst_diagnostics</code></td>
+</tr>
+</tbody></table></div>
+<p>图 8 由各组日净值逐年计算。图 9 比较 <code>consensus_revision</code> 与 <code>revision_fixed_institutions</code>。行业内 Rank IC 按股票代码和信号日连接异常关注研究的 <code>research_panel</code> 后复算。</p>
+<p>研究脚本位于 <code>betalens-factor/analyst_expectations/</code>。四个因子在本地实验库中分别为 <code>ATTENTION_SURPRISE_120</code>、<code>CONSENSUS_REVISION_20</code>、<code>LEFT_ATTENTION_SURPRISE_120</code> 和 <code>SKILL_WEIGHTED_REVISION_20</code>。早期五组纯多头实验按此顺序的年化收益为 8.94%、12.37%、4.79% 和 7.04%，按成交金额单边收取 0.1% 费用。该轮的分组、方向与费用均不同于图 6，故单独列示。</p>
+<ol>
+<li>McNichols, M., &amp; O’Brien, P. C. (1997). Self-Selection and Analyst Coverage. <em>Journal of Accounting Research</em>, 35, 167–199. DOI: <code>10.2307/2491460</code>。</li>
+<li>Hong, H., Lim, T., &amp; Stein, J. C. (2000). Bad News Travels Slowly: Size, Analyst Coverage, and the Profitability of Momentum Strategies. <em>The Journal of Finance</em>, 55(1), 265–295. DOI: <code>10.1111/0022-1082.00206</code>。</li>
+</ol>
+</article>
+<div class="article-tags slide-up"><a class="tag" href="/tags/%E5%88%86%E6%9E%90%E5%B8%88%E9%A2%84%E6%B5%8B/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>分析师预测</a><a class="tag" href="/tags/%E5%9B%A0%E5%AD%90%E6%8A%95%E8%B5%84/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>因子投资</a><a class="tag" href="/tags/%E6%9C%BA%E6%9E%84%E8%A6%86%E7%9B%96/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>机构覆盖</a><a class="tag" href="/tags/Wind/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>Wind</a><a class="tag" href="/tags/%E8%B4%A2%E6%8A%A5%E7%A0%94%E7%A9%B6/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>财报研究</a></div>
+
+
+  <div class="article-share slide-up" id="share">
+    <div class="body">
+      <div class="social-wrap dis-select"><a class="social share-item qrcode ui-interactive is-icon-only" onclick="util.toggle(&quot;share-qrcode&quot;)" aria-label="分享文章: QR Code" title="分享文章: QR Code"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" d="M10.553 13.447c-.424-.424-.95-.596-1.535-.675c-.553-.074-1.25-.074-2.086-.074H5.827c-.58 0-1.065 0-1.459.037c-.411.04-.795.124-1.146.34c-.345.21-.634.5-.845.844c-.216.352-.3.735-.34 1.147C2 15.459 2 15.944 2 16.525v.068c0 .884 0 1.597.055 2.17c.056.592.175 1.108.459 1.571c.288.47.682.864 1.152 1.152c.463.284.979.403 1.57.46C5.81 22 6.524 22 7.407 22h.07c.58 0 1.064 0 1.458-.037c.412-.04.795-.124 1.147-.34c.344-.21.633-.5.844-.844c.216-.352.3-.736.34-1.147c.037-.394.037-.879.037-1.46v-1.104c0-.836 0-1.533-.074-2.086c-.079-.584-.251-1.111-.675-1.535m-1.62-11.41c.412.04.795.124 1.147.34c.344.21.633.5.844.845c.216.351.3.735.34 1.146c.037.394.037.879.037 1.46v1.104c0 .836 0 1.533-.074 2.086c-.079.584-.251 1.111-.675 1.535s-.95.596-1.535.675c-.553.074-1.25.074-2.086.074H5.827c-.58 0-1.065 0-1.459-.037c-.411-.04-.795-.124-1.146-.34a2.56 2.56 0 0 1-.845-.844c-.216-.352-.3-.735-.34-1.147C2 8.54 2 8.056 2 7.475v-.068c0-.884 0-1.597.055-2.17c.056-.592.175-1.108.459-1.571c.288-.47.682-.864 1.152-1.152c.463-.284.979-.403 1.57-.46C5.81 2 6.524 2 7.407 2h.07c.58 0 1.064 0 1.458.037M16.593 2h-.068c-.58 0-1.065 0-1.46.037c-.41.04-.794.124-1.146.34c-.344.21-.633.5-.844.845c-.216.351-.3.735-.34 1.146c-.037.394-.037.879-.037 1.46v1.104c0 .836 0 1.533.074 2.086c.079.584.251 1.111.675 1.535s.95.596 1.535.675c.553.074 1.25.074 2.086.074h1.105c.58 0 1.065 0 1.459-.037c.411-.04.795-.124 1.146-.34c.345-.21.634-.5.845-.844c.216-.352.3-.735.34-1.147C22 8.54 22 8.056 22 7.475v-.068c0-.884 0-1.597-.055-2.17c-.056-.592-.175-1.108-.459-1.571a3.5 3.5 0 0 0-1.152-1.152c-.463-.284-.979-.403-1.57-.46C18.19 2 17.477 2 16.594 2" opacity=".5"></path><path fill="currentColor" d="M14.093 21.302a.698.698 0 1 1-1.396 0v-2.79h1.396z" opacity=".4"></path><path fill="currentColor" d="M21.302 12.698a.7.7 0 0 0-.697.697v3.256H22v-3.256a.7.7 0 0 0-.698-.697" opacity=".5"></path><path fill="currentColor" d="M16.076 16.617c-.076.184-.076.417-.076.883s0 .699.076.883a1 1 0 0 0 .541.54c.184.077.417.077.883.077s.699 0 .883-.076a1 1 0 0 0 .54-.541c.077-.184.077-.417.077-.883s0-.699-.076-.883a1 1 0 0 0-.541-.54C18.199 16 17.966 16 17.5 16s-.699 0-.883.076a1 1 0 0 0-.54.541"></path><path fill="currentColor" d="M22 18.535v-.023h-1.396c0 .443 0 .74-.016.97c-.015.224-.043.333-.073.405a1.16 1.16 0 0 1-.629.63c-.072.029-.18.056-.405.072c-.23.015-.527.016-.97.016h-1.86V22h1.883c.414 0 .759 0 1.042-.02a2.6 2.6 0 0 0 .844-.175a2.56 2.56 0 0 0 1.384-1.384c.112-.27.156-.549.176-.844c.02-.283.02-.628.02-1.042" opacity=".7"></path><path fill="currentColor" d="M12.697 16.616v.035h1.396c0-.668 0-1.116.035-1.458c.034-.33.093-.482.16-.583a1.2 1.2 0 0 1 .321-.32c.101-.068.254-.128.584-.161c.342-.035.79-.036 1.458-.036h1.86v-1.395h-1.896c-.623 0-1.142 0-1.563.043c-.44.044-.85.142-1.218.388c-.28.187-.519.426-.706.706c-.246.368-.343.777-.388 1.217c-.043.421-.043.94-.043 1.564" opacity=".6"></path><path fill="currentColor" d="M5.508 18.69c.219.155.528.155 1.146.155c.619 0 .928 0 1.146-.155a.8.8 0 0 0 .2-.199c.154-.218.154-.527.154-1.146s0-.927-.155-1.146A.8.8 0 0 0 7.8 16c-.218-.155-.527-.155-1.146-.155s-.927 0-1.146.155a.8.8 0 0 0-.199.2c-.155.218-.155.527-.155 1.145c0 .619 0 .928.155 1.146a.8.8 0 0 0 .2.2M6.654 8.155c-.618 0-.927 0-1.146-.155a.8.8 0 0 1-.199-.2c-.155-.217-.155-.527-.155-1.145c0-.619 0-.928.155-1.146a.8.8 0 0 1 .2-.2c.218-.154.527-.154 1.145-.154c.619 0 .928 0 1.146.155a.8.8 0 0 1 .2.199c.154.218.154.527.154 1.146s0 .928-.155 1.146A.8.8 0 0 1 7.8 8c-.218.155-.527.155-1.146.155M16.2 8c.218.155.527.155 1.146.155s.927 0 1.146-.155a.8.8 0 0 0 .199-.199c.155-.218.155-.528.155-1.146c0-.619 0-.928-.155-1.146a.8.8 0 0 0-.2-.2c-.218-.154-.527-.154-1.145-.154c-.619 0-.928 0-1.146.155a.8.8 0 0 0-.2.199c-.154.218-.154.527-.154 1.146s0 .928.155 1.146A.8.8 0 0 0 16.2 8"></path></svg></span></a><a class="social share-item weibo ui-interactive is-icon-only" href="https://service.weibo.com/share/share.php?url=http%3A%2F%2Fjaniszzz.github.io%2F2026%2F12%2F09%2Fanalyst-attention-and-earnings%2F&amp;title=%E5%88%86%E6%9E%90%E5%B8%88%E9%A2%84%E6%B5%8B%E7%9A%84%E4%B8%A4%E9%87%8D%E4%BF%A1%E6%81%AF%EF%BC%9A%E7%9B%88%E5%88%A9%E4%BF%AE%E6%AD%A3%E4%B8%8E%E6%9C%BA%E6%9E%84%E5%85%B3%E6%B3%A8%20-%20Janiszzz's%20Blog&amp;pics=%2Fimage%2Fanalyst-attention-and-earnings%2Fportfolio-nav.png&amp;summary=%E7%9B%88%E5%88%A9%E9%A2%84%E6%9C%9F%E4%BB%8E%2010%20%E4%BA%BF%E5%85%83%E4%B8%8A%E8%B0%83%E5%88%B0%2011%20%E4%BA%BF%E5%85%83%EF%BC%8C%E6%98%AF%E5%8E%9F%E6%9C%89%E6%9C%BA%E6%9E%84%E6%94%B9%E5%8F%98%E4%BA%86%E5%88%A4%E6%96%AD%EF%BC%8C%E8%BF%98%E6%98%AF%E6%96%B0%E6%9D%A5%E4%BA%86%E4%B8%80%E5%AE%B6%E6%9B%B4%E4%B9%90%E8%A7%82%E7%9A%84%E6%9C%BA%E6%9E%84%EF%BC%9F%E4%BB%8E%20Wind%20%E7%9B%88%E5%88%A9%E9%A2%84%E6%B5%8B%E5%87%BA%E5%8F%91%EF%BC%8C%E8%80%83%E5%AF%9F%E4%B8%A4%E7%A7%8D%E5%8F%98%E5%8C%96%E4%B8%8E%E8%B4%A2%E6%8A%A5%E3%80%81%E8%82%A1%E4%BB%B7%E7%9A%84%E5%85%B3%E7%B3%BB%E3%80%82" target="_blank" rel="external nofollow noopener noreferrer" aria-label="分享文章: Weibo" title="分享文章: Weibo"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Simple Icons - https://creativecommons.org/publicdomain/zero/1.0/ --><path fill="currentColor" d="M10.098 20.323c-3.977.391-7.414-1.406-7.672-4.02-.259-2.609 2.759-5.047 6.74-5.441 3.979-.394 7.413 1.404 7.671 4.018.259 2.6-2.759 5.049-6.737 5.439l-.002.004zM9.05 17.219c-.384.616-1.208.884-1.829.602-.612-.279-.793-.991-.406-1.593.379-.595 1.176-.861 1.793-.601.622.263.82.972.442 1.592zm1.27-1.627c-.141.237-.449.353-.689.253-.236-.09-.313-.361-.177-.586.138-.227.436-.346.672-.24.239.09.315.36.18.601l.014-.028zm.176-2.719c-1.893-.493-4.033.45-4.857 2.118-.836 1.704-.026 3.591 1.886 4.21 1.983.64 4.318-.341 5.132-2.179.8-1.793-.201-3.642-2.161-4.149zm7.563-1.224c-.346-.105-.57-.18-.405-.615.375-.977.42-1.804 0-2.404-.781-1.112-2.915-1.053-5.364-.03 0 0-.766.331-.571-.271.376-1.217.315-2.224-.27-2.809-1.338-1.337-4.869.045-7.888 3.08C1.309 10.87 0 13.273 0 15.348c0 3.981 5.099 6.395 10.086 6.395 6.536 0 10.888-3.801 10.888-6.82 0-1.822-1.547-2.854-2.915-3.284v.01zm1.908-5.092c-.766-.856-1.908-1.187-2.96-.962-.436.09-.706.511-.616.932.09.42.511.691.932.602.511-.105 1.067.044 1.442.465.376.421.466.977.316 1.473-.136.406.089.856.51.992.405.119.857-.105.992-.512.33-1.021.12-2.178-.646-3.035l.03.045zm2.418-2.195c-1.576-1.757-3.905-2.419-6.054-1.968-.496.104-.812.587-.706 1.081.104.496.586.813 1.082.707 1.532-.331 3.185.15 4.296 1.383 1.112 1.246 1.429 2.943.947 4.416-.165.48.106 1.007.586 1.157.479.165.991-.104 1.157-.586.675-2.088.241-4.478-1.338-6.235l.03.045z"></path></svg></span></a><a class="social share-item x ui-interactive is-icon-only" href="https://x.com/intent/tweet?text=%E5%88%86%E6%9E%90%E5%B8%88%E9%A2%84%E6%B5%8B%E7%9A%84%E4%B8%A4%E9%87%8D%E4%BF%A1%E6%81%AF%EF%BC%9A%E7%9B%88%E5%88%A9%E4%BF%AE%E6%AD%A3%E4%B8%8E%E6%9C%BA%E6%9E%84%E5%85%B3%E6%B3%A8%20-%20Janiszzz's%20Blog&amp;url=http%3A%2F%2Fjaniszzz.github.io%2F2026%2F12%2F09%2Fanalyst-attention-and-earnings%2F" target="_blank" rel="external nofollow noopener noreferrer" aria-label="分享文章: X" title="分享文章: X"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Simple Icons - https://creativecommons.org/publicdomain/zero/1.0/ --><path fill="currentColor" d="M14.234 10.162L22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299l-.929-1.329L3.076 1.56h3.182l5.965 8.532l.929 1.329l7.754 11.09h-3.182z"></path></svg></span></a><a class="social share-item telegram ui-interactive is-icon-only" href="https://t.me/share/url?url=http%3A%2F%2Fjaniszzz.github.io%2F2026%2F12%2F09%2Fanalyst-attention-and-earnings%2F&amp;text=%E5%88%86%E6%9E%90%E5%B8%88%E9%A2%84%E6%B5%8B%E7%9A%84%E4%B8%A4%E9%87%8D%E4%BF%A1%E6%81%AF%EF%BC%9A%E7%9B%88%E5%88%A9%E4%BF%AE%E6%AD%A3%E4%B8%8E%E6%9C%BA%E6%9E%84%E5%85%B3%E6%B3%A8%20-%20Janiszzz's%20Blog" target="_blank" rel="external nofollow noopener noreferrer" aria-label="分享文章: Telegram" title="分享文章: Telegram"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Simple Icons - https://creativecommons.org/publicdomain/zero/1.0/ --><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12a12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.5.5 0 0 1 .171.325c.016.093.036.306.02.472c-.18 1.898-.962 6.502-1.36 8.627c-.168.9-.499 1.201-.82 1.23c-.696.065-1.225-.46-1.9-.902c-1.056-.693-1.653-1.124-2.678-1.8c-1.185-.78-.417-1.21.258-1.91c.177-.184 3.247-2.977 3.307-3.23c.007-.032.014-.15-.056-.212s-.174-.041-.249-.024q-.159.037-5.061 3.345q-.72.495-1.302.48c-.428-.008-1.252-.241-1.865-.44c-.752-.245-1.349-.374-1.297-.789q.04-.324.893-.663q5.247-2.286 6.998-3.014c3.332-1.386 4.025-1.627 4.476-1.635"></path></svg></span></a><a class="social share-item whatsapp ui-interactive is-icon-only" href="https://wa.me/?text=%E5%88%86%E6%9E%90%E5%B8%88%E9%A2%84%E6%B5%8B%E7%9A%84%E4%B8%A4%E9%87%8D%E4%BF%A1%E6%81%AF%EF%BC%9A%E7%9B%88%E5%88%A9%E4%BF%AE%E6%AD%A3%E4%B8%8E%E6%9C%BA%E6%9E%84%E5%85%B3%E6%B3%A8%20-%20Janiszzz's%20Blog%0Ahttp%3A%2F%2Fjaniszzz.github.io%2F2026%2F12%2F09%2Fanalyst-attention-and-earnings%2F" target="_blank" rel="external nofollow noopener noreferrer" aria-label="分享文章: WhatsApp" title="分享文章: WhatsApp"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Simple Icons - https://creativecommons.org/publicdomain/zero/1.0/ --><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967c-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884c2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"></path></svg></span></a><a class="social share-item email ui-interactive is-icon-only" href="mailto:?subject=%E5%88%86%E6%9E%90%E5%B8%88%E9%A2%84%E6%B5%8B%E7%9A%84%E4%B8%A4%E9%87%8D%E4%BF%A1%E6%81%AF%EF%BC%9A%E7%9B%88%E5%88%A9%E4%BF%AE%E6%AD%A3%E4%B8%8E%E6%9C%BA%E6%9E%84%E5%85%B3%E6%B3%A8%20-%20Janiszzz's%20Blog&amp;body=http%3A%2F%2Fjaniszzz.github.io%2F2026%2F12%2F09%2Fanalyst-attention-and-earnings%2F" aria-label="分享文章: Email" title="分享文章: Email"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" fill-rule="evenodd" d="M3.172 5.172C2 6.343 2 8.229 2 12s0 5.657 1.172 6.828C4.343 20 6.229 20 10 20h4c3.771 0 5.657 0 6.828-1.172C22 17.657 22 15.771 22 12s0-5.657-1.172-6.828C19.657 4 17.771 4 14 4h-4C6.229 4 4.343 4 3.172 5.172m15.404 2.348a.75.75 0 0 1-.096 1.056l-2.196 1.83c-.887.739-1.605 1.338-2.24 1.746-.66.424-1.303.693-2.044.693s-1.384-.269-2.045-.693c-.634-.408-1.352-1.007-2.239-1.745L5.52 8.576a.75.75 0 1 1 .96-1.152l2.159 1.799c.933.777 1.58 1.315 2.128 1.667.529.34.888.455 1.233.455s.704-.115 1.233-.455c.547-.352 1.195-.89 2.128-1.667l2.159-1.8a.75.75 0 0 1 1.056.097" clip-rule="evenodd"></path></svg></span></a></div>
+      <div class="share-qrcode" id="share-qrcode" style="opacity:0;height:0"><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://api.qrserver.com/v1/create-qr-code/?size=256x256&amp;data=http%3A%2F%2Fjaniszzz.github.io%2F2026%2F12%2F09%2Fanalyst-attention-and-earnings%2F" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;"></div>
+    </div>
+  </div>
+
+<div class="article-footer slide-up">
+    <section id="license">
+      <div class="header"><span>许可协议</span></div>
+      <div class="body"><p>本文采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">署名-非商业性使用-相同方式共享 4.0 国际</a> 许可协议，转载请注明出处。</p>
+</div>
+    </section></div>
+
+<div class="related-wrap slide-up" id="read-next"><section class="body"><div class="item" id="prev"><div class="note"><svg class="icon" viewBox="0 0 1 1" data-icon="default:arrow-left" aria-hidden="true"></svg> 较新文章</div><a href="/2026/12/09/informed-trading-and-manipulation/" data-stellar-navigation="">订单流中的信息、流动性与收益预测：市场微观结构与实证资产定价文献综述</a></div><div class="item" id="next"><div class="note">较早文章 <svg class="icon" viewBox="0 0 1 1" data-icon="default:arrow-right" aria-hidden="true"></svg></div><a href="/2026/11/26/%E5%9F%BA%E4%BA%8EAgent%E5%92%8C%E7%A1%AE%E5%AE%9A%E6%80%A7%E5%9F%BA%E5%BB%BA%E7%9A%84%E6%96%B0%E9%87%8F%E5%8C%96%E7%A0%94%E7%A9%B6%E8%8C%83%E5%BC%8F/" data-stellar-navigation="">2026年11月26日</a></div></section></div>
+
+
+
+
+
+
+<footer class="page-footer slide-up footnote"><hr><div class="text"><p>本站由 <a href="/">Janiszzz</a> 使用 <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar/tree/2.0.0">Stellar 2.0.0</a> 主题创建。<br>本博客所有文章除特别声明外，均采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 许可协议，转载请注明出处。</p>
+</div></footer>
+</main>
+<aside data-stellar-runtime-region="" id="rightbar-region" class="site-region site-region--rightbar" data-region="rightbar" aria-label="Rightbar"><div class="site-region__surface ui-drawer-surface"><div class="site-region__viewport"><div class="widgets widget-stack widget-stack--rightbar widget-stack--rightbar"><div class="widget-instance widget-instance--ghuser" data-widget-id="rightbar:0:ghuser" data-presentation="rightbar">
+<widget class="widget-wrapper slide-up user-card ghuser"><div class="widget-body data-service ds-ghinfo" data-api="https://api.github.com/users/Janiszzz"><div class="avatar"><img no-lazy="" type="img" id="avatar_url" src="https://avatars.githubusercontent.com/u/23077509?v=4" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;"></div><p class="username" type="text" id="name">&nbsp;</p><p class="bio" type="text" id="bio">&nbsp;</p><div class="buttons"><a class="btn" target="_blank" rel="noopener" href="https://github.com/Janiszzz?tab=followers"><span class="title" type="text" id="followers">0</span><span class="desc">followers</span></a><a class="btn" target="_blank" rel="noopener" href="https://github.com/Janiszzz?tab=following"><span class="title" type="text" id="following">0</span><span class="desc">following</span></a><a class="btn" target="_blank" rel="noopener" href="https://github.com/Janiszzz?tab=repositories"><span class="title" type="text" id="public_repos">0</span><span class="desc">repos</span></a></div></div></widget>
+</div><div class="widget-instance widget-instance--toc" data-widget-id="rightbar:1:toc" data-presentation="rightbar">
+
+
+<widget class="widget-wrapper slide-up toc" id="data-toc" collapse="false">
+  
+    <div class="widget-header dis-select">
+      <span class="name">本文目录</span>
+      <button type="button" class="cap-action ui-interactive card-hover card-hover--spotlight" data-shell-action="toggle-toc" aria-label="Toggle table of contents" aria-pressed="false"><span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6h11m-11 6h11m-11 6h11M4 6h1v4m-1 0h2m0 8H4c0-1 2-2 2-3s-1-1.5-2-1"></path></svg></span></button>
+    </div>
+  
+  <div class="widget-body"><ol class="toc ui-collection-adapter"><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E4%B8%80%E3%80%81%E8%B4%A2%E6%8A%A5%E4%B8%8E%E8%82%A1%E4%BB%B7%E7%BB%99%E5%87%BA%E4%B8%A4%E7%A7%8D%E7%AD%94%E6%A1%88" data-stellar-navigation=""><span class="toc-text">一、财报与股价给出两种答案</span></a></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E4%BA%8C%E3%80%81%E4%BB%8E%E4%B8%80%E8%A1%8C%E9%A2%84%E6%B5%8B%E5%88%B0%E4%B8%80%E4%BB%BD%E5%8F%AF%E6%AF%94%E7%9A%84%E5%85%B1%E8%AF%86" data-stellar-navigation=""><span class="toc-text">二、从一行预测到一份可比的共识</span></a></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E4%B8%89%E3%80%81%E5%88%86%E6%9E%90%E5%B8%88%E6%9C%80%E6%93%85%E9%95%BF%E9%A2%84%E6%B5%8B%E4%BB%80%E4%B9%88%EF%BC%9F" data-stellar-navigation=""><span class="toc-text">三、分析师最擅长预测什么？</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#1-%E6%94%B6%E5%85%A5%E6%AF%94%E5%88%A9%E6%B6%A6%E5%AE%B9%E6%98%93%E9%A2%84%E6%B5%8B%EF%BC%8C%E4%BA%8F%E6%8D%9F%E6%9C%80%E5%AE%B9%E6%98%93%E6%BC%8F%E5%88%A4" data-stellar-navigation=""><span class="toc-text">1. 收入比利润容易预测，亏损最容易漏判</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#2-%E6%8E%A5%E8%BF%91-0-98-%E7%9A%84%E7%9B%B8%E5%85%B3%E7%B3%BB%E6%95%B0%EF%BC%8C%E5%A4%9A%E5%B0%91%E6%9D%A5%E8%87%AA%E5%85%AC%E5%8F%B8%E8%A7%84%E6%A8%A1%EF%BC%9F" data-stellar-navigation=""><span class="toc-text">2. 接近 0.98 的相关系数，多少来自公司规模？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#3-%E5%8A%A0%E5%85%A5%E5%88%86%E6%9E%90%E5%B8%88%E9%A2%84%E6%B5%8B%EF%BC%8C%E5%88%A9%E6%B6%A6%E6%96%B9%E5%90%91%E5%88%A4%E6%96%AD%E6%8F%90%E9%AB%98%E4%BA%86-9-37-%E4%B8%AA%E7%99%BE%E5%88%86%E7%82%B9" data-stellar-navigation=""><span class="toc-text">3. 加入分析师预测，利润方向判断提高了 9.37 个百分点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#4-%E5%81%8F%E7%A6%BB%E5%85%B1%E8%AF%86%E8%B6%8A%E8%BF%9C%EF%BC%8C%E7%A0%94%E7%A9%B6%E6%B0%B4%E5%B9%B3%E8%B6%8A%E9%AB%98%E5%90%97%EF%BC%9F" data-stellar-navigation=""><span class="toc-text">4. 偏离共识越远，研究水平越高吗？</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E5%9B%9B%E3%80%81%E8%B0%81%E8%83%BD%E6%8C%81%E7%BB%AD%E6%AF%94%E5%90%8C%E8%A1%8C%E6%9B%B4%E5%87%86%EF%BC%9F" data-stellar-navigation=""><span class="toc-text">四、谁能持续比同行更准？</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#1-%E7%9B%B8%E5%AF%B9%E4%BC%98%E5%8A%BF%E6%AF%94%E7%BB%9D%E5%AF%B9%E8%AF%AF%E5%B7%AE%E6%9B%B4%E9%80%82%E5%90%88%E8%AF%84%E4%BB%B7%E7%A0%94%E7%A9%B6%E8%83%BD%E5%8A%9B" data-stellar-navigation=""><span class="toc-text">1. 相对优势比绝对误差更适合评价研究能力</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#2-%E5%A4%9A%E4%B8%80%E5%AE%B6%E6%9C%BA%E6%9E%84%EF%BC%8C%E5%A2%9E%E5%8A%A0%E4%BA%86%E5%A4%9A%E5%B0%91%E7%8B%AC%E7%AB%8B%E5%88%A4%E6%96%AD%EF%BC%9F" data-stellar-navigation=""><span class="toc-text">2. 多一家机构，增加了多少独立判断？</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E4%BA%94%E3%80%81%E8%B0%81%E5%87%BA%E7%8E%B0%E5%9C%A8%E9%A2%84%E6%B5%8B%E5%90%8D%E5%8D%95%E4%B8%8A%EF%BC%9F" data-stellar-navigation=""><span class="toc-text">五、谁出现在预测名单上？</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#1-%E8%BF%91%E4%B8%80%E5%B9%B4%E6%9C%89%E9%A2%84%E6%B5%8B%E7%9A%84%E5%85%AC%E5%8F%B8%E5%8D%A0%E8%82%A1%E7%A5%A8%E6%95%B0%E7%9A%84-55-%EF%BC%8C%E5%8D%A0%E6%80%BB%E5%B8%82%E5%80%BC%E7%9A%84-90" data-stellar-navigation=""><span class="toc-text">1. 近一年有预测的公司占股票数的 55%，占总市值的 90%</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#2-%E8%A6%86%E7%9B%96%E5%90%8D%E5%8D%95%E6%9C%AC%E8%BA%AB%E5%B0%B1%E6%98%AF%E4%B8%80%E6%AC%A1%E7%AD%9B%E9%80%89" data-stellar-navigation=""><span class="toc-text">2. 覆盖名单本身就是一次筛选</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E5%85%AD%E3%80%81%E8%BF%87%E5%8E%BB%E4%B8%80%E5%B9%B4%E6%9C%89%E4%BA%BA%E8%B7%9F%E8%B8%AA%EF%BC%8C%E8%83%BD%E9%A2%84%E6%B5%8B%E6%9C%AA%E6%9D%A5%E6%94%B6%E7%9B%8A%E5%90%97%EF%BC%9F" data-stellar-navigation=""><span class="toc-text">六、过去一年有人跟踪，能预测未来收益吗？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E4%B8%83%E3%80%81%E5%BC%82%E5%B8%B8%E5%85%B3%E6%B3%A8%EF%BC%9A%E5%92%8C%E8%87%AA%E5%B7%B1%E7%9A%84%E5%B8%B8%E6%80%81%E7%9B%B8%E6%AF%94" data-stellar-navigation=""><span class="toc-text">七、异常关注：和自己的常态相比</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#1-%E6%80%8E%E6%A0%B7%E5%AE%9A%E4%B9%89%E2%80%9C%E5%B9%B3%E6%97%B6%E6%9C%89%E5%A4%9A%E5%B0%91%E4%BA%BA%E7%9C%8B%E2%80%9D%EF%BC%9F" data-stellar-navigation=""><span class="toc-text">1. 怎样定义“平时有多少人看”？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#2-%E5%BC%82%E5%B8%B8%E5%85%B3%E6%B3%A8%E9%AB%98%E4%B8%80%E4%B8%AA%E6%A0%87%E5%87%86%E5%B7%AE%EF%BC%8C%E9%9A%8F%E5%90%8E-60-%E6%97%A5%E8%B6%85%E9%A2%9D%E6%94%B6%E7%9B%8A%E9%AB%98%E7%BA%A6-0-26-%E4%B8%AA%E7%99%BE%E5%88%86%E7%82%B9" data-stellar-navigation=""><span class="toc-text">2. 异常关注高一个标准差，随后 60 日超额收益高约 0.26 个百分点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#3-%E6%8E%92%E5%AF%B9%E7%9B%B8%E5%AF%B9%E5%BC%BA%E5%BC%B1%EF%BC%8C%E5%92%8C%E6%8A%A5%E5%87%86%E6%94%B6%E7%9B%8A%E7%8E%87%E6%98%AF%E4%B8%A4%E4%BB%B6%E4%BA%8B" data-stellar-navigation=""><span class="toc-text">3. 排对相对强弱，和报准收益率是两件事</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E5%85%AB%E3%80%81%E4%BB%8E%E7%A0%94%E7%A9%B6%E5%81%87%E8%AE%BE%E5%88%B0%E5%9B%9B%E4%B8%AA%E5%9B%A0%E5%AD%90" data-stellar-navigation=""><span class="toc-text">八、从研究假设到四个因子</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#1-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BF%9D%E7%95%99%E6%9C%80%E6%99%AE%E9%80%9A%E7%9A%84%E4%B8%80%E8%87%B4%E9%A2%84%E6%9C%9F%E4%BF%AE%E6%AD%A3%EF%BC%9F" data-stellar-navigation=""><span class="toc-text">1. 为什么保留最普通的一致预期修正？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#2-%E4%B8%A4%E4%B8%AA%E5%9F%BA%E7%A1%80%E4%BF%A1%E5%8F%B7%EF%BC%8C%E5%90%84%E5%81%9A%E4%B8%80%E6%AC%A1%E6%94%B9%E5%8A%A8" data-stellar-navigation=""><span class="toc-text">2. 两个基础信号，各做一次改动</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#3-%E5%93%AA%E4%BA%9B%E4%BF%A1%E6%81%AF%E5%9C%A8%E4%B8%8B%E5%8D%95%E5%89%8D%E5%B7%B2%E7%BB%8F%E5%8F%AF%E8%A7%81%EF%BC%9F" data-stellar-navigation=""><span class="toc-text">3. 哪些信息在下单前已经可见？</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E4%B9%9D%E3%80%81%E5%9B%9B%E4%B8%AA%E5%9B%A0%E5%AD%90%E7%9A%84%E6%94%B6%E7%9B%8A%E4%B8%8E%E5%9B%9E%E6%92%A4" data-stellar-navigation=""><span class="toc-text">九、四个因子的收益与回撤</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#1-%E5%85%B3%E6%B3%A8%E5%BA%A6%E8%B6%8A%E9%AB%98%E8%B6%8A%E5%A5%BD%E5%90%97%EF%BC%9F" data-stellar-navigation=""><span class="toc-text">1. 关注度越高越好吗？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#2-%E5%85%B1%E8%AF%86%E4%B8%8A%E4%BF%AE%E6%97%B6%EF%BC%8C%E5%8E%9F%E6%9D%A5%E7%9A%84%E6%9C%BA%E6%9E%84%E4%B9%9F%E4%B8%8A%E4%BF%AE%E4%BA%86%E5%90%97%EF%BC%9F" data-stellar-navigation=""><span class="toc-text">2. 共识上修时，原来的机构也上修了吗？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#3-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%8E%86%E5%8F%B2%E8%83%BD%E5%8A%9B%E5%8A%A0%E6%9D%83%E6%B2%A1%E8%83%BD%E8%83%9C%E5%87%BA%EF%BC%9F" data-stellar-navigation=""><span class="toc-text">3. 为什么历史能力加权没能胜出？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#4-%E8%82%A1%E4%BB%B7%E4%B8%8B%E8%B7%8C%E4%B9%8B%E5%90%8E%EF%BC%8C%E5%85%B3%E6%B3%A8%E5%A2%9E%E5%8A%A0%E6%84%8F%E5%91%B3%E7%9D%80%E5%8F%8D%E8%BD%AC%E5%90%97%EF%BC%9F" data-stellar-navigation=""><span class="toc-text">4. 股价下跌之后，关注增加意味着反转吗？</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E5%8D%81%E3%80%81%E5%85%AD%E4%B8%AA%E7%95%99%E7%BB%99%E6%96%B0%E6%A0%B7%E6%9C%AC%E7%9A%84%E9%97%AE%E9%A2%98" data-stellar-navigation=""><span class="toc-text">十、六个留给新样本的问题</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#1-%E5%90%8C%E6%A0%B7%E4%B8%8A%E4%BF%AE%EF%BC%8C%E5%8E%9F%E6%9C%89%E6%9C%BA%E6%9E%84%E6%94%B9%E5%8F%98%E5%88%A4%E6%96%AD%E5%92%8C%E6%96%B0%E6%9C%BA%E6%9E%84%E5%8A%A0%E5%85%A5%EF%BC%8C%E5%93%AA%E4%B8%80%E7%A7%8D%E6%9B%B4%E6%9C%89%E4%BB%B7%E5%80%BC%EF%BC%9F" data-stellar-navigation=""><span class="toc-text">1. 同样上修，原有机构改变判断和新机构加入，哪一种更有价值？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#2-%E6%B2%89%E5%AF%82%E4%B8%80%E5%B9%B4%E5%90%8E%EF%BC%8C%E5%80%BC%E5%BE%97%E7%AD%89%E7%AC%AC%E4%BA%8C%E5%AE%B6%E6%9C%BA%E6%9E%84%E5%87%BA%E7%8E%B0%E5%90%97%EF%BC%9F" data-stellar-navigation=""><span class="toc-text">2. 沉寂一年后，值得等第二家机构出现吗？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#3-%E4%B8%A4%E5%AE%B6%E6%9C%BA%E6%9E%84%E5%90%8C%E6%97%B6%E7%9C%8B%E5%A5%BD%EF%BC%8C%E7%AC%AC%E4%BA%8C%E4%BB%BD%E5%88%A4%E6%96%AD%E6%9C%89%E5%A4%9A%E7%8B%AC%E7%AB%8B%EF%BC%9F" data-stellar-navigation=""><span class="toc-text">3. 两家机构同时看好，第二份判断有多独立？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#4-%E5%90%8C%E6%A0%B7%E4%B8%8B%E8%B0%83%E5%88%A9%E6%B6%A6%EF%BC%8C%E6%94%B6%E5%85%A5%E6%94%BE%E7%BC%93%E5%92%8C%E5%88%A9%E6%B6%A6%E7%8E%87%E6%94%B6%E7%BC%A9%E6%9C%89%E4%BD%95%E5%8C%BA%E5%88%AB%EF%BC%9F" data-stellar-navigation=""><span class="toc-text">4. 同样下调利润，收入放缓和利润率收缩有何区别？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#5-%E5%90%8C%E6%A0%B7%E7%BB%8F%E5%8E%86%E4%B8%8B%E8%B7%8C%EF%BC%8C%E7%9B%88%E5%88%A9%E9%A2%84%E6%9C%9F%E5%85%88%E4%BC%81%E7%A8%B3%E7%9A%84%E8%82%A1%E7%A5%A8%E4%BC%9A%E5%85%88%E5%8F%8D%E5%BC%B9%E5%90%97%EF%BC%9F" data-stellar-navigation=""><span class="toc-text">5. 同样经历下跌，盈利预期先企稳的股票会先反弹吗？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#6-%E6%9C%BA%E6%9E%84%E9%9B%86%E4%B8%AD%E8%B7%9F%E8%B8%AA%E6%97%B6%EF%BC%8C%E4%BA%A4%E6%98%93%E6%98%AF%E5%90%A6%E5%B7%B2%E7%BB%8F%E6%8B%A5%E6%8C%A4%EF%BC%9F" data-stellar-navigation=""><span class="toc-text">6. 机构集中跟踪时，交易是否已经拥挤？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E5%A6%82%E4%BD%95%E5%88%A4%E6%96%AD%E8%BF%99%E4%BA%9B%E6%83%B3%E6%B3%95%E5%80%BC%E5%BE%97%E4%BF%9D%E7%95%99%EF%BC%9F" data-stellar-navigation=""><span class="toc-text">如何判断这些想法值得保留？</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E7%A0%94%E7%A9%B6%E8%AE%B0%E5%BD%95%E4%B8%8E%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE" data-stellar-navigation=""><span class="toc-text">研究记录与参考文献</span></a></li></ol></div>
+  <div class="widget-footer"><a class="top ui-interactive" onclick="util.scrollTop()"><span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" d="M20.536 3.464C22 4.93 22 7.286 22 12s0 7.071-1.465 8.535C19.072 22 16.714 22 12 22s-7.071 0-8.536-1.465C2 19.072 2 16.714 2 12s0-7.071 1.464-8.536C4.93 2 7.286 2 12 2s7.071 0 8.535 1.464" opacity=".5"></path><path fill="currentColor" d="M9.53 12.03a.75.75 0 0 1-1.06-1.06l3-3a.75.75 0 0 1 1.06 0l3 3a.75.75 0 1 1-1.06 1.06L12 9.56z"></path><path fill="currentColor" d="M9.53 16.03a.75.75 0 0 1-1.06-1.06l3-3a.75.75 0 0 1 1.06 0l3 3a.75.75 0 1 1-1.06 1.06L12 13.56z"></path></svg></span><span>回到顶部</span></a></div>
+</widget>
+
+
+</div></div></div></div></aside>
+</div><button type="button" class="site-scrim" data-shell-action="dismiss-drawer" aria-label="Close navigation" tabindex="-1"></button><div data-stellar-runtime-region="" class="site-dock" role="group" aria-label="Layout panels">
+  <button type="button" class="site-dock__button site-dock__button--rightbar ui-interactive" aria-label="Open rightbar" aria-controls="rightbar-region" aria-expanded="false" data-shell-action="toggle-rightbar-drawer">
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6h11m-11 6h11m-11 6h11M4 6h1v4m-1 0h2m0 8H4c0-1 2-2 2-3s-1-1.5-2-1"></path></svg>
+  </button>
+  <button type="button" class="site-dock__button site-dock__button--leftbar ui-interactive" aria-label="Open leftbar" aria-controls="leftbar-region" aria-expanded="false" data-shell-action="toggle-leftbar-drawer">
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 11c0-3.771 0-5.657 1.172-6.828C4.343 3 6.229 3 10 3h4c3.771 0 5.657 0 6.828 1.172C22 5.343 22 7.229 22 11v2c0 3.771 0 5.657-1.172 6.828C19.657 21 17.771 21 14 21h-4c-3.771 0-5.657 0-6.828-1.172C2 18.657 2 16.771 2 13z"></path><path id="sep" stroke-linecap="round" d="M5.5 10h6m-5 4h4m4.5 7V3"></path></g></svg>
+  </button>
+</div>
+
+<dialog data-stellar-runtime-region="" class="search-dialog" id="site-search-dialog" aria-labelledby="site-search-title">
+  <div class="search-dialog__panel search-wrapper" id="site-search-wrapper" searching="false">
+    <div class="search-dialog__header">
+      <div class="search-form" role="search">
+        <span class="search-button" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Adapted from Google Material Icons by Material Design Authors - https://github.com/material-icons/material-icons/blob/master/LICENSE --><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3M3 13h3M3 18h8M16.83 13.83l3.76 3.76"></path><circle cx="14" cy="11" r="4"></circle></g></svg></span>
+        <input type="search" class="search-input" id="site-search-input" aria-labelledby="site-search-title" placeholder="搜索">
+      </div>
+      <button type="button" class="search-dialog__close" data-shell-action="close-search" aria-label="关闭搜索">×</button>
+    </div>
+    
+      <div class="search-dialog__scope" role="radiogroup" aria-labelledby="site-search-title" hidden="">
+        <label class="search-dialog__scope-option" data-search-scope-option="all">
+          <input class="ui-radio" type="radio" name="site-search-scope" value="all">
+          <span>全站</span>
+        </label>
+        <label class="search-dialog__scope-option" data-search-scope-option="blog" hidden="">
+          <input class="ui-radio" type="radio" name="site-search-scope" value="blog">
+          <span>博客</span>
+        </label>
+        <label class="search-dialog__scope-option" data-search-scope-option="current" hidden="">
+          <input class="ui-radio" type="radio" name="site-search-scope" value="current">
+          <span data-search-scope-current-label=""></span>
+        </label>
+      </div>
+    
+    <h2 class="search-dialog__title" id="site-search-title">站内搜索</h2>
+    <div class="search-result" id="site-search-result"></div>
+    <div class="search-no-result">没有找到内容！</div>
+  </div>
+</dialog>
+</div><div class="site-scripts">
+<script data-stellar-script="core" src="/js/stellar-icons.js?v=39c6ac17e854ffe2"></script>
+
+<script data-stellar-script="defines">
+  window.canonical = window.stellarClientData.canonical;
+  const ctx = window.stellarClientData.ctx;
+  window.canonical.param = {permalink: "http://janiszzz.github.io/2026/12/09/analyst-attention-and-earnings/", checklink: ctx.services.video.js};
+  ctx.date_suffix = {"just":"刚刚","min":"分钟前","hour":"小时前","day":"天前"};
+  if (ctx.search) Object.assign(ctx.search, {"more":"更多","no_more":"没有更多了"});
+  const def = window.stellarClientData.def;
+  window.ctx = ctx;
+  window.def = def;
+</script>
+
+
+<!-- core: 迁移期 DOM/资源兼容工具；Extension 注册与生命周期由 ESM runtime 所有 -->
+<script data-stellar-script="core" src="/js/utils.js?v=2.0.0"></script>
+<script data-stellar-script="core" src="/js/main.js?v=2.0.0" defer=""></script>
+<script data-stellar-script="core" defer="" src="/js/profile.js?v=2.0.0"></script>
+
+
+
+
+
+<script data-stellar-script="core" type="application/json" id="stellar-runtime-config">{"version":1,"root":"/","policy":{"cache":{"enabled":true,"defaultTtl":3600,"ttl":{"giscus":600,"waline":600,"artalk":600,"memos":600,"memos-user":86400,"sites":86400,"friends":86400,"friends_and_posts":86400,"siteinfo":86400},"maxEntries":200},"request":{"retries":2,"timeoutMs":5000,"idleTimeoutMs":3000,"maxCacheEntryBytes":204800},"features":{"codeCopyToastMs":2500},"providers":{"linkPrefetch":"flying_pages","lightbox":"fancybox","diagrams":"mermaid"}},"extensions":[{"id":"pin-slider","module":"/js/runtime/extensions/pin-slider.js","scope":"region","when":{"selector":".pin-slider"},"config":{}},{"id":"page-controls","module":"/js/runtime/extensions/page-controls.js","scope":"region","when":{"always":true},"config":{"highlight":"/js/search/highlight.js","tagtree":"/js/tagtree.js"}},{"id":"partial-navigation","module":"/js/runtime/extensions/partial-navigation.js","scope":"document","when":{"always":true},"config":{}},{"id":"search","module":"/js/runtime/extensions/search.js","scope":"document","when":{"selector":".search-input"},"config":{"provider":"local","options":{"scope":"all","includeContent":true,"cacheTtlSeconds":86400},"assets":{"client":null,"provider":"/js/search/local-search.js","shortcut":"/js/search/shortcut.js"}}},{"id":"hero-parallax","module":"/js/runtime/extensions/hero-parallax.js","scope":"region","when":{"selector":".wiki-hero"},"config":{}},{"id":"hero-effect","module":"/js/runtime/extensions/hero-effect.js","scope":"region","when":{"selector":"canvas[data-hero-effect]"},"config":{}},{"id":"lazy-loading","module":"/js/runtime/extensions/lazy-loading.js","scope":"document","when":{"always":true},"config":{"asset":"https://gcore.jsdelivr.net/npm/vanilla-lazyload@19.1/dist/lazyload.min.js"}},{"id":"deferred-icons","module":"/js/runtime/extensions/deferred-icons.js","scope":"region","when":{"selector":"svg.icon[data-icon]"},"config":{}},{"id":"dropdown","module":"/js/runtime/extensions/dropdown.js","scope":"region","when":{"selector":"details.dropdown"},"config":{}},{"id":"services","module":"/js/runtime/extensions/services.js","scope":"region","when":{"selector":"#artalk_container, #twikoo_container, #waline_container, .data-service, [class*='ds-'], a[cardlink], a[data-md-link][data-siteinfo-api], .site-card [data-siteinfo-api], .voice\u003eaudio, .video\u003evideo, .chat-file"},"config":{"marked":"https://gcore.jsdelivr.net/npm/marked@13.0/lib/marked.umd.min.js"}},{"id":"settings","module":"/js/runtime/extensions/settings.js","scope":"region","when":{"selector":".settings-page"},"config":{}},{"id":"link-prefetch","module":"/js/runtime/extensions/link-prefetch.js","scope":"document","when":{"always":true},"config":{"asset":"https://gcore.jsdelivr.net/npm/flying-pages@2/flying-pages.min.js"}},{"id":"lightbox","module":"/js/runtime/extensions/lightbox.js","scope":"region","when":{"selector":"[data-fancybox]:not(.error), .with-fancybox, .ds-memos, .timenode p\u003eimg"},"config":{"enabled":true,"selector":".timenode p\u003eimg","assets":{"localCss":"/css/plugins/fancybox.css","js":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js","css":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css"}}},{"id":"reveal","module":"/js/runtime/extensions/reveal.js","scope":"region","when":{"selector":".slide-up"},"config":{"enabled":true,"duration":800,"interval":200,"distance":8,"blur":4}},{"id":"mathjax","module":"/js/runtime/extensions/mathjax.js","scope":"region","when":{"selector":".has-jax, script[type^='math/tex']"},"config":{"options":{},"asset":"https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"}},{"id":"code-copy","module":"/js/runtime/extensions/code-copy.js","scope":"region","when":{"selector":".code"},"config":{"assets":{"js":"/js/plugins/copycode.js"},"messages":{"label":"复制","copied":"复制成功","denied":"未获得剪贴板权限","unsupported":"当前浏览器不支持剪贴板或页面不是 HTTPS"}}},{"id":"adaptive-text","module":"/js/runtime/extensions/adaptive-text.js","scope":"region","when":{"selector":"[data-text-adaptive]"},"config":{"assets":{"colorJs":"/js/color.js","js":"/js/plugins/adaptive-text.js"}}},{"id":"swiper","module":"/js/runtime/extensions/swiper.js","scope":"region","when":{"selector":"#swiper-api"},"config":{"assets":{"localCss":"/css/plugins/swiper.css","js":"https://unpkg.com/swiper@10.3/swiper-bundle.min.js","css":"https://unpkg.com/swiper@10.3/swiper-bundle.min.css"}}}]}</script>
+<script data-stellar-script="core" type="module" src="/js/runtime/index.js?v=2.0.0&amp;runtime=1"></script>
+
+
+<!-- inject -->
+
+
+<script data-stellar-script="core" defer="" src="/js/navigation-init.js?v=2.0.0"></script>
+</div>
+
+<script type="application/json" id="stellar-navigation-config">{"collection":"[\"post\",\"post\"]","url":"http://janiszzz.github.io/2026/12/09/analyst-attention-and-earnings/","signature":"d397d2f66e7bff68d64cfb0c973d452fb58aa7998d9217b2419e397ce3c838ec"}</script></body></html>

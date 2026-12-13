@@ -1,0 +1,20 @@
+article.md-text:has(#gate-tables) .md-table-scroll > table:not([class]) :is(th, td) {
+  padding: 6px 7px;
+  font-variant-numeric: tabular-nums;
+}
+article.md-text:has(#gate-tables) .md-table-scroll > table:not(:has(th:nth-child(4))) :is(th, td) {
+  white-space: normal;
+}
+article.md-text:has(#gate-tables) .md-table-scroll > table:has(th:nth-child(4)) {
+  overflow: clip;
+}
+article.md-text:has(#gate-tables) .md-table-scroll > table:has(th:nth-child(4)) :is(th, td):first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background-color: var(--background);
+  box-shadow: 1px 0 var(--block-border);
+}
+article.md-text:has(#gate-tables) .md-table-scroll > table:has(th:nth-child(4)) th:first-child {
+  background-image: linear-gradient(var(--block),var(--block));
+}
