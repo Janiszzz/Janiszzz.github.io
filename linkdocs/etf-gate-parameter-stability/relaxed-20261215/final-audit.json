@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "all_511_original_available_price_samples_computed": 511,
+  "quality_filters_used": false,
+  "final_pass_independent_of_quality_flag": true,
+  "all_walk_accounts_nav_and_held_t_recomputed": 750,
+  "all_walk_prices_finite_positive": true,
+  "positions_carried_on_missing_execution_days": true,
+  "old_artifacts_unchanged": true,
+  "all_figures_have_data_cutoff": "2026-12-07",
+  "browser_verification": "PASS"
+}

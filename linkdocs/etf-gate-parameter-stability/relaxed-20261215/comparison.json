@@ -1,0 +1,28 @@
+{
+  "data_end": "2026-12-07",
+  "matched_accounts": 693,
+  "annual_decisions": 3198,
+  "matched_annual_decisions": 2853,
+  "new_additional_annual_decisions": 345,
+  "new_accounts": 750,
+  "new_additional_accounts": 57,
+  "old_fallbacks": 1884,
+  "new_fallbacks": 1116,
+  "matched_new_fallbacks": 922,
+  "old_selected": 969,
+  "new_selected": 2082,
+  "matched_new_selected": 1931,
+  "original_quality_blocked": 1545,
+  "quality_blocked_now_selected": 962,
+  "quality_blocked_now_still_strategy_fallback": 583,
+  "new_fallback_reasons": {
+    "selected": 2082,
+    "coarse_screen": 613,
+    "stability": 503
+  },
+  "original_final_pass": 16,
+  "new_final_pass": 51,
+  "new_positive_incremental_fdr05": 0,
+  "previous_figures_directory": "/home/janiszzz/betalens-workspace/runtime/batches/etf_gate_stability_20261215/figures",
+  "new_figures_directory": "/home/janiszzz/betalens-workspace/runtime/batches/etf_gate_stability_relaxed_20261215/figures"
+}

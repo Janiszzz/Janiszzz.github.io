@@ -1,0 +1,1332 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="dark"><head>
+  
+  <meta charset="utf-8">
+  <meta name="hexo-theme" content="https://github.com/xaoxuu/hexo-theme-stellar/tree/2.0.0" theme-name="Stellar" theme-version="2.0.0">
+  
+  
+  <meta name="generator" content="Hexo 8.1.2">
+  <meta http-equiv="x-dns-prefetch-control" content="on">
+  
+  <meta name="renderer" content="webkit">
+  <meta name="force-rendering" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+  <meta name="HandheldFriendly" content="True">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000">
+  <meta name="theme-color" content="#f9fafb">
+  <title data-stellar-page-meta="">ETF门控择时：参数变化以后，收益还稳定吗？ - Janiszzz's Blog</title>
+  <script data-stellar-script="core">
+    (function () {
+      var key = 'stellar:v2:leftbar-state';
+      var fallback = "expanded";
+      try {
+        var value = localStorage.getItem(key);
+        document.documentElement.dataset.leftbarState = value === 'collapsed' || value === 'expanded' ? value : fallback;
+      } catch (error) {
+        document.documentElement.dataset.leftbarState = fallback;
+      }
+    })();
+  </script>
+
+  <meta name="description" content="重跑 511 只 ETF 的门控实验：同口径年度选择的规则采用率升至 67.68%。用半导体、红利低波、黄金和深证红利逐个拆解收益、仓位与回撤的取舍。" data-stellar-page-meta="">
+<meta property="og:type" content="article" data-stellar-page-meta="">
+<meta property="og:title" content="ETF门控择时：参数变化以后，收益还稳定吗？" data-stellar-page-meta="">
+<meta property="og:url" content="http://janiszzz.github.io/2026/12/15/etf-gate-parameter-stability/" data-stellar-page-meta="">
+<meta property="og:site_name" content="Janiszzz's Blog" data-stellar-page-meta="">
+<meta property="og:description" content="重跑 511 只 ETF 的门控实验：同口径年度选择的规则采用率升至 67.68%。用半导体、红利低波、黄金和深证红利逐个拆解收益、仓位与回撤的取舍。" data-stellar-page-meta="">
+<meta property="og:locale" content="zh_CN" data-stellar-page-meta="">
+<meta property="og:image" content="http://janiszzz.github.io/image/etf-gate-parameter-stability/relaxed-20261215/01-screen-sharpe.png" data-stellar-page-meta="">
+<meta property="article:author" content="Janiszzz" data-stellar-page-meta="">
+<meta property="article:published_time" content="2026-12-15T08:44:08.000Z" data-stellar-page-meta="">
+<meta property="article:modified_time" content="2026-12-15T15:32:47.000Z" data-stellar-page-meta="">
+<meta property="article:tag" content="仓位管理" data-stellar-page-meta="">
+<meta property="article:tag" content="参数敏感性" data-stellar-page-meta="">
+<meta property="article:tag" content="市场状态" data-stellar-page-meta="">
+<meta property="article:tag" content="择时策略" data-stellar-page-meta="">
+<meta property="article:tag" content="滚动回测" data-stellar-page-meta="">
+<meta name="twitter:card" content="summary_large_image" data-stellar-page-meta="">
+<meta name="twitter:image" content="http://janiszzz.github.io/image/etf-gate-parameter-stability/relaxed-20261215/01-screen-sharpe.png" data-stellar-page-meta=""><meta name="twitter:title" content="ETF门控择时：参数变化以后，收益还稳定吗？" data-stellar-page-meta="">
+  
+  
+  <meta name="keywords" content="市场状态,择时策略,参数敏感性,滚动回测,仓位管理" data-stellar-page-meta="">
+
+  <!-- feed -->
+  
+
+  <link rel="preload" href="/css/main.css?v=2.0.0" as="style">
+  <link rel="stylesheet" href="/css/main.css?v=2.0.0">
+  <style>:root{--text-loading:"正在加载";--text-loading-error:"加载失败，请稍后重试。"}</style>
+
+
+  
+
+  
+
+  <script type="application/ld+json" data-stellar-page-meta="">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Janiszzz","sameAs":[],"image":"https://avatars.githubusercontent.com/u/23077509?v=4"},"dateCreated":"2026-12-15T16:44:08+08:00","dateModified":"2026-12-15T23:32:47+08:00","datePublished":"2026-12-15T16:44:08+08:00","description":"给半导体芯片 ETF 的动量策略加一道门槛，等胜率反弹两格再买，年化收益是 13.79%。改成一格或三格，就只剩 3.72% 和 4.54%。要把这条规则交给下一年的自己，我该选哪一格？","headline":"ETF门控择时：参数变化以后，收益还稳定吗？","mainEntityOfPage":{"@type":"WebPage","@id":"http://janiszzz.github.io/2026/12/15/etf-gate-parameter-stability/"},"publisher":{"@type":"Organization","name":"Janiszzz","sameAs":[],"image":"https://avatars.githubusercontent.com/u/23077509?v=4","logo":{"@type":"ImageObject","url":"https://avatars.githubusercontent.com/u/23077509?v=4"}},"url":"http://janiszzz.github.io/2026/12/15/etf-gate-parameter-stability/","image":["/image/etf-gate-parameter-stability/relaxed-20261215/01-screen-sharpe.png"],"keywords":"市场状态, 择时策略, 参数敏感性, 滚动回测, 仓位管理","thumbnailUrl":"/image/etf-gate-parameter-stability/relaxed-20261215/01-screen-sharpe.png"}</script>
+  
+
+  <link rel="stylesheet" href="/css/stellar-icons.css?v=7c185ad1a9a79674">
+  <link rel="preload" as="script" href="/js/stellar-icons.js?v=39c6ac17e854ffe2">
+  
+  
+</head>
+<body data-page-type="content" data-page-layout="post" data-article-style="tech"><div data-stellar-runtime-region="" id="site-cover" class="site-cover"></div><div class="site-shell" id="start" data-regions="leftbar rightbar"><div class="site-workspace">
+<aside data-stellar-runtime-region="" id="leftbar-region" class="site-region site-region--leftbar" data-region="leftbar" aria-label="Leftbar"><div class="site-region__surface ui-surface"><div class="site-region__decoration" aria-hidden="true"></div><div class="site-region__viewport"><header class="site-region__header site-region__zone site-region__zone--top">
+    <div class="widget-instance widget-instance--brand" data-widget-id="leftbar:fixed:brand" data-presentation="leftbar" data-leftbar-rail="">
+<header class="brand-header brand-header--regular brand-header--site"><div class="brand-wrap"><a class="brand-image brand-image--avatar" href="/"><img no-lazy="" src="https://avatars.githubusercontent.com/u/23077509?v=4" alt="" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;"></a><a class="brand-title" href="/"><div class="brand-name">Janiszzz's Blog</div><div class="brand-tagline cap">2026Ver. | 用产出对抗孤独。</div></a></div><div class="brand-search">
+
+<div class="ui-collection" data-layout="list" data-variant="nav" data-density="auto">
+  
+    
+<button class="ui-collection__item ui-interactive card-hover card-hover--spotlight search-trigger has-hover-surface" type="button" title="搜索" aria-label="搜索" data-shell-action="open-search" data-search-instance="leftbar-brand-search" data-search-domain="blog" data-search-domain-label="博客" data-search-domain-blog="true">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Adapted from Google Material Icons by Material Design Authors - https://github.com/material-icons/material-icons/blob/master/LICENSE --><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3M3 13h3M3 18h8M16.83 13.83l3.76 3.76"></path><circle cx="14" cy="11" r="4"></circle></g></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">搜索</span>
+      
+      
+    </span>
+  
+  <kbd class="search-shortcut" aria-hidden="true">⌘K</kbd>
+
+  
+</button>
+
+  
+</div>
+
+
+</div></header>
+</div>
+  </header>
+  <div class="site-region__body site-region__zone site-region__zone--body">
+    <div class="widget-instance widget-instance--menu" data-widget-id="leftbar:fixed:menu" data-presentation="leftbar" data-leftbar-rail="">
+
+
+<nav class="menu dis-select">
+<div class="ui-collection" data-layout="grid" data-variant="icon" data-density="auto" style="--ui-columns:4">
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-active is-themed" href="/" title="博客" aria-current="page" style="--item-theme:#4db6ac;" aria-label="博客">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M5.87868 2.87868C5 3.75736 5 5.17157 5 8V16C5 18.8284 5 20.2426 5.87868 21.1213C6.75736 22 8.17157 22 11 22H13C15.8284 22 17.2426 22 18.1213 21.1213C19 20.2426 19 18.8284 19 16V8C19 5.17157 19 3.75736 18.1213 2.87868C17.2426 2 15.8284 2 13 2H11C8.17157 2 6.75736 2 5.87868 2.87868ZM8.25 17C8.25 16.5858 8.58579 16.25 9 16.25H12C12.4142 16.25 12.75 16.5858 12.75 17C12.75 17.4142 12.4142 17.75 12 17.75H9C8.58579 17.75 8.25 17.4142 8.25 17ZM9 12.25C8.58579 12.25 8.25 12.5858 8.25 13C8.25 13.4142 8.58579 13.75 9 13.75H15C15.4142 13.75 15.75 13.4142 15.75 13C15.75 12.5858 15.4142 12.25 15 12.25H9ZM8.25 9C8.25 8.58579 8.58579 8.25 9 8.25H15C15.4142 8.25 15.75 8.58579 15.75 9C15.75 9.41421 15.4142 9.75 15 9.75H9C8.58579 9.75 8.25 9.41421 8.25 9Z" clip-rule="evenodd"></path><path d="M5.23525 4.05811C5 4.94139 5 6.17689 5 7.99985V15.9999C5 17.8229 5 19.0584 5.23527 19.9417L5 19.9238C4.02491 19.8279 3.36857 19.6111 2.87868 19.1212C2 18.2425 2 16.8283 2 13.9999V9.99991C2 7.17148 2 5.75726 2.87868 4.87859C3.36857 4.3887 4.02491 4.17194 5 4.07602L5.23525 4.05811Z" opacity=".5"></path><path d="M18.7646 19.9417C18.9999 19.0584 18.9999 17.8229 18.9999 15.9999V7.99985C18.9999 6.17689 18.9999 4.94139 18.7647 4.05811L18.9999 4.07602C19.975 4.17194 20.6314 4.3887 21.1212 4.87859C21.9999 5.75726 21.9999 7.17148 21.9999 9.99991V13.9999C21.9999 16.8283 21.9999 18.2425 21.1212 19.1212C20.6314 19.6111 19.975 19.8279 18.9999 19.9238L18.7646 19.9417Z" opacity=".5"></path></g></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">博客</span>
+      
+      
+    </span>
+  
+  
+  <span class="ui-collection__indicator"></span>
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-themed" href="/wiki/betalens/" title="教程" style="--item-theme:#7e57c2;" aria-label="教程">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="currentColor"><path d="M12 20.0283V18H8L8 20.0283C8 20.3054 8 20.444 8.09485 20.5C8.18971 20.556 8.31943 20.494 8.57888 20.3701L9.82112 19.7766C9.9089 19.7347 9.95279 19.7138 10 19.7138C10.0472 19.7138 10.0911 19.7347 10.1789 19.7767L11.4211 20.3701C11.6806 20.494 11.8103 20.556 11.9051 20.5C12 20.444 12 20.3054 12 20.0283Z" opacity=".5"></path><path d="M8 18H7.42598C6.34236 18 5.96352 18.0057 5.67321 18.0681C5.15982 18.1785 4.71351 18.4151 4.38811 18.7347C4.27837 18.8425 4.22351 18.8964 4.09696 19.2397C3.97041 19.5831 3.99045 19.7288 4.03053 20.02C4.03761 20.0714 4.04522 20.1216 4.05343 20.1706C4.16271 20.8228 4.36259 21.1682 4.66916 21.4142C4.97573 21.6602 5.40616 21.8206 6.21896 21.9083C7.05566 21.9986 8.1646 22 9.75461 22H14.1854C15.7754 22 16.8844 21.9986 17.7211 21.9083C18.5339 21.8206 18.9643 21.6602 19.2709 21.4142C19.5774 21.1682 19.7773 20.8228 19.8866 20.1706C19.9784 19.6228 19.9965 18.9296 20 18H12V20.0283C12 20.3054 12 20.444 11.9051 20.5C11.8103 20.556 11.6806 20.494 11.4211 20.3701L10.1789 19.7767C10.0911 19.7347 10.0472 19.7138 10 19.7138C9.95279 19.7138 9.9089 19.7347 9.82112 19.7766L8.57888 20.3701C8.31943 20.494 8.18971 20.556 8.09485 20.5C8 20.444 8 20.3054 8 20.0283V18Z"></path><path d="M4.72718 2.73332C5.03258 2.42535 5.46135 2.22456 6.27103 2.11478C7.10452 2.00177 8.2092 2 9.7931 2H14.2069C15.7908 2 16.8955 2.00177 17.729 2.11478C18.5387 2.22456 18.9674 2.42535 19.2728 2.73332C19.5782 3.0413 19.7773 3.47368 19.8862 4.2902C19.9982 5.13073 20 6.24474 20 7.84202L20 18H7.42598C6.34236 18 5.96352 18.0057 5.67321 18.0681C5.15982 18.1785 4.71351 18.4151 4.38811 18.7347C4.27837 18.8425 4.22351 18.8964 4.09696 19.2397C4.02435 19.4367 4 19.5687 4 19.7003V7.84202C4 6.24474 4.00176 5.13073 4.11382 4.2902C4.22268 3.47368 4.42179 3.0413 4.72718 2.73332Z" opacity=".5"></path><path d="M7.25 7C7.25 6.58579 7.58579 6.25 8 6.25H16C16.4142 6.25 16.75 6.58579 16.75 7C16.75 7.41421 16.4142 7.75 16 7.75H8C7.58579 7.75 7.25 7.41421 7.25 7Z"></path><path d="M8 9.75C7.58579 9.75 7.25 10.0858 7.25 10.5C7.25 10.9142 7.58579 11.25 8 11.25H13C13.4142 11.25 13.75 10.9142 13.75 10.5C13.75 10.0858 13.4142 9.75 13 9.75H8Z"></path></g></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">教程</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-themed" href="/about/" title="关于" style="--item-theme:#81c784;" aria-label="关于">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="currentColor"><path d="M20 12C20 16.4183 16.4183 20 12 20C7.58172 20 4 16.4183 4 12C4 7.58172 7.58172 4 12 4C16.4183 4 20 7.58172 20 12Z" opacity=".5"></path><path d="M17.7124 5.45331C18.7593 5.25995 19.7184 5.19444 20.5094 5.30066C21.2797 5.40411 22.0451 5.69443 22.4649 6.36546C22.9112 7.07875 22.7767 7.90702 22.4527 8.62306C22.1234 9.35067 21.5345 10.1218 20.7806 10.8912C19.2652 12.4379 16.9446 14.1173 14.1835 15.5883C11.4214 17.0599 8.68924 18.0721 6.49015 18.5079C5.39463 18.7249 4.39197 18.807 3.56745 18.709C2.76731 18.614 1.96779 18.3262 1.53503 17.6345C1.06423 16.882 1.23859 16.0043 1.60462 15.2551C1.97963 14.4875 2.63744 13.6693 3.47686 12.8522L4 12.4165C4 12.6349 4.08336 13.1257 4.16811 13.5624C4.21263 13.7918 4.25753 14.0062 4.29093 14.1584C3.6391 14.8237 3.19304 15.421 2.95236 15.9136C2.67513 16.481 2.74418 16.7391 2.80665 16.8389C2.87948 16.9553 3.1117 17.1443 3.74441 17.2195C4.35275 17.2918 5.18406 17.2375 6.1986 17.0365C8.21962 16.636 10.8118 15.685 13.4782 14.2644C16.1457 12.8433 18.3298 11.2493 19.7092 9.84143C20.4027 9.13359 20.8587 8.50726 21.0861 8.00467C21.3187 7.4905 21.2526 7.25586 21.1933 7.16105C21.1231 7.04882 20.9042 6.86715 20.3097 6.78731C19.7683 6.7146 19.0378 6.74602 18.1466 6.89948L16.8697 5.65597C17.2085 5.55454 17.5278 5.48526 17.7124 5.45331Z"></path></g></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">关于</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-themed" href="/album/" title="相册" style="--item-theme:#ef9a9a;" aria-label="相册">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="currentColor"><path d="M13.6288 20.4718L13.0867 21.3877C12.6035 22.204 11.3965 22.204 10.9133 21.3877L10.3712 20.4718C9.95073 19.7614 9.74049 19.4063 9.40279 19.2098C9.06509 19.0134 8.63992 19.0061 7.78958 18.9915C6.53422 18.9698 5.74689 18.8929 5.08658 18.6194C3.86144 18.1119 2.88807 17.1386 2.3806 15.9134C2 14.9946 2 13.8297 2 11.5V10.5C2 7.22657 2 5.58985 2.7368 4.38751C3.14908 3.71473 3.71473 3.14908 4.38751 2.7368C5.58985 2 7.22657 2 10.5 2H13.5C16.7734 2 18.4101 2 19.6125 2.7368C20.2853 3.14908 20.8509 3.71473 21.2632 4.38751C22 5.58985 22 7.22657 22 10.5V11.5C22 13.8297 22 14.9946 21.6194 15.9134C21.1119 17.1386 20.1386 18.1119 18.9134 18.6194C18.2531 18.8929 17.4658 18.9698 16.2104 18.9915C15.36 19.0061 14.9349 19.0134 14.5972 19.2098C14.2595 19.4062 14.0492 19.7614 13.6288 20.4718Z" opacity=".5"></path><path d="M10.9901 14.3082C9.6633 13.3304 7.5 11.4674 7.5 9.71476C7.5 7.03759 9.97507 6.03807 12 8.10615C14.0249 6.03807 16.5 7.03759 16.5 9.71475C16.5 11.4674 14.3367 13.3304 13.0099 14.3082C12.5558 14.643 12.3287 14.8103 12 14.8103C11.6713 14.8103 11.4442 14.643 10.9901 14.3082Z"></path></g></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">相册</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+</div>
+
+</nav>
+
+</div>
+    <div class="widgets widget-stack widget-stack--leftbar widget-stack--body"><div class="widget-instance widget-instance--recent" data-widget-id="leftbar:1:recent" data-presentation="leftbar">
+
+<widget class="widget-wrapper slide-up recent-widget">
+  
+    <div class="widget-header dis-select">
+      <span class="name">最近更新</span>
+      
+    </div>
+  
+  <div class="widget-body"><div class="ui-collection" data-layout="list" data-variant="nav" data-density="compact">
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/12/16/cnn-price-trends-fixed-training/" title="模型不再更新之后：A 股 CNN 价格趋势因子的固定训练实验" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">模</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">模型不再更新之后：A 股 CNN 价格趋势因子的固定训练实验</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/12/15/etf-gate-parameter-stability/" title="ETF门控择时：参数变化以后，收益还稳定吗？" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">E</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">ETF门控择时：参数变化以后，收益还稳定吗？</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/12/12/betalens-cnn-trend/" title="看错涨跌，为什么还能选股？A 股 CNN 价格趋势因子复现" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">看</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">看错涨跌，为什么还能选股？A 股 CNN 价格趋势因子复现</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/12/09/market-state-sharpe-rules/" title="从门控到仓位切换：赔率怎样改变双均线与动量？" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">从</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">从门控到仓位切换：赔率怎样改变双均线与动量？</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/12/14/market-state-switch/" title="市场换了，策略也该换吗？" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">市</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">市场换了，策略也该换吗？</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/12/09/analyst-attention-and-earnings/" title="分析师预测的两重信息：盈利修正与机构关注" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">分</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">分析师预测的两重信息：盈利修正与机构关注</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/12/09/informed-trading-and-manipulation/" title="订单流中的信息、流动性与收益预测：市场微观结构与实证资产定价文献综述" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">订</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">订单流中的信息、流动性与收益预测：市场微观结构与实证资产定价文献综述</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/10/26/market-tail-risk-review/" title="市场尾部风险综述：从极端损失的度量到风险溢价与组合管理" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">市</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">市场尾部风险综述：从极端损失的度量到风险溢价与组合管理</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/10/11/%E6%96%87%E7%8C%AE%E7%BB%BC%E8%BF%B0-%E6%8B%A9%E6%97%B6%E7%AD%96%E7%95%A5%E6%95%88%E6%9E%9C%E8%AF%84%E4%BB%B7%E4%BD%93%E7%B3%BB/" title="从高 Sharpe 到可信择时：量化金融择时策略的效果评价体系" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">从</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">从高 Sharpe 到可信择时：量化金融择时策略的效果评价体系</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/08/30/Alpha12%E5%8F%82%E6%95%B0%E6%8C%96%E6%8E%98%E5%88%86%E6%9E%90-%E9%87%8F%E4%BB%B7%E8%83%8C%E7%A6%BB%E5%9B%A0%E5%AD%90%E7%9A%84%E5%8F%82%E6%95%B0%E6%95%8F%E6%84%9F%E6%80%A7%E7%A0%94%E7%A9%B6/" title="Alpha12参数挖掘分析：量价背离因子的参数敏感性研究" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">A</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">Alpha12参数挖掘分析：量价背离因子的参数敏感性研究</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+</div></div>
+  
+</widget>
+
+
+</div></div>
+  </div>
+  <footer class="site-region__footer">
+    
+    <div class="site-region__system ui-collection" data-layout="inline" data-variant="nav" data-density="compact">
+      <div class="site-region__settings"><div class="widget-instance widget-instance--settings" data-widget-id="leftbar:fixed:settings" data-presentation="leftbar" data-leftbar-rail="">
+<a class="settings-widget ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/settings/" data-profile-provider="" data-profile-identity-enabled="false" data-profile-fallback-avatar="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/avatar/round/3442075.svg" data-settings-placement="leftbar" data-settings-label="设置" aria-label="设置" title="设置">
+  <span class="settings-widget__avatar" aria-hidden="true">
+    <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M12.4277 2C11.3139 2 10.2995 2.6007 8.27081 3.80211L7.58466 4.20846C5.55594 5.40987 4.54158 6.01057 3.98466 7C3.42773 7.98943 3.42773 9.19084 3.42773 11.5937V12.4063C3.42773 14.8092 3.42773 16.0106 3.98466 17C4.54158 17.9894 5.55594 18.5901 7.58466 19.7915L8.27081 20.1979C10.2995 21.3993 11.3139 22 12.4277 22C13.5416 22 14.5559 21.3993 16.5847 20.1979L17.2708 19.7915C19.2995 18.5901 20.3139 17.9894 20.8708 17C21.4277 16.0106 21.4277 14.8092 21.4277 12.4063V11.5937C21.4277 9.19084 21.4277 7.98943 20.8708 7C20.3139 6.01057 19.2995 5.40987 17.2708 4.20846L16.5847 3.80211C14.5559 2.6007 13.5416 2 12.4277 2Z" clip-rule="evenodd" opacity=".5"></path><path d="M12.4277 8.25C10.3567 8.25 8.67773 9.92893 8.67773 12C8.67773 14.0711 10.3567 15.75 12.4277 15.75C14.4988 15.75 16.1777 14.0711 16.1777 12C16.1777 9.92893 14.4988 8.25 12.4277 8.25Z"></path></g></svg></span>
+  </span>
+  <span class="settings-widget__name ui-collection__title">设置</span>
+</a>
+</div></div>
+      <button type="button" class="leftbar-state-toggle ui-collection__item ui-interactive card-hover card-hover--spotlight is-icon-only" aria-label="Collapse leftbar" aria-expanded="true" data-shell-action="toggle-leftbar"><span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M3.172 4.172C2 5.343 2 7.229 2 11v2c0 3.771 0 5.657 1.172 6.828S6.229 21 10 21h5V3h-5C6.229 3 4.343 3 3.172 4.172" clip-rule="evenodd" opacity=".5"></path><path fill="currentColor" d="M5.5 9.25a.75.75 0 0 0 0 1.5h6a.75.75 0 0 0 0-1.5zm1 4a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 0-1.5zM22 13v-2c0-3.771 0-5.657-1.172-6.828c-.974-.975-3.192-1.139-5.828-1.166v17.988c2.636-.027 4.854-.191 5.828-1.166C22 18.657 22 16.771 22 13"></path></svg></span></button>
+    </div>
+  </footer></div></div></aside>
+<main data-stellar-runtime-region="" class="site-main" id="main">
+
+
+<div class="article-banner-wrap slide-up"><div class="article banner top" style="--bg-url:url('/image/etf-gate-parameter-stability/relaxed-20261215/01-screen-sharpe.png')"><img class="lazy bg" data-src="/image/etf-gate-parameter-stability/relaxed-20261215/01-screen-sharpe.png" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="2449" height="883" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[190.4247,7.2473,96.1917,1]}" data-stellar-image-source="/image/etf-gate-parameter-stability/relaxed-20261215/01-screen-sharpe.png">
+  <div class="content" data-text-adaptive="split">
+    <div class="banner-mask banner-mask-top" aria-hidden="true"></div><div class="banner-mask banner-mask-bottom" aria-hidden="true"></div>
+    <div class="top bread-nav footnote"><div class="top-row"><div class="left" id="breadcrumb"><a class="cap breadcrumb" href="/">主页</a>
+<span class="sep"></span><a class="cap breadcrumb" href="/">文章</a><span class="sep"></span><a class="cap breadcrumb-link" href="/categories/%E9%87%8F%E5%8C%96%E7%A0%94%E7%A9%B6/">量化研究</a>
+</div></div><div class="meta-row">
+<div class="flex-row" id="post-meta"><span class="text created">发布于：<time datetime="2026-12-15T08:44:08.000Z">2026年12月15日</time></span><span class="sep updated"></span><span class="text updated">更新于：<time datetime="2026-12-15T15:32:47.000Z">2026年12月15日</time></span></div>
+</div></div>
+    
+    <div class="bottom only-title">
+      
+      <div class="text-area">
+        <h1 class="text title"><span>ETF门控择时：参数变化以后，收益还稳定吗？</span></h1>
+        
+      </div>
+    </div>
+    
+  </div>
+  </div></div>
+<article class="md-text content slide-up"><p>给半导体芯片 ETF（159995）的 60 日动量策略加一道门槛。过去 60 个交易日里，上涨天数跌到 30 天以下，我就开始记下低点。假设低点是 26 天，等它回升到 27 天、28 天，还是 29 天再买？</p>
+<p>从 2021 年 8 月 17 日到 2026 年 12 月 7 日，反弹两格再放行，年化收益是 <strong>13.79%</strong>。把进场和离场的确认幅度一起改成一格，年化收益变成 3.72%，改成三格，变成 4.54%。</p>
+<p>我把这道开关叫作<strong>门控</strong>。动量说可以买，开关也打开了，账户才会持有。这里的胜率就是过去 60 天里上涨的天数占比，多一个上涨日，就往上走一格。</p>
+<p>两格刚好夹在中间，收益却高出两边一大截。我要找到的，是门槛往旁边挪几步，仍能交出相近成绩的规则。</p>
+<!--more-->
+
+<h2 id="一、四成账户在等仓比较中多赚且更稳"><a href="#一、四成账户在等仓比较中多赚且更稳" class="headerlink" title="一、四成账户在等仓比较中多赚且更稳" data-stellar-navigation=""></a>一、四成账户在等仓比较中多赚且更稳</h2><p>假设我把一只 ETF 的仓位从满仓降到一半，回撤自然有机会变浅。每天盯着信号买卖是否值得，可以先拿“半仓照旧运行”作对照：同样投入一半的钱，规则挑选的日子能多赚多少？</p>
+<p>我从 Betalens 本地数据库里按跟踪指数挑出 586 只代表 ETF，其中 511 只有足够历史计算信号，另外 75 只保留在样本清单。每只 ETF 试十条规则，每条先试三档有代表性的门槛，例如胜率反弹的一、二、三格，波动率上限的 10%、20%、30%。</p>
+<p>每条规则做三份工作。单独决定持仓时，与买入持有比；给 20 日与 60 日双均线加开关时，与原双均线比；给 60 日动量加开关时，与原动量比。<strong>每个点对应一只 ETF、一种用法、一条规则和一档门槛。</strong></p>
+<p>这轮计算把历史缺口、复权因子缺口和零成交日比例都保留为数据记录。所有具备计算条件的账户参与实验，缺报价当天延续持仓，以最近一次有效收盘价估值。完成持仓样本筛选后，初筛图里共有 <strong>375 只 ETF、23,613 个门控账户</strong>。样本最早始于 2006-09-01，各 ETF 起点各异，均截至 2026-12-07。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/etf-gate-parameter-stability/relaxed-20261215/01-screen-sharpe.png" alt="三种用法加门控前后的夏普散点图" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="2449" height="883" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[190.4247,7.2473,96.1917,1]}" data-stellar-image-source="/image/etf-gate-parameter-stability/relaxed-20261215/01-screen-sharpe.png"></p>
+<p><em>先看虚线上方：双均线组有 52.43% 的账户提高夏普，动量组为 49.11%，独立择时为 39.20%。</em></p>
+<p>夏普提高，可能来自多赚，也可能来自净值走得更平稳。下一张图把两件事拆开：横轴越往右，收益改善越多；纵轴越往上，最大回撤缩小得越多。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/etf-gate-parameter-stability/relaxed-20261215/02-screen-tradeoff.png" alt="门控相对原策略的年化收益变化与最大回撤缩小幅度" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="2449" height="883" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[187.5136,7.7649,95.2602,1]}" data-stellar-image-source="/image/etf-gate-parameter-stability/relaxed-20261215/02-screen-tradeoff.png"></p>
+<p><em>右上角的 9,625 个账户多赚且回撤更浅，左上角的 8,461 个账户用部分收益换来了更浅的回撤。</em></p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/etf-gate-parameter-stability/relaxed-20261215/03-screen-exposure.png" alt="平均仓位变化与夏普变化的关系" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="2449" height="883" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[186.9829,8.0581,94.773,1]}" data-stellar-image-source="/image/etf-gate-parameter-stability/relaxed-20261215/03-screen-exposure.png"></p>
+<p><em>先看横轴 −30% 左侧：平均仓位下降超过30个百分点的 10,262 个账户里，39.13% 提高了夏普。</em></p>
+<p>接着把双方的钱投得一样多。假设双均线平均持仓六成，加门控后剩四成，就让原双均线照旧选日子，每次买原来的三分之二。两边平均都投入四成资金，收益差更能体现进出时机的作用。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/etf-gate-parameter-stability/relaxed-20261215/04-screen-equal.png" alt="平均仓位相同时门控相对原策略的收益和夏普变化" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="2449" height="883" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[188.9784,7.7225,95.931,1]}" data-stellar-image-source="/image/etf-gate-parameter-stability/relaxed-20261215/04-screen-equal.png"></p>
+<p><em>右上角的 9,876 个账户在等仓条件下仍有更高的收益和夏普，占全部合格账户的 41.82%。</em></p>
+<p>持仓时赚钱与全年跑赢原策略，是两个问题。横轴看买进去的日子平均赚多少，纵轴把空仓日也算进去，看日均收益比原策略多多少。两边都用 t 值：平均收益除以它的估计误差。连续几天上涨可能属于同一轮行情，HAC20 把相隔 20 个交易日以内的收益关联计入误差估计。读图先看正负，再看数值大小。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/etf-gate-parameter-stability/relaxed-20261215/05-screen-t.png" alt="持仓收益与相对原策略增量收益的HAC20 t值" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="2449" height="883" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[186.9698,7.2347,95.1816,1]}" data-stellar-image-source="/image/etf-gate-parameter-stability/relaxed-20261215/05-screen-t.png"></p>
+<p><em>右下角的 9,296 个账户在持仓期间平均赚钱，放回全年日历，日均收益低于原策略。</em></p>
+<div id="etf-stability-explorer" style="scroll-margin-top:86px"><iframe title="ETF门控初筛、参数敏感性与滚动持有收益交互图" loading="lazy" style="display:block;width:100%;height:1490px;border:0;border-radius:8px" srcdoc="<!doctype html><html lang='zh-CN'><meta charset='utf-8'><body><script src='/linkdocs/etf-gate-parameter-stability/relaxed-20261215/bootstrap.js'></script></body></html>"></iframe></div>
+
+<p><em>点选散点查看 ETF 和规则，再切换阈值、年份、持仓天数、净值仓位或收益分布，所有图共用截至 2026-12-07 的本地行情。</em></p>
+<p><strong>等仓以后仍有四成账户同时多赚且更稳，下一步就看这份改善在相邻参数上能延续多远。</strong></p>
+<h2 id="二、半导体买点差一格，收益差近十个百分点"><a href="#二、半导体买点差一格，收益差近十个百分点" class="headerlink" title="二、半导体买点差一格，收益差近十个百分点" data-stellar-navigation=""></a>二、半导体买点差一格，收益差近十个百分点</h2><h3 id="十个开关各自挑选一类行情"><a href="#十个开关各自挑选一类行情" class="headerlink" title="十个开关各自挑选一类行情" data-stellar-navigation=""></a>十个开关各自挑选一类行情</h3><p>十条规则都围绕价格和涨跌日数展开。前八条主要看过去 60 日，前高距离看此前 120 日，均衡空间和半衰期看过去 252 日。P20、P80 表示这只 ETF 自己的历史分位线，取前一天往回 756 个交易日，至少积累 252 个有效值。</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>规则</th>
+<th>特征怎么算</th>
+<th>市场直觉与放行条件</th>
+<th>初筛三档</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>胜率反弹</td>
+<td>60日上涨天数占比，以30个上涨日为中线</td>
+<td>上涨日数从水下低点回升 h 格时买，从水上高点回落 h 格时卖</td>
+<td>1、2、3格</td>
+</tr>
+<tr>
+<td>赔率三态</td>
+<td>上涨日平均涨幅／下跌日平均跌幅绝对值</td>
+<td>低赔率空仓，中赔率跟随原策略，高赔率持有</td>
+<td>P10／90、P20／80、P30／70</td>
+</tr>
+<tr>
+<td>集中度</td>
+<td>涨幅最大的3天占全部正对数收益的比例</td>
+<td>涨幅越分散越容易放行，比例在上限以内持有</td>
+<td>20%、30%、50%</td>
+</tr>
+<tr>
+<td>离散度</td>
+<td>累计涨跌的方向，乘以下跌日数与上涨日数之差，再除以有效日数</td>
+<td>少数大涨推动上涨、或少数大跌拖累下跌时分数较高，高于门槛放行</td>
+<td>−20%、0%、20%</td>
+</tr>
+<tr>
+<td>前高距离</td>
+<td>此前120日最高收盘价／当前收盘价−1</td>
+<td>距离越小越接近前高，落在历史分位上限以内持有</td>
+<td>P20、P50、P80</td>
+</tr>
+<tr>
+<td>趋势幅度</td>
+<td>对60日对数价格拟合直线，折算整段趋势涨跌幅</td>
+<td>向上趋势给出正值，高于门槛放行</td>
+<td>−10%、0%、10%</td>
+</tr>
+<tr>
+<td>拟合度</td>
+<td>上述价格趋势线的 R²</td>
+<td>上涨或下跌走得越整齐，分数越高，高于门槛放行</td>
+<td>0.2、0.5、0.8</td>
+</tr>
+<tr>
+<td>波动率</td>
+<td>60日收益率标准差×√252</td>
+<td>日常起伏落在容忍上限以内时持有</td>
+<td>10%、20%、30%</td>
+</tr>
+<tr>
+<td>均衡空间</td>
+<td>用252日价格估计中枢，再算回到中枢的涨跌幅</td>
+<td>估计中枢相对当前价越高，空间越大，高于门槛放行</td>
+<td>−10%、0%、10%</td>
+</tr>
+<tr>
+<td>半衰期</td>
+<td>估计价格偏离中枢后，偏离程度减半所需日数</td>
+<td>回归速度越快越容易放行，天数在上限以内持有</td>
+<td>5、20、60日</td>
+</tr>
+</tbody></table></div>
+<p>前高距离的 P20，意思是今天与前高的距离落在历史最小的两成以内。把上限放宽到 P80，会容纳更多离前高较远的日子。波动率的 20% 则是绝对年化波动率，两种门槛对应的尺度各自独立。</p>
+<p>赔率同样用历史分位。假如上涨日平均涨 1.2%，下跌日平均跌 1%，赔率就是 1.2。以 P20／P80 为例：低于历史 P20 空仓，中间交给原策略，高于 P80 直接持有。独立使用时，中段由双均线决定，因此独立赔率三态与“双均线＋赔率三态”会给出相同仓位。高赔率状态还会在双均线或动量空仓时主动买入，这个动作对后面的案例很关键。</p>
+<h3 id="两格反弹的高点夹在相邻低点之间"><a href="#两格反弹的高点夹在相邻低点之间" class="headerlink" title="两格反弹的高点夹在相邻低点之间" data-stellar-navigation=""></a>两格反弹的高点夹在相邻低点之间</h3><p>回到开头。两格反弹先等 60 日里的上涨天数降至 28 天或更低，再从低点回升两格时打开。持仓后先等上涨日数达到 32 天或更高，再从高点回落两格时关闭。收盘确认，次日开盘执行。</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>反弹确认幅度</th>
+<th>年化收益</th>
+<th>夏普</th>
+<th>较原动量夏普变化</th>
+<th>最大回撤</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1格</td>
+<td>3.72%</td>
+<td>0.30</td>
+<td>+0.08</td>
+<td>24.85%</td>
+</tr>
+<tr>
+<td>2格</td>
+<td>13.79%</td>
+<td>0.76</td>
+<td>+0.54</td>
+<td>22.43%</td>
+</tr>
+<tr>
+<td>3格</td>
+<td>4.54%</td>
+<td>0.31</td>
+<td>+0.09</td>
+<td>35.66%</td>
+</tr>
+</tbody></table></div>
+<p><em>半导体芯片 ETF（159995）叠加60日动量，2021-08-17 至 2026-12-07。</em></p>
+<p>三档的夏普都高于原动量的 0.22，第二格尤其突出。我再把反弹幅度从一格逐格试到十格，十个中心点中，通过稳定性检验的个数是零。这里吸引人的收益，集中在很窄的买卖时机上。</p>
+<p>细扫从三档初筛开始：至少两档样本合格且夏普提高，才进入候选；按三档夏普增幅的中位数排名，每种用法最多细扫三条规则。<strong>对半导体芯片 ETF 的动量账户，三条候选是均衡空间、胜率反弹、赔率三态，各自独立扫描。</strong></p>
+<h3 id="沪深300的前高门槛连成一段平缓高原"><a href="#沪深300的前高门槛连成一段平缓高原" class="headerlink" title="沪深300的前高门槛连成一段平缓高原" data-stellar-navigation=""></a>沪深300的前高门槛连成一段平缓高原</h3><p>沪深300 ETF（510300）把前高距离上限从 P1 放宽到 P99。图上的金色点，表示该点与周围几档一起通过检验。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/etf-gate-parameter-stability/relaxed-20261215/06-response-510300.SH-2.png" alt="沪深300前高距离阈值与收益夏普回撤及仓位" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="2216" height="1550" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[171.6201,14.8993,98.3641,1]}" data-stellar-image-source="/image/etf-gate-parameter-stability/relaxed-20261215/06-response-510300.SH-2.png"></p>
+<p><em>从P41读到P46，平均仓位由37.27%升至40.47%，年化收益由6.18%逐档升至8.29%，相邻参数连成一段平滑区域。</em></p>
+<p>我取靠近中间的 P44，年化收益 7.13%。比区间右端少赚 1.16 个百分点，换来的是门槛左右都有几档可选。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/etf-gate-parameter-stability/relaxed-20261215/07-heatmap-510300.SH-2.png" alt="沪深300前高距离阈值对应逐年收益持仓天数和持有期表现" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="2635" height="1426" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[34.6616,24.787,89.0796,1]}" data-stellar-image-source="/image/etf-gate-parameter-stability/relaxed-20261215/07-heatmap-510300.SH-2.png"></p>
+<p><em>先沿P44虚线看逐年收益与持仓天数，再看右图：持有20日跑赢原动量的窗口占23.13%，252日为51.81%，504日为53.03%。</em></p>
+<p>这轮热图把持仓天数放在逐年收益正下方。灰色斜纹表示全年空仓、收益为零；白色表示实际有持仓、收益接近零；深灰表示统计值缺失。读到一片浅色时，往下看一眼，就能知道账户那一年参与了多少天。</p>
+<h3 id="传媒赔率的稳定区域延伸到相邻门槛"><a href="#传媒赔率的稳定区域延伸到相邻门槛" class="headerlink" title="传媒赔率的稳定区域延伸到相邻门槛" data-stellar-navigation=""></a>传媒赔率的稳定区域延伸到相邻门槛</h3><p>赔率有两道门槛。方格图往上，是提高空仓分界；往右，是提高直接持有分界，更多日子交回动量信号。上下界各试49档，共2,401种搭配。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/etf-gate-parameter-stability/relaxed-20261215/06-response-512980.SH-2.png" alt="传媒ETF动量赔率上下界对应夏普收益仓位及稳定区间" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="2216" height="1550" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[177.3801,15.5005,81.7526,1]}" data-stellar-image-source="/image/etf-gate-parameter-stability/relaxed-20261215/06-response-512980.SH-2.png"></p>
+<p><em>沿P42这一行从P70读到P74，平均仓位从39.38%降至38.31%，年化收益从7.60%升至8.33%，红点位于连续稳定区域。</em></p>
+<p>2019-08-05 至 2026-12-07，传媒 ETF（512980）在红点周围连着9个合格中心点。取 P42／P72，年化收益8.01%，夏普0.46。这里先得到一个关于参数的结论：阈值在附近移动时，历史成绩相近。把它交给下一年，还要再过逐年验证这一关。</p>
+<p><strong>两格反弹呈现出一个尖峰，前高距离与赔率提供了更宽的参数区域；接下来把十条规则放在一起盘点。</strong></p>
+<h2 id="三、半衰期与赔率更容易形成参数高原"><a href="#三、半衰期与赔率更容易形成参数高原" class="headerlink" title="三、半衰期与赔率更容易形成参数高原" data-stellar-navigation=""></a>三、半衰期与赔率更容易形成参数高原</h2><p>我按四件事选参数：看邻域够宽，至少八成相邻参数同时改善夏普、守住回撤与收益底线；看曲线平滑，允许平坦或逐步升降；再选表现稳健的那片区域，取靠近中央的点。距离相同时，优先选换手低的那个。</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>规则</th>
+<th>进入细扫</th>
+<th>形成稳定区间</th>
+<th>通过率</th>
+<th>最终选中</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>半衰期</td>
+<td>177</td>
+<td>174</td>
+<td>98.31%</td>
+<td>121</td>
+</tr>
+<tr>
+<td>赔率三态</td>
+<td>373</td>
+<td>365</td>
+<td>97.86%</td>
+<td>238</td>
+</tr>
+<tr>
+<td>拟合度</td>
+<td>379</td>
+<td>340</td>
+<td>89.71%</td>
+<td>201</td>
+</tr>
+<tr>
+<td>前高距离</td>
+<td>258</td>
+<td>231</td>
+<td>89.53%</td>
+<td>136</td>
+</tr>
+<tr>
+<td>集中度</td>
+<td>51</td>
+<td>31</td>
+<td>60.78%</td>
+<td>11</td>
+</tr>
+<tr>
+<td>均衡空间</td>
+<td>177</td>
+<td>103</td>
+<td>58.19%</td>
+<td>52</td>
+</tr>
+<tr>
+<td>波动率</td>
+<td>245</td>
+<td>131</td>
+<td>53.47%</td>
+<td>57</td>
+</tr>
+<tr>
+<td>离散度</td>
+<td>163</td>
+<td>73</td>
+<td>44.79%</td>
+<td>27</td>
+</tr>
+<tr>
+<td>趋势幅度</td>
+<td>117</td>
+<td>44</td>
+<td>37.61%</td>
+<td>8</td>
+</tr>
+<tr>
+<td>胜率反弹</td>
+<td>447</td>
+<td>61</td>
+<td>13.65%</td>
+<td>22</td>
+</tr>
+</tbody></table></div>
+<p><em>全样本覆盖2006-09-01 至 2026-12-07，各ETF起点各异；一只ETF的一种用法配一条规则计一组，通过率为形成稳定区间的组数除以进入细扫的组数。</em></p>
+<p>胜率反弹进入细扫447次，在十条规则里最多；其中61次形成稳定区间，占 <strong>13.65%</strong>。半衰期的通过率98.31%，赔率97.86%，拟合度89.71%。这几个数字衡量的是已经进入细扫的组合：赔率扫描2,401对门槛，胜率反弹扫描10格，搜索范围各有大小。</p>
+<p>集中度从51次细扫中留下31片稳定区域，最终有11个账户采用它。趋势幅度形成44片稳定区域，最终有8个账户采用。把采用频次与通过率放在一起，比单看某条规则的最高收益更容易理解它适合哪些用法。</p>
+<p>全样本共有363只ETF、2,387组搭配进入细扫，其中1,553组形成稳定区间。每只ETF的每种用法再选一条，最终留下873个账户，覆盖355只ETF。</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>ETF／用法</th>
+<th>规则</th>
+<th>稳定区间</th>
+<th>代表参数</th>
+<th>年化收益</th>
+<th>夏普</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>沪深300／动量</td>
+<td>前高距离</td>
+<td>P41 至 P46</td>
+<td>≤P44</td>
+<td>7.13%</td>
+<td>0.60</td>
+</tr>
+<tr>
+<td>黄金／双均线</td>
+<td>波动率</td>
+<td>27% 至 31%</td>
+<td>≤29%</td>
+<td>11.17%</td>
+<td>0.91</td>
+</tr>
+<tr>
+<td>半导体芯片／动量</td>
+<td>均衡空间</td>
+<td>−15% 至 −14%</td>
+<td>&gt;-14%</td>
+<td>7.10%</td>
+<td>0.40</td>
+</tr>
+</tbody></table></div>
+<p><em>沪深300、黄金与半导体芯片ETF的评价期分别始于2013-12-11、2015-02-05、2021-08-17，均截至2026-12-07；稳定区间列的是通过检验的中心点。</em></p>
+<h3 id="半导体的固定门槛把收益集中在后半段"><a href="#半导体的固定门槛把收益集中在后半段" class="headerlink" title="半导体的固定门槛把收益集中在后半段" data-stellar-navigation=""></a>半导体的固定门槛把收益集中在后半段</h3><p>黄金 ETF 的波动率上限从27%到31%连过五档；半导体芯片 ETF 的均衡空间只在−15%、−14%两个相邻中心通过。把−14%按年份展开，时间上的差异就出来了。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/etf-gate-parameter-stability/relaxed-20261215/07-heatmap-159995.SZ-2.png" alt="半导体芯片均衡空间阈值对应逐年收益持仓天数和持有期表现" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="2635" height="1426" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[55.8605,22.8808,88.7876,1]}" data-stellar-image-source="/image/etf-gate-parameter-stability/relaxed-20261215/07-heatmap-159995.SZ-2.png"></p>
+<p><em>沿−14%虚线看，2021至2023年连续亏损，2024年年化29.71%、2025年34.16%；右侧斜纹区域全年空仓，左下图显示实际参与天数。</em></p>
+<p>2024年更值得细看：门槛从14%一直抬到100%，全年都只持有2天，对应年化收益4.23%。2026年的100%门槛则有19个持仓日，年化收益30.46%。同一种蓝色背后，可以是两天抓到上涨，也可以是多次参与。持仓天数帮我们把两种情况分开。</p>
+<p>均衡空间来自价格回归模型。回归系数接近1时，估计中枢会对参数变动更敏感，较高空间值也可能连续出现。图中把阈值、收益和参与天数放在一起，正好能看清这种特征怎样影响账户。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/etf-gate-parameter-stability/relaxed-20261215/08-nav-159995.SZ-2.png" alt="半导体芯片固定均衡空间与逐年选参的净值仓位" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="2263" height="1689" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[182.0661,28.677,95.1265,1]}" data-stellar-image-source="/image/etf-gate-parameter-stability/relaxed-20261215/08-nav-159995.SZ-2.png"></p>
+<p><em>上下两组净值各自紧接仓位条带：全样本用均衡空间−14%，滚动账户2025年选赔率P36／P95、2026年沿用原动量。</em></p>
+<p>2025-01-02 至 2026-12-07，这个滚动动量账户年化15.41%，原动量19.89%。固定参数的高原，与逐年真正选到的规则，分别回答了两件事。</p>
+<p><strong>参数高原检验的是门槛移动时的表现，逐年验证检验的是当时手里的行情能选出什么。</strong></p>
+<h2 id="四、双均线的改善更集中，独立择时让出更多收益"><a href="#四、双均线的改善更集中，独立择时让出更多收益" class="headerlink" title="四、双均线的改善更集中，独立择时让出更多收益" data-stellar-navigation=""></a>四、双均线的改善更集中，独立择时让出更多收益</h2><p>每年年初往回取三个完整自然年，从三档初筛重新开始。规则和门槛确定后用一年，胜率、赔率等特征每天更新。候选集为空时，双均线与动量照原信号交易，独立择时账户买入持有。</p>
+<h3 id="放开行情筛查后，规则采用率升至67-68"><a href="#放开行情筛查后，规则采用率升至67-68" class="headerlink" title="放开行情筛查后，规则采用率升至67.68%" data-stellar-navigation=""></a>放开行情筛查后，规则采用率升至67.68%</h3><p>原来的资格检查把上市以来的每个行情缺口带进此后每年的选择。深证红利 ETF（159905）在2013-12-31缺一条行情，此后2016至2026年的33次选择全部沿用原策略。现在缺口只作记录，33次里有26次选出了规则。</p>
+<p>把旧实验相同的231只ETF、三种用法、相同训练与测试年份逐项配对，<strong>2,853次年度选择中，采用规则从969次增至1,931次，采用率从33.96%升至67.68%；沿用原策略从1,884次降至922次。</strong></p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/etf-gate-parameter-stability/relaxed-20261215/12-fallback-comparison.png" alt="相同年度选择修复前后的规则采用及回退原因" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="2015" height="899" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[176.4098,23.9178,86.8085,1]}" data-stellar-image-source="/image/etf-gate-parameter-stability/relaxed-20261215/12-fallback-comparison.png"></p>
+<p><em>左图比较相同的2,853次年度选择，右图拆解原先由行情检查触发的1,545次回退，其中962次现已选出规则、344次停在初筛、239次停在稳定性筛选。</em></p>
+<p>全体重跑还加入了19只货币ETF，累计250只ETF、750个滚动账户、3,198次年度选择，其中2,082次采用规则。货币ETF的价格收益单列在附件，正文下面集中比较股票、债券与黄金ETF。</p>
+<h3 id="103只ETF中，双均线有42组同时提高收益和夏普"><a href="#103只ETF中，双均线有42组同时提高收益和夏普" class="headerlink" title="103只ETF中，双均线有42组同时提高收益和夏普" data-stellar-navigation=""></a>103只ETF中，双均线有42组同时提高收益和夏普</h3><p>取至少三个测试年份、504个测试日的103只ETF，三种用法各103个账户。相比原先81只的比较范围，这次把有历史缺口的ETF也纳入了。</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>用法</th>
+<th>夏普提高／持平／下降</th>
+<th>年化收益变化中位数</th>
+<th>夏普变化中位数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>动量60日</td>
+<td>45／6／52</td>
+<td>-0.21 个百分点</td>
+<td>-0.0003</td>
+</tr>
+<tr>
+<td>双均线20/60</td>
+<td>46／10／46</td>
+<td>+0.00 个百分点</td>
+<td>+0.0000</td>
+</tr>
+<tr>
+<td>独立择时</td>
+<td>30／4／69</td>
+<td>-2.04 个百分点</td>
+<td>-0.0843</td>
+</tr>
+</tbody></table></div>
+<p><em>滚动执行区间合计覆盖2010-01-04 至 2026-12-07，各ETF起点各异；每列先计算同一ETF相对原策略的变化，再取中位数，包含95只股票ETF、7只债券ETF和1只黄金ETF。</em></p>
+<p>双均线的夏普提高与下降各46组，10组持平；另1个账户全期空仓、收益零波动，夏普留空，102个有效账户参与夏普比较。同时提高收益和夏普的有42组。动量的对应组合有39组，独立择时有23组。规则在各类原策略上的作用，已经能从这张表里看出差别。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/etf-gate-parameter-stability/relaxed-20261215/10-walkforward.png" alt="103只ETF滚动门控相对原策略的收益和夏普变化" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="2449" height="899" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[193.7664,9.593,97.67,1]}" data-stellar-image-source="/image/etf-gate-parameter-stability/relaxed-20261215/10-walkforward.png"></p>
+<p><em>先看右上角同时提高收益和夏普的点：双均线42组、动量39组、独立择时23组，绿色点通过完整绩效筛选。</em></p>
+<p>309个账户里，288个实际改变过仓位，21个始终沿用原仓位。只看改变过仓位的账户，年化收益变化中位数分别为：动量−0.53个百分点、双均线−0.15个百分点、独立择时−2.12个百分点。<strong>开关真正动起来以后，这批样本里，双均线的收益让出幅度较小，直接择时让出的上涨更多。</strong></p>
+<h3 id="半导体配双均线，收益与回撤一起改善"><a href="#半导体配双均线，收益与回撤一起改善" class="headerlink" title="半导体配双均线，收益与回撤一起改善" data-stellar-navigation=""></a>半导体配双均线，收益与回撤一起改善</h3><p>国联安半导体 ETF（512480）把这种差别表现得很清楚。同样一只ETF，独立择时年化18.29%，比买入持有少9.36个百分点；加在动量上年化16.15%，比原动量少10.59个百分点；加在双均线上，年化从1.00%升到9.04%，最大回撤从38.70%降到29.80%。</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>账户</th>
+<th>平均仓位</th>
+<th>年化收益</th>
+<th>夏普</th>
+<th>最大回撤</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>买入持有</td>
+<td>100.00%</td>
+<td>27.65%</td>
+<td>0.78</td>
+<td>53.68%</td>
+</tr>
+<tr>
+<td>原双均线</td>
+<td>52.05%</td>
+<td>1.00%</td>
+<td>0.20</td>
+<td>38.70%</td>
+</tr>
+<tr>
+<td>等仓原双均线</td>
+<td>43.58%</td>
+<td>1.72%</td>
+<td>0.20</td>
+<td>33.29%</td>
+</tr>
+<tr>
+<td>双均线＋滚动门控</td>
+<td>43.58%</td>
+<td>9.04%</td>
+<td>0.45</td>
+<td>29.80%</td>
+</tr>
+</tbody></table></div>
+<p><em>国联安半导体ETF（512480），2024-01-02 至 2026-12-07；等仓原双均线与门控账户都保持43.58%的平均仓位，交易成本与现金收益均为零。</em></p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/etf-gate-parameter-stability/relaxed-20261215/15-uses-512480.SH.png" alt="国联安半导体三种用法与等仓对照的净值和仓位" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="2247" height="1906" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[181.7276,26.5651,94.2662,1]}" data-stellar-image-source="/image/etf-gate-parameter-stability/relaxed-20261215/15-uses-512480.SH.png"></p>
+<p><em>同图比较三种用法：双均线加门控后年化9.04%、最大回撤29.80%，独立择时和动量组则让出了更多收益，金色虚线给出等仓对照。</em></p>
+<p>它2024、2025年分别选中赔率P19／P56、P42／P57，2026年选中半衰期62日。实际有131天从原双均线的持仓改成空仓，也有71天在原双均线空仓时买入。</p>
+<p>把这些天按交易区间收益连乘，131个被删掉的持仓日合计上涨13.94%，71个新增持仓日合计上涨41.35%。<strong>这组改善的关键是多接住了额外的上涨，同时为退出原有持仓付出了机会成本。</strong> 高赔率直接持有的设计，让它具备主动加仓的能力。</p>
+<p>国泰半导体芯片 ETF（512760）也适合拿来对照。双均线加门控后，年化从1.76%升至11.22%，最大回撤从37.16%降至28.90%。平均仓位从51.62%升至52.61%，等仓原双均线年化2.29%。这里的改善主要来自持仓日的调整。</p>
+<p>这只ETF2024年沿用原双均线，2025年选择赔率P14／P62，2026年选择P41／P58。合计删去39个原持仓日，那些日期累计下跌7.35%；新增46个持仓日，那些日期累计上涨18.98%。相比国联安，它同时做到了避开一部分下跌和多接一部分上涨。</p>
+<p><em>两只半导体ETF的持仓日归因均覆盖2024-01-02 至 2026-12-07，日期组按开盘至下一开盘的收益连乘，末日截至收盘，各组收益用于解释买卖取舍。</em></p>
+<h3 id="红利低波仅留27天空仓，年化增加4-18个百分点"><a href="#红利低波仅留27天空仓，年化增加4-18个百分点" class="headerlink" title="红利低波仅留27天空仓，年化增加4.18个百分点" data-stellar-navigation=""></a>红利低波仅留27天空仓，年化增加4.18个百分点</h3><p>红利低波 ETF（512890）的独立择时，2024至2026年连续选中半衰期。规则衡量价格偏离估计中枢后，回归一半需要多久，天数落在当年上限以内就持有。</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>执行年份</th>
+<th>此前三年训练区间</th>
+<th>独立择时半衰期上限</th>
+<th>动量半衰期上限</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2024</td>
+<td>2021-01-04 至 2023-12-29</td>
+<td>≤108日</td>
+<td>≤118日</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>2022-01-04 至 2024-12-31</td>
+<td>≤65日</td>
+<td>≤59日</td>
+</tr>
+<tr>
+<td>2026</td>
+<td>2023-01-03 至 2025-12-31</td>
+<td>≤37日</td>
+<td>≤37日</td>
+</tr>
+</tbody></table></div>
+<p><em>红利低波ETF（512890），执行期2024-01-02 至 2026-12-07，门槛由各年前三个完整自然年选出，半衰期单位为交易日。</em></p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/etf-gate-parameter-stability/relaxed-20261215/16-half-life-512890.SH.png" alt="红利低波半衰期特征当年阈值与净值持仓时序" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="2170" height="1364" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[172.741,30.428,93.3566,1]}" data-stellar-image-source="/image/etf-gate-parameter-stability/relaxed-20261215/16-half-life-512890.SH.png"></p>
+<p><em>先看特征线与门槛线的交叉，再对照绿色仓位：三年半衰期上限依次为108、65、37日，账户只留下27个空仓日。</em></p>
+<p>平均仓位仍有96.19%，年化收益从买入持有的11.78%升至15.96%，夏普从0.81升至1.10，最大回撤从14.16%降至11.82%。这27天空仓对应的ETF区间收益合计为−9.81%。收益改善集中在少数离场日，资金大部分时间仍在场内。</p>
+<p>同一只ETF加在动量上，平均仓位由64.60%降至61.92%，仅删去19个原持仓日，这些日期累计下跌10.07%。门控动量年化5.20%，原动量1.30%，等仓原动量1.28%。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/etf-gate-parameter-stability/relaxed-20261215/15-uses-512890.SH.png" alt="红利低波独立择时双均线和动量三种用法的净值仓位" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="2247" height="1906" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[180.1002,26.6869,93.2524,1]}" data-stellar-image-source="/image/etf-gate-parameter-stability/relaxed-20261215/15-uses-512890.SH.png"></p>
+<p><em>先比较每组金色等仓曲线与绿色门控曲线：独立择时通过少量空仓提高收益，动量则以略低仓位减轻了部分下跌。</em></p>
+<p>独立择时的年化收益高于门控动量10.76个百分点。对于这只ETF，持续参与贡献了大部分收益，少量过滤负责改善边缘日子；原策略的选择本身，就决定了能留下多少上涨。</p>
+<h3 id="黄金让出0-12个百分点，换来6-17个百分点回撤改善"><a href="#黄金让出0-12个百分点，换来6-17个百分点回撤改善" class="headerlink" title="黄金让出0.12个百分点，换来6.17个百分点回撤改善" data-stellar-navigation=""></a>黄金让出0.12个百分点，换来6.17个百分点回撤改善</h3><p>黄金 ETF（518880）的双均线账户，从2019-01-02运行到2026-12-07。加门控后，平均仓位从70.46%降至57.83%，年化收益从15.09%变为14.97%，最大回撤从24.89%降至18.72%，夏普从1.00升至1.10。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/etf-gate-parameter-stability/relaxed-20261215/15-uses-518880.SH.png" alt="黄金ETF三种用法的净值仓位与等仓对照" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="2247" height="1906" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[181.4122,27.4265,93.6191,1]}" data-stellar-image-source="/image/etf-gate-parameter-stability/relaxed-20261215/15-uses-518880.SH.png"></p>
+<p><em>先看双均线这一排：绿色门控曲线以更低平均仓位接近原策略收益，年化让出0.12个百分点，最大回撤缩小6.17个百分点。</em></p>
+<p>把原双均线也降到57.83%的平均仓位，年化收益变成12.43%，最大回撤20.66%。相同仓位下，门控多赚2.54个百分点，回撤再缩小1.94个百分点。这里买到的价值，是更平缓的持有体验。</p>
+<h3 id="深证红利降了仓位，也错过了收益"><a href="#深证红利降了仓位，也错过了收益" class="headerlink" title="深证红利降了仓位，也错过了收益" data-stellar-navigation=""></a>深证红利降了仓位，也错过了收益</h3><p>深证红利 ETF（159905）这次有26次真正采用规则，可以完整看见开关的取舍。2016-01-04 至2026-12-07，动量加门控后的平均仓位47.66%，原动量54.52%；年化收益从1.64%降至0.76%，最大回撤从37.24%降至34.63%。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/etf-gate-parameter-stability/relaxed-20261215/15-uses-159905.SZ.png" alt="深证红利三种用法的净值仓位与等仓对照" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="2247" height="1906" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[183.0199,25.7394,94.3812,1]}" data-stellar-image-source="/image/etf-gate-parameter-stability/relaxed-20261215/15-uses-159905.SZ.png"></p>
+<p><em>对照动量这一排的金色虚线：等仓原策略年化1.61%、最大回撤33.08%，门控年化0.76%、最大回撤34.63%，原动量的轻仓运行更合算。</em></p>
+<p>它删去了237个原持仓日，这些日子累计上涨3.19%；又在55个原空仓日买入，这些日子累计下跌5.83%。2024至2026年，三种用法都频繁采用赔率三态。开关确实改变了仓位，收益变化也把每次取舍的代价记了下来。</p>
+<p>传媒 ETF（512980）呈现出另一种取舍。2019年以来的全样本赔率参数很平滑，2023-01-03 至2026-12-07的滚动动量却年化−0.77%，比原动量少7.38个百分点。被删去的151个原持仓日累计上涨8.50%，新增57个持仓日累计下跌17.23%。<strong>全样本的参数高原与下一年选中的规则，各自需要用对应时段的仓位来解释。</strong></p>
+<h3 id="生物医药接住的反弹来自下降趋势之后"><a href="#生物医药接住的反弹来自下降趋势之后" class="headerlink" title="生物医药接住的反弹来自下降趋势之后" data-stellar-navigation=""></a>生物医药接住的反弹来自下降趋势之后</h3><p>生物医药 ETF（512290）2024至2026年连续采用拟合度，门槛分别为0.40、0.42、0.53。过去60日价格越贴近一条直线，R²越高；整齐的下跌同样会给出高分。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/etf-gate-parameter-stability/relaxed-20261215/08-nav-512290.SH-0.png" alt="生物医药固定拟合度与逐年拟合度净值仓位" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="2263" height="1689" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[186.5964,31.7332,94.0431,1]}" data-stellar-image-source="/image/etf-gate-parameter-stability/relaxed-20261215/08-nav-512290.SH-0.png"></p>
+<p><em>先看下排逐年账户：0.40、0.42、0.53三个门槛对应355个持仓日，2024-01-02至2026-12-07年化收益12.97%。</em></p>
+<p>我把固定R²&gt;0.44的持仓按入场前的趋势方向拆开。2021-01-04 至2024-12-31，趋势向上的六段持仓合计亏25.92%，趋势向下的持仓合计赚18.13%。两组都做多ETF，各自其余时间持有现金。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/etf-gate-parameter-stability/relaxed-20261215/11-direction-512290.SH.png" alt="生物医药拟合度持仓按前收盘趋势方向拆分的净值仓位" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="2016" height="1392" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[169.4785,17.2648,95.5451,1]}" data-stellar-image-source="/image/etf-gate-parameter-stability/relaxed-20261215/11-direction-512290.SH.png"></p>
+<p><em>橙色条带对应前60日趋势向上的持仓，绿色对应趋势向下的持仓，2021至2024年两组累计收益分别为−25.92%和18.13%。</em></p>
+<p>2022年5月16日收盘，60日趋势向下、R²为0.481；次日开盘买入，6月27日开盘卖出，赚6.04%。同年11月23日收盘，趋势向上、R²为0.456；次日开盘买入，12月21日卖出，亏6.90%。</p>
+<p>前60日的线条描述买入前的行情，持仓收益来自之后的涨跌。给规则再加“斜率为正”，会留下11月那笔，同时舍去5月的反弹。逐年账户同样如此：原规则2024至2026年累计40.94%，只买上升趋势后累计−1.47%，最大回撤由21.38%缩到16.54%。少了几次反弹，净值变平了，收益也随之改变。</p>
+<h3 id="47组通过绩效筛选，收益取舍各有侧重"><a href="#47组通过绩效筛选，收益取舍各有侧重" class="headerlink" title="47组通过绩效筛选，收益取舍各有侧重" data-stellar-navigation=""></a>47组通过绩效筛选，收益取舍各有侧重</h3><p>把股票、债券与黄金放在一起，有39只ETF的47个账户通过原有绩效门槛：独立择时8组、双均线20组、动量19组。全体750个账户合计51组通过，其中另4组为货币ETF。下面挑八个搭配看它们分别改善了什么。</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>ETF／用法</th>
+<th>验证区间</th>
+<th>年化收益</th>
+<th>较原策略变化</th>
+<th>夏普</th>
+<th>最大回撤</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>生物医药 512290／独立择时</td>
+<td>2024-01-02 至 2026-12-07</td>
+<td>12.97%</td>
+<td>+17.92 个百分点</td>
+<td>0.70</td>
+<td>21.38%</td>
+</tr>
+<tr>
+<td>战略新兴 512770／动量60日</td>
+<td>2024-01-02 至 2026-12-07</td>
+<td>25.71%</td>
+<td>+9.76 个百分点</td>
+<td>1.21</td>
+<td>22.33%</td>
+</tr>
+<tr>
+<td>国泰半导体芯片 512760／双均线20/60</td>
+<td>2024-01-02 至 2026-12-07</td>
+<td>11.22%</td>
+<td>+9.46 个百分点</td>
+<td>0.49</td>
+<td>28.90%</td>
+</tr>
+<tr>
+<td>国联安半导体 512480／双均线20/60</td>
+<td>2024-01-02 至 2026-12-07</td>
+<td>9.04%</td>
+<td>+8.04 个百分点</td>
+<td>0.45</td>
+<td>29.80%</td>
+</tr>
+<tr>
+<td>红利低波 512890／独立择时</td>
+<td>2024-01-02 至 2026-12-07</td>
+<td>15.96%</td>
+<td>+4.18 个百分点</td>
+<td>1.10</td>
+<td>11.82%</td>
+</tr>
+<tr>
+<td>红利低波 512890／动量60日</td>
+<td>2024-01-02 至 2026-12-07</td>
+<td>5.20%</td>
+<td>+3.90 个百分点</td>
+<td>0.50</td>
+<td>10.98%</td>
+</tr>
+<tr>
+<td>中创400 159918／双均线20/60</td>
+<td>2017-01-03 至 2026-12-07</td>
+<td>3.57%</td>
+<td>+6.41 个百分点</td>
+<td>0.29</td>
+<td>31.76%</td>
+</tr>
+<tr>
+<td>房地产 512200／独立择时</td>
+<td>2023-01-03 至 2026-12-07</td>
+<td>-1.60%</td>
+<td>+14.02 个百分点</td>
+<td>0.04</td>
+<td>35.92%</td>
+</tr>
+</tbody></table></div>
+<p><em>各行区间分别列示，交易成本与现金收益均为零；同一ETF的独立择时与买入持有比较，另外两种用法与各自原策略比较。</em></p>
+<p>房地产ETF的年化收益仍为−1.60%，相对持有多14.02个百分点，主要价值是减少损失。战略新兴ETF则把动量年化从15.95%提高到25.71%。中创400ETF的双均线年化从−2.84%提高到3.57%，验证期覆盖2017-01-03 至2026-12-07，提供了一段更长的持有记录。</p>
+<p>一次检验750个账户，需要把“偶然选中漂亮曲线”的机会一起计入。613个账户产生了可检验的日均收益差，137个账户与原策略逐日仓位一致。BH校正把这613项检验放在一起，控制显著结果中误报所占的预期比例。</p>
+<p><strong>按5%的错误发现率筛选，显著正改善的账户数为0；47组名单来自收益、夏普、回撤和持有期体验的联合筛选。</strong> 前者衡量统计证据，后者方便继续跟踪具体组合的买卖记录。</p>
+<h3 id="半导体的额外换手会吃掉部分优势"><a href="#半导体的额外换手会吃掉部分优势" class="headerlink" title="半导体的额外换手会吃掉部分优势" data-stellar-navigation=""></a>半导体的额外换手会吃掉部分优势</h3><p>主实验费用设为零，接着按每次实际买卖补算两档成本：买入或卖出各收万分之五、各收千分之一，把佣金、盘口价差与冲击合在一项里。门控和原策略使用相同费率。</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>ETF／用法</th>
+<th>年换手：门控／原策略</th>
+<th>零成本年化</th>
+<th>单边万五</th>
+<th>单边千一</th>
+<th>领先原策略：百分点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>512290／独立择时</td>
+<td>7.82／0.36</td>
+<td>12.97%</td>
+<td>12.53%</td>
+<td>12.09%</td>
+<td>17.92 → 17.49 → 17.07</td>
+</tr>
+<tr>
+<td>512770／动量60日</td>
+<td>11.37／13.51</td>
+<td>25.71%</td>
+<td>25.00%</td>
+<td>24.29%</td>
+<td>9.76 → 9.83 → 9.90</td>
+</tr>
+<tr>
+<td>512760／双均线20/60</td>
+<td>9.24／4.98</td>
+<td>11.22%</td>
+<td>10.71%</td>
+<td>10.20%</td>
+<td>9.46 → 9.20 → 8.95</td>
+</tr>
+<tr>
+<td>512480／双均线20/60</td>
+<td>17.06／5.69</td>
+<td>9.04%</td>
+<td>8.12%</td>
+<td>7.20%</td>
+<td>8.04 → 7.40 → 6.77</td>
+</tr>
+<tr>
+<td>512890／独立择时</td>
+<td>3.91／0.36</td>
+<td>15.96%</td>
+<td>15.73%</td>
+<td>15.51%</td>
+<td>4.18 → 3.97 → 3.76</td>
+</tr>
+<tr>
+<td>512380／动量60日</td>
+<td>22.75／16.35</td>
+<td>7.52%</td>
+<td>6.31%</td>
+<td>5.10%</td>
+<td>4.40 → 4.02 → 3.65</td>
+</tr>
+</tbody></table></div>
+<p><em>六组账户均覆盖2024-01-02 至2026-12-07；中间三列为门控账户扣费后年化收益，最后一列为双方分别扣费后的年化收益差。</em></p>
+<p>国联安半导体门控年换手17.06倍，原双均线5.69倍。单边万五时，门控年化由9.04%降至8.12%，领先幅度从8.04个百分点缩至7.40个百分点；单边千一时，领先6.77个百分点。</p>
+<p>战略新兴恰好有另一种效果。门控年换手11.37倍，原动量13.51倍。单边千一时，门控的领先幅度从9.76个百分点升至9.90个百分点。<strong>开关增加或减少了多少交易，同样是收益取舍的一部分。</strong></p>
+<h2 id="五、持有期限改变收益，也改变参与的行情"><a href="#五、持有期限改变收益，也改变参与的行情" class="headerlink" title="五、持有期限改变收益，也改变参与的行情" data-stellar-navigation=""></a>五、持有期限改变收益，也改变参与的行情</h2><p>我让账户从每个可交易日开盘开始运行。初始信号是空仓，资金就留在现金里等待。分别持有20、60、120、252、504个交易日，到期收盘结算，每个期限都取走完全程的窗口。</p>
+<h3 id="生物医药的一年窗口共享同一段反弹"><a href="#生物医药的一年窗口共享同一段反弹" class="headerlink" title="生物医药的一年窗口共享同一段反弹" data-stellar-navigation=""></a>生物医药的一年窗口共享同一段反弹</h3><div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>持有日数</th>
+<th>完整窗口</th>
+<th>收益中位数</th>
+<th>收益 P5</th>
+<th>最差收益</th>
+<th>跑赢持有比例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20</td>
+<td>690</td>
+<td>0.00%</td>
+<td>-7.04%</td>
+<td>-12.71%</td>
+<td>56.09%</td>
+</tr>
+<tr>
+<td>60</td>
+<td>650</td>
+<td>3.40%</td>
+<td>-12.27%</td>
+<td>-16.56%</td>
+<td>62.77%</td>
+</tr>
+<tr>
+<td>120</td>
+<td>590</td>
+<td>8.08%</td>
+<td>-13.92%</td>
+<td>-19.94%</td>
+<td>74.92%</td>
+</tr>
+<tr>
+<td>252</td>
+<td>458</td>
+<td>17.79%</td>
+<td>1.99%</td>
+<td>0.84%</td>
+<td>98.47%</td>
+</tr>
+<tr>
+<td>504</td>
+<td>206</td>
+<td>41.79%</td>
+<td>20.94%</td>
+<td>18.96%</td>
+<td>100.00%</td>
+</tr>
+</tbody></table></div>
+<p><em>生物医药ETF（512290）逐年选参，2024-01-02 至2026-12-07；表中为累计收益，P5表示按收益排序处于第5百分位的结果。</em></p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/etf-gate-parameter-stability/relaxed-20261215/09-holding-512290.SH-0.png" alt="生物医药各入场日持有20至504日的收益直方图和PDF" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="2325" height="1395" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[188.0297,18.3818,96.1556,1]}" data-stellar-image-source="/image/etf-gate-parameter-stability/relaxed-20261215/09-holding-512290.SH-0.png"></p>
+<p><em>先看左尾：60日持有最差亏16.56%，252日的458个完整窗口最低收益0.84%，两种期限提供了差别鲜明的持有体验。</em></p>
+<p>持有252日，收益中位数17.79%，跑赢持有的窗口占98.47%。今天与明天各开一个账户，拿同样252天，会共享251个交易日。458个入场起点，展示的是这一段行情里早买晚买的差别；一次反弹可以同时抬高许多窗口的成绩。</p>
+<h3 id="战略新兴两年期收益集中在2024年入场者"><a href="#战略新兴两年期收益集中在2024年入场者" class="headerlink" title="战略新兴两年期收益集中在2024年入场者" data-stellar-navigation=""></a>战略新兴两年期收益集中在2024年入场者</h3><p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/etf-gate-parameter-stability/relaxed-20261215/09-holding-512770.SH-2.png" alt="战略新兴各入场日持有收益的直方图和PDF" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="2325" height="1395" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[190.217,17.2284,96.7874,1]}" data-stellar-image-source="/image/etf-gate-parameter-stability/relaxed-20261215/09-holding-512770.SH-2.png"></p>
+<p><em>从252日看到504日，收益中位数由28.95%升至88.09%，完整起点由458个缩至206个，两年期起点集中在2024年。</em></p>
+<p>战略新兴ETF2024-01-02 至2026-12-07的验证里，持有252日跑赢原动量的比例70.09%，504日为90.29%。两年期206个起点落在2024-01-02 至2024-11-11。延长持有期，同时也把入场年份收窄了。</p>
+<h3 id="看清择时的价值，要把仓位变化还原成买卖"><a href="#看清择时的价值，要把仓位变化还原成买卖" class="headerlink" title="看清择时的价值，要把仓位变化还原成买卖" data-stellar-navigation=""></a>看清择时的价值，要把仓位变化还原成买卖</h3><p>以后再看到漂亮的择时回测，我会先把原策略调到相同平均仓位，再看多赚多少、回撤缩小多少。接着把参数往两侧挪几步，看收益曲线是否平滑；把时间拨回每年年初，看前三年的记录会选出哪条规则；最后把入场日往后挪半年，查看自己准备持有的期限里，最差的一段经历。</p>
+<p>半导体的双均线案例靠的是参与时点的调整，红利低波靠少量离场保住大部分持有收益，黄金以很小的收益代价换来更浅回撤，深证红利则为仓位调整付出了收益。<strong>一条规则的价值，落在它保留了哪些上涨、避开了哪些下跌，以及为此付出了多少交易成本。</strong></p>
+<h2 id="六、信号、成交和统计各用对应的时间"><a href="#六、信号、成交和统计各用对应的时间" class="headerlink" title="六、信号、成交和统计各用对应的时间" data-stellar-navigation=""></a>六、信号、成交和统计各用对应的时间</h2><h3 id="所有缺口都保留为数据记录"><a href="#所有缺口都保留为数据记录" class="headerlink" title="所有缺口都保留为数据记录" data-stellar-navigation=""></a>所有缺口都保留为数据记录</h3><p>行情来自Betalens本地PostgreSQL截至2026-12-07的ETF档案、后复权开收盘价与交易日历。扫描前按中文名和比较基准固定代表基金，普通版、增强版分别计算，退市记录参与自身历史区间回测。</p>
+<p>缺失行情比例、零成交日比例、复权因子缺口以及大幅单日收益，均作为记录保留。全样本细扫、逐年规则选择与最终绩效名单只按各自的计算和绩效条件筛选。原表中的<code>quality_ok</code>字段保留历史标记，新结果使用<code>final_pass</code>查看绩效筛选结果。</p>
+<p>每只ETF先用373个交易日预热，来自120日前高窗口、252个历史距离值和1天执行间隔。历史分位线看前一天往回756个交易日，至少积累252个有效值；完整计算后，90个门控账户与3个基准共用评价期，合计47,523个初筛账户。</p>
+<p>成交要求当日开收盘价有效且成交量大于零。缺报价或零成交时延续原持仓，缺价当天沿用最近有效收盘价估值，恢复有效报价后执行信号。特征按各自窗口的有效值计算，条件满足后输出信号。现金收益设为零。</p>
+<h3 id="十条规则各自保留原生阈值"><a href="#十条规则各自保留原生阈值" class="headerlink" title="十条规则各自保留原生阈值" data-stellar-navigation=""></a>十条规则各自保留原生阈值</h3><div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>规则</th>
+<th>细扫范围与步长</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>胜率反弹</td>
+<td>1至10格，每步1格</td>
+</tr>
+<tr>
+<td>赔率三态</td>
+<td>下界P1至P49，上界P51至P99，各走1个分位点</td>
+</tr>
+<tr>
+<td>集中度</td>
+<td>1%至100%，每步1个百分点</td>
+</tr>
+<tr>
+<td>离散度</td>
+<td>−100%至100%，每步1个百分点</td>
+</tr>
+<tr>
+<td>前高距离</td>
+<td>P1至P99，每步1个分位点</td>
+</tr>
+<tr>
+<td>趋势幅度</td>
+<td>−50%至100%，每步1个百分点</td>
+</tr>
+<tr>
+<td>拟合度</td>
+<td>0至1，每步0.01</td>
+</tr>
+<tr>
+<td>波动率</td>
+<td>1%至100%，每步1个百分点</td>
+</tr>
+<tr>
+<td>均衡空间</td>
+<td>−50%至100%，每步1个百分点</td>
+</tr>
+<tr>
+<td>半衰期</td>
+<td>1至120日，每步1日</td>
+</tr>
+</tbody></table></div>
+<p>胜率反弹使用完整60个收益观察；h=2时，空仓先等上涨日数降至28或更低，再从低点反弹两格放行，持仓先等上涨日数达到32或更高，再从高点回落两格退出。赔率要求涨跌各至少5日，集中度要求至少5个上涨日。</p>
+<p>趋势线对60日对数价格作最小二乘拟合，斜率为β，趋势幅度为exp(59β)−1，拟合度取R²。均衡空间与半衰期用252日对数价格拟合AR(1)，系数0&lt;φ&lt;1时，以截距a估计θ=a／(1−φ)，均衡空间为exp(θ−当前对数价)−1，半衰期为ln(2)／(−lnφ)。收盘形成信号，次日开盘执行。</p>
+<h3 id="参数区域优先照顾邻近的较差成绩"><a href="#参数区域优先照顾邻近的较差成绩" class="headerlink" title="参数区域优先照顾邻近的较差成绩" data-stellar-navigation=""></a>参数区域优先照顾邻近的较差成绩</h3><p>初筛要求至少504个评价日、60个持仓日、3次入场，平均仓位5%至95%，与原策略仓位相异至少20天。三档至少两档样本有效且夏普提高，按三档夏普改善中位数排名，每种用法最多细扫三条规则。全样本与年度训练共计算 <strong>4,240,521个参数账户</strong>。</p>
+<p>单阈值向两侧各取五步，至少七个有效值；胜率反弹取中心与左右各两格，共五格；赔率取上下界各五档组成的5×5方格。中心和邻域至少80%的参数同时满足：夏普提高，回撤以原策略为上限，年化收益让出幅度在2个百分点以内。</p>
+<p>邻域夏普P90与P10之差上限0.30。参数与夏普、年化收益的局部线性拟合R²要求达到0.50；夏普跨度在0.05以内、年化收益跨度在1个百分点以内时，按平坦区域通过。选取扫描内部的连续区域，单阈值至少两个相邻中心，赔率至少三个。</p>
+<p>区域得分取邻域夏普增幅下四分位数的中位数，再选靠近几何中心的参数，距离相同时优先换手较低者。每年使用前三个完整自然年、至少630个交易日训练，次年执行，跨年用当时已有行情重建信号状态。</p>
+<p>最终绩效筛选要求至少三个测试年份、504个测试日、120个持仓日、6次入场；夏普提高至少0.10，回撤以原策略为上限，年化收益让出幅度在2个百分点以内，且达到等仓原策略年化收益。60、120、252日持有窗口的超额收益中位数均达到零或更高，252日跑赢比例至少55%。</p>
+<h3 id="持仓收益与账户增量分别计算t值"><a href="#持仓收益与账户增量分别计算t值" class="headerlink" title="持仓收益与账户增量分别计算t值" data-stellar-navigation=""></a>持仓收益与账户增量分别计算t值</h3><p>夏普按每日收盘收益、零基准利率计算。卡玛是几何年化收益除以最大回撤幅度。等仓对照使用整段评价期平均仓位，减仓时同比缩小原仓位，加仓时把增量分配到原空仓日，仓位上限100%。</p>
+<p>持仓t取开盘至下一开盘的实际持仓区间收益，末日截至收盘，零收益持仓日继续计入。IID按每期独立同分布估计误差；HAC5、HAC20分别考虑最多5日、20日滞后关联，把空仓间隔保留在原交易日历上。增量t使用门控与原策略每日收盘收益之差，FDR q来自全体有效双侧增量检验的BH校正。</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>ETF／用法</th>
+<th>卡玛</th>
+<th>年换手</th>
+<th>持仓日</th>
+<th>持仓 t：IID／HAC20</th>
+<th>增量 t／FDR q</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>512290／独立择时</td>
+<td>0.61</td>
+<td>7.82</td>
+<td>355</td>
+<td>1.15／1.15</td>
+<td>1.58／0.80</td>
+</tr>
+<tr>
+<td>512770／动量60日</td>
+<td>1.15</td>
+<td>11.37</td>
+<td>293</td>
+<td>1.83／1.69</td>
+<td>0.67／0.87</td>
+</tr>
+<tr>
+<td>512760／双均线20/60</td>
+<td>0.39</td>
+<td>9.24</td>
+<td>373</td>
+<td>0.80／0.93</td>
+<td>1.82／0.78</td>
+</tr>
+<tr>
+<td>512480／双均线20/60</td>
+<td>0.30</td>
+<td>17.06</td>
+<td>309</td>
+<td>0.73／0.65</td>
+<td>0.30／0.95</td>
+</tr>
+<tr>
+<td>512890／独立择时</td>
+<td>1.35</td>
+<td>3.91</td>
+<td>682</td>
+<td>1.60／1.84</td>
+<td>1.44／0.80</td>
+</tr>
+<tr>
+<td>512890／动量60日</td>
+<td>0.47</td>
+<td>19.55</td>
+<td>439</td>
+<td>0.81／1.16</td>
+<td>1.64／0.80</td>
+</tr>
+<tr>
+<td>159918／双均线20/60</td>
+<td>0.11</td>
+<td>6.17</td>
+<td>706</td>
+<td>0.85／0.89</td>
+<td>1.57／0.80</td>
+</tr>
+<tr>
+<td>512200／独立择时</td>
+<td>-0.04</td>
+<td>8.74</td>
+<td>676</td>
+<td>0.10／0.11</td>
+<td>1.36／0.80</td>
+</tr>
+</tbody></table></div>
+<p><em>八个账户与第四节绩效表顺序对应，各自时间区间相同：中创400始于2017-01-03，房地产始于2023-01-03，其余始于2024-01-02，均截至2026-12-07。</em></p>
+<p>年换手将每次买卖金额除以交易前资产，再按252日年化。成本情景在每次实际成交时扣费，首次买入计费，末日按收盘价估值。持仓变化的归因把被删去与新增日期分别连乘，便于还原机会成本与额外参与。</p>
+<h3 id="图表与复算资料使用同一版结果"><a href="#图表与复算资料使用同一版结果" class="headerlink" title="图表与复算资料使用同一版结果" data-stellar-navigation=""></a>图表与复算资料使用同一版结果</h3><p>初筛散点的静态坐标聚焦第1至第99百分位，图下注释统计全部合格点。逐年热图取年内至少20个样本日，按实际日数年化，首尾短年份的年化幅度更大。持有期统计从起点开盘到到期收盘，平局计入全部窗口；直方图与概率密度曲线使用完整窗口，静态横轴聚焦第1至第99百分位。</p>
+<p>生物医药方向拆分使用交易前一收盘的60日趋势方向，两组持仓日互斥，期末净值相乘还原原规则净值。逐年重选衡量历史滚动表现，规则设计使用截至本轮研究的历史经验。此后新增行情沿用既定规则，逐期累积跟踪记录。</p>
+<ul>
+<li><p><a href="#etf-stability-explorer" data-stellar-navigation="">交互图</a>：筛选ETF、规则和用法，查看散点、参数热图、逐年持仓日数、净值仓位及收益分布。</p>
+</li>
+<li><p><a href="/linkdocs/etf-gate-parameter-stability/relaxed-20261215/ETF%E9%97%A8%E6%8E%A7%E5%8F%82%E6%95%B0%E7%A8%B3%E5%AE%9A%E6%80%A7.xlsx" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>中文研究工作簿</a>：汇总全样本候选、750个滚动账户、逐年选参与持有统计。</p>
+</li>
+<li><p><a href="/linkdocs/etf-gate-parameter-stability/relaxed-20261215/screening.pdf" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>初筛散点PDF</a>、<a href="/linkdocs/etf-gate-parameter-stability/relaxed-20261215/case-atlas.pdf" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>案例图集PDF</a>与<a href="/linkdocs/etf-gate-parameter-stability/relaxed-20261215/article-case-atlas.pdf" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>正文新增案例PDF</a>：逐页查看参数、特征时序和净值仓位。</p>
+</li>
+<li><p><a href="/linkdocs/etf-gate-parameter-stability/relaxed-20261215/all-final-pass.csv" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>通过绩效门槛的51组账户</a>：其中47组为股票ETF，4组为货币ETF，附各自区间、收益、夏普、卡玛与t值。</p>
+</li>
+<li><p><a href="/linkdocs/etf-gate-parameter-stability/relaxed-20261215/case_accounts.csv" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>正文案例的四类账户</a>、<a href="/linkdocs/etf-gate-parameter-stability/relaxed-20261215/attribution.csv" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>持仓变化归因</a>、<a href="/linkdocs/etf-gate-parameter-stability/relaxed-20261215/cost.csv" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>成本情景</a>：分别核对买入持有、原策略、等仓原策略、门控策略，以及各组日期的收益。</p>
+</li>
+<li><p><a href="/linkdocs/etf-gate-parameter-stability/relaxed-20261215/data_dictionary.txt" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>字段说明</a>与<a href="/linkdocs/etf-gate-parameter-stability/relaxed-20261215/README.txt" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>复算说明</a>：对应本轮计算、信号与筛选口径。</p>
+</li>
+<li><p>研究数据与复算脚本约711 MiB：<a href="/linkdocs/etf-gate-parameter-stability/relaxed-20261215/research-data.zip" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>包1</a>、<a href="/linkdocs/etf-gate-parameter-stability/relaxed-20261215/research-data-02.zip" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>包2</a>、<a href="/linkdocs/etf-gate-parameter-stability/relaxed-20261215/research-data-03.zip" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>包3</a>、<a href="/linkdocs/etf-gate-parameter-stability/relaxed-20261215/research-data-04.zip" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>包4</a>、<a href="/linkdocs/etf-gate-parameter-stability/relaxed-20261215/research-data-05.zip" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>包5</a>、<a href="/linkdocs/etf-gate-parameter-stability/relaxed-20261215/research-data-06.zip" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>包6</a>、<a href="/linkdocs/etf-gate-parameter-stability/relaxed-20261215/research-data-07.zip" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>包7</a>、<a href="/linkdocs/etf-gate-parameter-stability/relaxed-20261215/research-data-08.zip" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>包8</a>、<a href="/linkdocs/etf-gate-parameter-stability/relaxed-20261215/research-data-09.zip" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>包9</a>、<a href="/linkdocs/etf-gate-parameter-stability/relaxed-20261215/research-data-10.zip" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>包10</a>。</p>
+</li>
+<li><p>离线交互图约137 MiB：<a href="/linkdocs/etf-gate-parameter-stability/relaxed-20261215/interactive-viewer.zip" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>包1</a>、<a href="/linkdocs/etf-gate-parameter-stability/relaxed-20261215/interactive-viewer-02.zip" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>包2</a>。</p>
+</li>
+</ul>
+<p>每份ZIP都小于80 MiB。同一组全部下载，依次解压到同一目录并合并文件夹，离线交互图从<code>index.html</code>打开。参数、日期与信号记录一并保留，方便从文中的任何一个例子继续往下查。</p>
+</article>
+<div class="article-tags slide-up"><a class="tag" href="/tags/%E5%B8%82%E5%9C%BA%E7%8A%B6%E6%80%81/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>市场状态</a><a class="tag" href="/tags/%E6%8B%A9%E6%97%B6%E7%AD%96%E7%95%A5/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>择时策略</a><a class="tag" href="/tags/%E5%8F%82%E6%95%B0%E6%95%8F%E6%84%9F%E6%80%A7/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>参数敏感性</a><a class="tag" href="/tags/%E6%BB%9A%E5%8A%A8%E5%9B%9E%E6%B5%8B/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>滚动回测</a><a class="tag" href="/tags/%E4%BB%93%E4%BD%8D%E7%AE%A1%E7%90%86/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>仓位管理</a></div>
+
+
+  <div class="article-share slide-up" id="share">
+    <div class="body">
+      <div class="social-wrap dis-select"><a class="social share-item qrcode ui-interactive is-icon-only" onclick="util.toggle(&quot;share-qrcode&quot;)" aria-label="分享文章: QR Code" title="分享文章: QR Code"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" d="M10.553 13.447c-.424-.424-.95-.596-1.535-.675c-.553-.074-1.25-.074-2.086-.074H5.827c-.58 0-1.065 0-1.459.037c-.411.04-.795.124-1.146.34c-.345.21-.634.5-.845.844c-.216.352-.3.735-.34 1.147C2 15.459 2 15.944 2 16.525v.068c0 .884 0 1.597.055 2.17c.056.592.175 1.108.459 1.571c.288.47.682.864 1.152 1.152c.463.284.979.403 1.57.46C5.81 22 6.524 22 7.407 22h.07c.58 0 1.064 0 1.458-.037c.412-.04.795-.124 1.147-.34c.344-.21.633-.5.844-.844c.216-.352.3-.736.34-1.147c.037-.394.037-.879.037-1.46v-1.104c0-.836 0-1.533-.074-2.086c-.079-.584-.251-1.111-.675-1.535m-1.62-11.41c.412.04.795.124 1.147.34c.344.21.633.5.844.845c.216.351.3.735.34 1.146c.037.394.037.879.037 1.46v1.104c0 .836 0 1.533-.074 2.086c-.079.584-.251 1.111-.675 1.535s-.95.596-1.535.675c-.553.074-1.25.074-2.086.074H5.827c-.58 0-1.065 0-1.459-.037c-.411-.04-.795-.124-1.146-.34a2.56 2.56 0 0 1-.845-.844c-.216-.352-.3-.735-.34-1.147C2 8.54 2 8.056 2 7.475v-.068c0-.884 0-1.597.055-2.17c.056-.592.175-1.108.459-1.571c.288-.47.682-.864 1.152-1.152c.463-.284.979-.403 1.57-.46C5.81 2 6.524 2 7.407 2h.07c.58 0 1.064 0 1.458.037M16.593 2h-.068c-.58 0-1.065 0-1.46.037c-.41.04-.794.124-1.146.34c-.344.21-.633.5-.844.845c-.216.351-.3.735-.34 1.146c-.037.394-.037.879-.037 1.46v1.104c0 .836 0 1.533.074 2.086c.079.584.251 1.111.675 1.535s.95.596 1.535.675c.553.074 1.25.074 2.086.074h1.105c.58 0 1.065 0 1.459-.037c.411-.04.795-.124 1.146-.34c.345-.21.634-.5.845-.844c.216-.352.3-.735.34-1.147C22 8.54 22 8.056 22 7.475v-.068c0-.884 0-1.597-.055-2.17c-.056-.592-.175-1.108-.459-1.571a3.5 3.5 0 0 0-1.152-1.152c-.463-.284-.979-.403-1.57-.46C18.19 2 17.477 2 16.594 2" opacity=".5"></path><path fill="currentColor" d="M14.093 21.302a.698.698 0 1 1-1.396 0v-2.79h1.396z" opacity=".4"></path><path fill="currentColor" d="M21.302 12.698a.7.7 0 0 0-.697.697v3.256H22v-3.256a.7.7 0 0 0-.698-.697" opacity=".5"></path><path fill="currentColor" d="M16.076 16.617c-.076.184-.076.417-.076.883s0 .699.076.883a1 1 0 0 0 .541.54c.184.077.417.077.883.077s.699 0 .883-.076a1 1 0 0 0 .54-.541c.077-.184.077-.417.077-.883s0-.699-.076-.883a1 1 0 0 0-.541-.54C18.199 16 17.966 16 17.5 16s-.699 0-.883.076a1 1 0 0 0-.54.541"></path><path fill="currentColor" d="M22 18.535v-.023h-1.396c0 .443 0 .74-.016.97c-.015.224-.043.333-.073.405a1.16 1.16 0 0 1-.629.63c-.072.029-.18.056-.405.072c-.23.015-.527.016-.97.016h-1.86V22h1.883c.414 0 .759 0 1.042-.02a2.6 2.6 0 0 0 .844-.175a2.56 2.56 0 0 0 1.384-1.384c.112-.27.156-.549.176-.844c.02-.283.02-.628.02-1.042" opacity=".7"></path><path fill="currentColor" d="M12.697 16.616v.035h1.396c0-.668 0-1.116.035-1.458c.034-.33.093-.482.16-.583a1.2 1.2 0 0 1 .321-.32c.101-.068.254-.128.584-.161c.342-.035.79-.036 1.458-.036h1.86v-1.395h-1.896c-.623 0-1.142 0-1.563.043c-.44.044-.85.142-1.218.388c-.28.187-.519.426-.706.706c-.246.368-.343.777-.388 1.217c-.043.421-.043.94-.043 1.564" opacity=".6"></path><path fill="currentColor" d="M5.508 18.69c.219.155.528.155 1.146.155c.619 0 .928 0 1.146-.155a.8.8 0 0 0 .2-.199c.154-.218.154-.527.154-1.146s0-.927-.155-1.146A.8.8 0 0 0 7.8 16c-.218-.155-.527-.155-1.146-.155s-.927 0-1.146.155a.8.8 0 0 0-.199.2c-.155.218-.155.527-.155 1.145c0 .619 0 .928.155 1.146a.8.8 0 0 0 .2.2M6.654 8.155c-.618 0-.927 0-1.146-.155a.8.8 0 0 1-.199-.2c-.155-.217-.155-.527-.155-1.145c0-.619 0-.928.155-1.146a.8.8 0 0 1 .2-.2c.218-.154.527-.154 1.145-.154c.619 0 .928 0 1.146.155a.8.8 0 0 1 .2.199c.154.218.154.527.154 1.146s0 .928-.155 1.146A.8.8 0 0 1 7.8 8c-.218.155-.527.155-1.146.155M16.2 8c.218.155.527.155 1.146.155s.927 0 1.146-.155a.8.8 0 0 0 .199-.199c.155-.218.155-.528.155-1.146c0-.619 0-.928-.155-1.146a.8.8 0 0 0-.2-.2c-.218-.154-.527-.154-1.145-.154c-.619 0-.928 0-1.146.155a.8.8 0 0 0-.2.199c-.154.218-.154.527-.154 1.146s0 .928.155 1.146A.8.8 0 0 0 16.2 8"></path></svg></span></a><a class="social share-item weibo ui-interactive is-icon-only" href="https://service.weibo.com/share/share.php?url=http%3A%2F%2Fjaniszzz.github.io%2F2026%2F12%2F15%2Fetf-gate-parameter-stability%2F&amp;title=ETF%E9%97%A8%E6%8E%A7%E6%8B%A9%E6%97%B6%EF%BC%9A%E5%8F%82%E6%95%B0%E5%8F%98%E5%8C%96%E4%BB%A5%E5%90%8E%EF%BC%8C%E6%94%B6%E7%9B%8A%E8%BF%98%E7%A8%B3%E5%AE%9A%E5%90%97%EF%BC%9F%20-%20Janiszzz's%20Blog&amp;pics=%2Fimage%2Fetf-gate-parameter-stability%2Frelaxed-20261215%2F01-screen-sharpe.png&amp;summary=%E9%87%8D%E8%B7%91%20511%20%E5%8F%AA%20ETF%20%E7%9A%84%E9%97%A8%E6%8E%A7%E5%AE%9E%E9%AA%8C%EF%BC%9A%E5%90%8C%E5%8F%A3%E5%BE%84%E5%B9%B4%E5%BA%A6%E9%80%89%E6%8B%A9%E7%9A%84%E8%A7%84%E5%88%99%E9%87%87%E7%94%A8%E7%8E%87%E5%8D%87%E8%87%B3%2067.68%25%E3%80%82%E7%94%A8%E5%8D%8A%E5%AF%BC%E4%BD%93%E3%80%81%E7%BA%A2%E5%88%A9%E4%BD%8E%E6%B3%A2%E3%80%81%E9%BB%84%E9%87%91%E5%92%8C%E6%B7%B1%E8%AF%81%E7%BA%A2%E5%88%A9%E9%80%90%E4%B8%AA%E6%8B%86%E8%A7%A3%E6%94%B6%E7%9B%8A%E3%80%81%E4%BB%93%E4%BD%8D%E4%B8%8E%E5%9B%9E%E6%92%A4%E7%9A%84%E5%8F%96%E8%88%8D%E3%80%82" target="_blank" rel="external nofollow noopener noreferrer" aria-label="分享文章: Weibo" title="分享文章: Weibo"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Simple Icons - https://creativecommons.org/publicdomain/zero/1.0/ --><path fill="currentColor" d="M10.098 20.323c-3.977.391-7.414-1.406-7.672-4.02-.259-2.609 2.759-5.047 6.74-5.441 3.979-.394 7.413 1.404 7.671 4.018.259 2.6-2.759 5.049-6.737 5.439l-.002.004zM9.05 17.219c-.384.616-1.208.884-1.829.602-.612-.279-.793-.991-.406-1.593.379-.595 1.176-.861 1.793-.601.622.263.82.972.442 1.592zm1.27-1.627c-.141.237-.449.353-.689.253-.236-.09-.313-.361-.177-.586.138-.227.436-.346.672-.24.239.09.315.36.18.601l.014-.028zm.176-2.719c-1.893-.493-4.033.45-4.857 2.118-.836 1.704-.026 3.591 1.886 4.21 1.983.64 4.318-.341 5.132-2.179.8-1.793-.201-3.642-2.161-4.149zm7.563-1.224c-.346-.105-.57-.18-.405-.615.375-.977.42-1.804 0-2.404-.781-1.112-2.915-1.053-5.364-.03 0 0-.766.331-.571-.271.376-1.217.315-2.224-.27-2.809-1.338-1.337-4.869.045-7.888 3.08C1.309 10.87 0 13.273 0 15.348c0 3.981 5.099 6.395 10.086 6.395 6.536 0 10.888-3.801 10.888-6.82 0-1.822-1.547-2.854-2.915-3.284v.01zm1.908-5.092c-.766-.856-1.908-1.187-2.96-.962-.436.09-.706.511-.616.932.09.42.511.691.932.602.511-.105 1.067.044 1.442.465.376.421.466.977.316 1.473-.136.406.089.856.51.992.405.119.857-.105.992-.512.33-1.021.12-2.178-.646-3.035l.03.045zm2.418-2.195c-1.576-1.757-3.905-2.419-6.054-1.968-.496.104-.812.587-.706 1.081.104.496.586.813 1.082.707 1.532-.331 3.185.15 4.296 1.383 1.112 1.246 1.429 2.943.947 4.416-.165.48.106 1.007.586 1.157.479.165.991-.104 1.157-.586.675-2.088.241-4.478-1.338-6.235l.03.045z"></path></svg></span></a><a class="social share-item x ui-interactive is-icon-only" href="https://x.com/intent/tweet?text=ETF%E9%97%A8%E6%8E%A7%E6%8B%A9%E6%97%B6%EF%BC%9A%E5%8F%82%E6%95%B0%E5%8F%98%E5%8C%96%E4%BB%A5%E5%90%8E%EF%BC%8C%E6%94%B6%E7%9B%8A%E8%BF%98%E7%A8%B3%E5%AE%9A%E5%90%97%EF%BC%9F%20-%20Janiszzz's%20Blog&amp;url=http%3A%2F%2Fjaniszzz.github.io%2F2026%2F12%2F15%2Fetf-gate-parameter-stability%2F" target="_blank" rel="external nofollow noopener noreferrer" aria-label="分享文章: X" title="分享文章: X"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Simple Icons - https://creativecommons.org/publicdomain/zero/1.0/ --><path fill="currentColor" d="M14.234 10.162L22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299l-.929-1.329L3.076 1.56h3.182l5.965 8.532l.929 1.329l7.754 11.09h-3.182z"></path></svg></span></a><a class="social share-item telegram ui-interactive is-icon-only" href="https://t.me/share/url?url=http%3A%2F%2Fjaniszzz.github.io%2F2026%2F12%2F15%2Fetf-gate-parameter-stability%2F&amp;text=ETF%E9%97%A8%E6%8E%A7%E6%8B%A9%E6%97%B6%EF%BC%9A%E5%8F%82%E6%95%B0%E5%8F%98%E5%8C%96%E4%BB%A5%E5%90%8E%EF%BC%8C%E6%94%B6%E7%9B%8A%E8%BF%98%E7%A8%B3%E5%AE%9A%E5%90%97%EF%BC%9F%20-%20Janiszzz's%20Blog" target="_blank" rel="external nofollow noopener noreferrer" aria-label="分享文章: Telegram" title="分享文章: Telegram"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Simple Icons - https://creativecommons.org/publicdomain/zero/1.0/ --><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12a12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.5.5 0 0 1 .171.325c.016.093.036.306.02.472c-.18 1.898-.962 6.502-1.36 8.627c-.168.9-.499 1.201-.82 1.23c-.696.065-1.225-.46-1.9-.902c-1.056-.693-1.653-1.124-2.678-1.8c-1.185-.78-.417-1.21.258-1.91c.177-.184 3.247-2.977 3.307-3.23c.007-.032.014-.15-.056-.212s-.174-.041-.249-.024q-.159.037-5.061 3.345q-.72.495-1.302.48c-.428-.008-1.252-.241-1.865-.44c-.752-.245-1.349-.374-1.297-.789q.04-.324.893-.663q5.247-2.286 6.998-3.014c3.332-1.386 4.025-1.627 4.476-1.635"></path></svg></span></a><a class="social share-item whatsapp ui-interactive is-icon-only" href="https://wa.me/?text=ETF%E9%97%A8%E6%8E%A7%E6%8B%A9%E6%97%B6%EF%BC%9A%E5%8F%82%E6%95%B0%E5%8F%98%E5%8C%96%E4%BB%A5%E5%90%8E%EF%BC%8C%E6%94%B6%E7%9B%8A%E8%BF%98%E7%A8%B3%E5%AE%9A%E5%90%97%EF%BC%9F%20-%20Janiszzz's%20Blog%0Ahttp%3A%2F%2Fjaniszzz.github.io%2F2026%2F12%2F15%2Fetf-gate-parameter-stability%2F" target="_blank" rel="external nofollow noopener noreferrer" aria-label="分享文章: WhatsApp" title="分享文章: WhatsApp"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Simple Icons - https://creativecommons.org/publicdomain/zero/1.0/ --><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967c-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884c2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"></path></svg></span></a><a class="social share-item email ui-interactive is-icon-only" href="mailto:?subject=ETF%E9%97%A8%E6%8E%A7%E6%8B%A9%E6%97%B6%EF%BC%9A%E5%8F%82%E6%95%B0%E5%8F%98%E5%8C%96%E4%BB%A5%E5%90%8E%EF%BC%8C%E6%94%B6%E7%9B%8A%E8%BF%98%E7%A8%B3%E5%AE%9A%E5%90%97%EF%BC%9F%20-%20Janiszzz's%20Blog&amp;body=http%3A%2F%2Fjaniszzz.github.io%2F2026%2F12%2F15%2Fetf-gate-parameter-stability%2F" aria-label="分享文章: Email" title="分享文章: Email"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" fill-rule="evenodd" d="M3.172 5.172C2 6.343 2 8.229 2 12s0 5.657 1.172 6.828C4.343 20 6.229 20 10 20h4c3.771 0 5.657 0 6.828-1.172C22 17.657 22 15.771 22 12s0-5.657-1.172-6.828C19.657 4 17.771 4 14 4h-4C6.229 4 4.343 4 3.172 5.172m15.404 2.348a.75.75 0 0 1-.096 1.056l-2.196 1.83c-.887.739-1.605 1.338-2.24 1.746-.66.424-1.303.693-2.044.693s-1.384-.269-2.045-.693c-.634-.408-1.352-1.007-2.239-1.745L5.52 8.576a.75.75 0 1 1 .96-1.152l2.159 1.799c.933.777 1.58 1.315 2.128 1.667.529.34.888.455 1.233.455s.704-.115 1.233-.455c.547-.352 1.195-.89 2.128-1.667l2.159-1.8a.75.75 0 0 1 1.056.097" clip-rule="evenodd"></path></svg></span></a></div>
+      <div class="share-qrcode" id="share-qrcode" style="opacity:0;height:0"><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://api.qrserver.com/v1/create-qr-code/?size=256x256&amp;data=http%3A%2F%2Fjaniszzz.github.io%2F2026%2F12%2F15%2Fetf-gate-parameter-stability%2F" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;"></div>
+    </div>
+  </div>
+
+<div class="article-footer slide-up">
+    <section id="license">
+      <div class="header"><span>许可协议</span></div>
+      <div class="body"><p>本文采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">署名-非商业性使用-相同方式共享 4.0 国际</a> 许可协议，转载请注明出处。</p>
+</div>
+    </section></div>
+
+<div class="related-wrap slide-up" id="read-next"><section class="body"><div class="item" id="prev"><div class="note"><svg class="icon" viewBox="0 0 1 1" data-icon="default:arrow-left" aria-hidden="true"></svg> 较新文章</div><a href="/2026/12/16/cnn-price-trends-fixed-training/" data-stellar-navigation="">模型不再更新之后：A 股 CNN 价格趋势因子的固定训练实验</a></div><div class="item" id="next"><div class="note">较早文章 <svg class="icon" viewBox="0 0 1 1" data-icon="default:arrow-right" aria-hidden="true"></svg></div><a href="/2026/12/14/market-state-switch/" data-stellar-navigation="">市场换了，策略也该换吗？</a></div></section></div>
+
+
+
+
+
+
+<footer class="page-footer slide-up footnote"><hr><div class="text"><p>本站由 <a href="/">Janiszzz</a> 使用 <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar/tree/2.0.0">Stellar 2.0.0</a> 主题创建。<br>本博客所有文章除特别声明外，均采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 许可协议，转载请注明出处。</p>
+</div></footer>
+</main>
+<aside data-stellar-runtime-region="" id="rightbar-region" class="site-region site-region--rightbar" data-region="rightbar" aria-label="Rightbar"><div class="site-region__surface ui-drawer-surface"><div class="site-region__viewport"><div class="widgets widget-stack widget-stack--rightbar widget-stack--rightbar"><div class="widget-instance widget-instance--ghuser" data-widget-id="rightbar:0:ghuser" data-presentation="rightbar">
+<widget class="widget-wrapper slide-up user-card ghuser"><div class="widget-body data-service ds-ghinfo" data-api="https://api.github.com/users/Janiszzz"><div class="avatar"><img no-lazy="" type="img" id="avatar_url" src="https://avatars.githubusercontent.com/u/23077509?v=4" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;"></div><p class="username" type="text" id="name">&nbsp;</p><p class="bio" type="text" id="bio">&nbsp;</p><div class="buttons"><a class="btn" target="_blank" rel="noopener" href="https://github.com/Janiszzz?tab=followers"><span class="title" type="text" id="followers">0</span><span class="desc">followers</span></a><a class="btn" target="_blank" rel="noopener" href="https://github.com/Janiszzz?tab=following"><span class="title" type="text" id="following">0</span><span class="desc">following</span></a><a class="btn" target="_blank" rel="noopener" href="https://github.com/Janiszzz?tab=repositories"><span class="title" type="text" id="public_repos">0</span><span class="desc">repos</span></a></div></div></widget>
+</div><div class="widget-instance widget-instance--toc" data-widget-id="rightbar:1:toc" data-presentation="rightbar">
+
+
+<widget class="widget-wrapper slide-up toc" id="data-toc" collapse="false">
+  
+    <div class="widget-header dis-select">
+      <span class="name">本文目录</span>
+      <button type="button" class="cap-action ui-interactive card-hover card-hover--spotlight" data-shell-action="toggle-toc" aria-label="Toggle table of contents" aria-pressed="false"><span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6h11m-11 6h11m-11 6h11M4 6h1v4m-1 0h2m0 8H4c0-1 2-2 2-3s-1-1.5-2-1"></path></svg></span></button>
+    </div>
+  
+  <div class="widget-body"><ol class="toc ui-collection-adapter"><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E4%B8%80%E3%80%81%E5%9B%9B%E6%88%90%E8%B4%A6%E6%88%B7%E5%9C%A8%E7%AD%89%E4%BB%93%E6%AF%94%E8%BE%83%E4%B8%AD%E5%A4%9A%E8%B5%9A%E4%B8%94%E6%9B%B4%E7%A8%B3" data-stellar-navigation=""><span class="toc-text">一、四成账户在等仓比较中多赚且更稳</span></a></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E4%BA%8C%E3%80%81%E5%8D%8A%E5%AF%BC%E4%BD%93%E4%B9%B0%E7%82%B9%E5%B7%AE%E4%B8%80%E6%A0%BC%EF%BC%8C%E6%94%B6%E7%9B%8A%E5%B7%AE%E8%BF%91%E5%8D%81%E4%B8%AA%E7%99%BE%E5%88%86%E7%82%B9" data-stellar-navigation=""><span class="toc-text">二、半导体买点差一格，收益差近十个百分点</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E5%8D%81%E4%B8%AA%E5%BC%80%E5%85%B3%E5%90%84%E8%87%AA%E6%8C%91%E9%80%89%E4%B8%80%E7%B1%BB%E8%A1%8C%E6%83%85" data-stellar-navigation=""><span class="toc-text">十个开关各自挑选一类行情</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E4%B8%A4%E6%A0%BC%E5%8F%8D%E5%BC%B9%E7%9A%84%E9%AB%98%E7%82%B9%E5%A4%B9%E5%9C%A8%E7%9B%B8%E9%82%BB%E4%BD%8E%E7%82%B9%E4%B9%8B%E9%97%B4" data-stellar-navigation=""><span class="toc-text">两格反弹的高点夹在相邻低点之间</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E6%B2%AA%E6%B7%B1300%E7%9A%84%E5%89%8D%E9%AB%98%E9%97%A8%E6%A7%9B%E8%BF%9E%E6%88%90%E4%B8%80%E6%AE%B5%E5%B9%B3%E7%BC%93%E9%AB%98%E5%8E%9F" data-stellar-navigation=""><span class="toc-text">沪深300的前高门槛连成一段平缓高原</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E4%BC%A0%E5%AA%92%E8%B5%94%E7%8E%87%E7%9A%84%E7%A8%B3%E5%AE%9A%E5%8C%BA%E5%9F%9F%E5%BB%B6%E4%BC%B8%E5%88%B0%E7%9B%B8%E9%82%BB%E9%97%A8%E6%A7%9B" data-stellar-navigation=""><span class="toc-text">传媒赔率的稳定区域延伸到相邻门槛</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E4%B8%89%E3%80%81%E5%8D%8A%E8%A1%B0%E6%9C%9F%E4%B8%8E%E8%B5%94%E7%8E%87%E6%9B%B4%E5%AE%B9%E6%98%93%E5%BD%A2%E6%88%90%E5%8F%82%E6%95%B0%E9%AB%98%E5%8E%9F" data-stellar-navigation=""><span class="toc-text">三、半衰期与赔率更容易形成参数高原</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E5%8D%8A%E5%AF%BC%E4%BD%93%E7%9A%84%E5%9B%BA%E5%AE%9A%E9%97%A8%E6%A7%9B%E6%8A%8A%E6%94%B6%E7%9B%8A%E9%9B%86%E4%B8%AD%E5%9C%A8%E5%90%8E%E5%8D%8A%E6%AE%B5" data-stellar-navigation=""><span class="toc-text">半导体的固定门槛把收益集中在后半段</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E5%9B%9B%E3%80%81%E5%8F%8C%E5%9D%87%E7%BA%BF%E7%9A%84%E6%94%B9%E5%96%84%E6%9B%B4%E9%9B%86%E4%B8%AD%EF%BC%8C%E7%8B%AC%E7%AB%8B%E6%8B%A9%E6%97%B6%E8%AE%A9%E5%87%BA%E6%9B%B4%E5%A4%9A%E6%94%B6%E7%9B%8A" data-stellar-navigation=""><span class="toc-text">四、双均线的改善更集中，独立择时让出更多收益</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E6%94%BE%E5%BC%80%E8%A1%8C%E6%83%85%E7%AD%9B%E6%9F%A5%E5%90%8E%EF%BC%8C%E8%A7%84%E5%88%99%E9%87%87%E7%94%A8%E7%8E%87%E5%8D%87%E8%87%B367-68" data-stellar-navigation=""><span class="toc-text">放开行情筛查后，规则采用率升至67.68%</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#103%E5%8F%AAETF%E4%B8%AD%EF%BC%8C%E5%8F%8C%E5%9D%87%E7%BA%BF%E6%9C%8942%E7%BB%84%E5%90%8C%E6%97%B6%E6%8F%90%E9%AB%98%E6%94%B6%E7%9B%8A%E5%92%8C%E5%A4%8F%E6%99%AE" data-stellar-navigation=""><span class="toc-text">103只ETF中，双均线有42组同时提高收益和夏普</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E5%8D%8A%E5%AF%BC%E4%BD%93%E9%85%8D%E5%8F%8C%E5%9D%87%E7%BA%BF%EF%BC%8C%E6%94%B6%E7%9B%8A%E4%B8%8E%E5%9B%9E%E6%92%A4%E4%B8%80%E8%B5%B7%E6%94%B9%E5%96%84" data-stellar-navigation=""><span class="toc-text">半导体配双均线，收益与回撤一起改善</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E7%BA%A2%E5%88%A9%E4%BD%8E%E6%B3%A2%E4%BB%85%E7%95%9927%E5%A4%A9%E7%A9%BA%E4%BB%93%EF%BC%8C%E5%B9%B4%E5%8C%96%E5%A2%9E%E5%8A%A04-18%E4%B8%AA%E7%99%BE%E5%88%86%E7%82%B9" data-stellar-navigation=""><span class="toc-text">红利低波仅留27天空仓，年化增加4.18个百分点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E9%BB%84%E9%87%91%E8%AE%A9%E5%87%BA0-12%E4%B8%AA%E7%99%BE%E5%88%86%E7%82%B9%EF%BC%8C%E6%8D%A2%E6%9D%A56-17%E4%B8%AA%E7%99%BE%E5%88%86%E7%82%B9%E5%9B%9E%E6%92%A4%E6%94%B9%E5%96%84" data-stellar-navigation=""><span class="toc-text">黄金让出0.12个百分点，换来6.17个百分点回撤改善</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E6%B7%B1%E8%AF%81%E7%BA%A2%E5%88%A9%E9%99%8D%E4%BA%86%E4%BB%93%E4%BD%8D%EF%BC%8C%E4%B9%9F%E9%94%99%E8%BF%87%E4%BA%86%E6%94%B6%E7%9B%8A" data-stellar-navigation=""><span class="toc-text">深证红利降了仓位，也错过了收益</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E7%94%9F%E7%89%A9%E5%8C%BB%E8%8D%AF%E6%8E%A5%E4%BD%8F%E7%9A%84%E5%8F%8D%E5%BC%B9%E6%9D%A5%E8%87%AA%E4%B8%8B%E9%99%8D%E8%B6%8B%E5%8A%BF%E4%B9%8B%E5%90%8E" data-stellar-navigation=""><span class="toc-text">生物医药接住的反弹来自下降趋势之后</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#47%E7%BB%84%E9%80%9A%E8%BF%87%E7%BB%A9%E6%95%88%E7%AD%9B%E9%80%89%EF%BC%8C%E6%94%B6%E7%9B%8A%E5%8F%96%E8%88%8D%E5%90%84%E6%9C%89%E4%BE%A7%E9%87%8D" data-stellar-navigation=""><span class="toc-text">47组通过绩效筛选，收益取舍各有侧重</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E5%8D%8A%E5%AF%BC%E4%BD%93%E7%9A%84%E9%A2%9D%E5%A4%96%E6%8D%A2%E6%89%8B%E4%BC%9A%E5%90%83%E6%8E%89%E9%83%A8%E5%88%86%E4%BC%98%E5%8A%BF" data-stellar-navigation=""><span class="toc-text">半导体的额外换手会吃掉部分优势</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E4%BA%94%E3%80%81%E6%8C%81%E6%9C%89%E6%9C%9F%E9%99%90%E6%94%B9%E5%8F%98%E6%94%B6%E7%9B%8A%EF%BC%8C%E4%B9%9F%E6%94%B9%E5%8F%98%E5%8F%82%E4%B8%8E%E7%9A%84%E8%A1%8C%E6%83%85" data-stellar-navigation=""><span class="toc-text">五、持有期限改变收益，也改变参与的行情</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E7%94%9F%E7%89%A9%E5%8C%BB%E8%8D%AF%E7%9A%84%E4%B8%80%E5%B9%B4%E7%AA%97%E5%8F%A3%E5%85%B1%E4%BA%AB%E5%90%8C%E4%B8%80%E6%AE%B5%E5%8F%8D%E5%BC%B9" data-stellar-navigation=""><span class="toc-text">生物医药的一年窗口共享同一段反弹</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E6%88%98%E7%95%A5%E6%96%B0%E5%85%B4%E4%B8%A4%E5%B9%B4%E6%9C%9F%E6%94%B6%E7%9B%8A%E9%9B%86%E4%B8%AD%E5%9C%A82024%E5%B9%B4%E5%85%A5%E5%9C%BA%E8%80%85" data-stellar-navigation=""><span class="toc-text">战略新兴两年期收益集中在2024年入场者</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E7%9C%8B%E6%B8%85%E6%8B%A9%E6%97%B6%E7%9A%84%E4%BB%B7%E5%80%BC%EF%BC%8C%E8%A6%81%E6%8A%8A%E4%BB%93%E4%BD%8D%E5%8F%98%E5%8C%96%E8%BF%98%E5%8E%9F%E6%88%90%E4%B9%B0%E5%8D%96" data-stellar-navigation=""><span class="toc-text">看清择时的价值，要把仓位变化还原成买卖</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E5%85%AD%E3%80%81%E4%BF%A1%E5%8F%B7%E3%80%81%E6%88%90%E4%BA%A4%E5%92%8C%E7%BB%9F%E8%AE%A1%E5%90%84%E7%94%A8%E5%AF%B9%E5%BA%94%E7%9A%84%E6%97%B6%E9%97%B4" data-stellar-navigation=""><span class="toc-text">六、信号、成交和统计各用对应的时间</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E6%89%80%E6%9C%89%E7%BC%BA%E5%8F%A3%E9%83%BD%E4%BF%9D%E7%95%99%E4%B8%BA%E6%95%B0%E6%8D%AE%E8%AE%B0%E5%BD%95" data-stellar-navigation=""><span class="toc-text">所有缺口都保留为数据记录</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E5%8D%81%E6%9D%A1%E8%A7%84%E5%88%99%E5%90%84%E8%87%AA%E4%BF%9D%E7%95%99%E5%8E%9F%E7%94%9F%E9%98%88%E5%80%BC" data-stellar-navigation=""><span class="toc-text">十条规则各自保留原生阈值</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E5%8F%82%E6%95%B0%E5%8C%BA%E5%9F%9F%E4%BC%98%E5%85%88%E7%85%A7%E9%A1%BE%E9%82%BB%E8%BF%91%E7%9A%84%E8%BE%83%E5%B7%AE%E6%88%90%E7%BB%A9" data-stellar-navigation=""><span class="toc-text">参数区域优先照顾邻近的较差成绩</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E6%8C%81%E4%BB%93%E6%94%B6%E7%9B%8A%E4%B8%8E%E8%B4%A6%E6%88%B7%E5%A2%9E%E9%87%8F%E5%88%86%E5%88%AB%E8%AE%A1%E7%AE%97t%E5%80%BC" data-stellar-navigation=""><span class="toc-text">持仓收益与账户增量分别计算t值</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E5%9B%BE%E8%A1%A8%E4%B8%8E%E5%A4%8D%E7%AE%97%E8%B5%84%E6%96%99%E4%BD%BF%E7%94%A8%E5%90%8C%E4%B8%80%E7%89%88%E7%BB%93%E6%9E%9C" data-stellar-navigation=""><span class="toc-text">图表与复算资料使用同一版结果</span></a></li></ol></li></ol></div>
+  <div class="widget-footer"><a class="top ui-interactive" onclick="util.scrollTop()"><span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" d="M20.536 3.464C22 4.93 22 7.286 22 12s0 7.071-1.465 8.535C19.072 22 16.714 22 12 22s-7.071 0-8.536-1.465C2 19.072 2 16.714 2 12s0-7.071 1.464-8.536C4.93 2 7.286 2 12 2s7.071 0 8.535 1.464" opacity=".5"></path><path fill="currentColor" d="M9.53 12.03a.75.75 0 0 1-1.06-1.06l3-3a.75.75 0 0 1 1.06 0l3 3a.75.75 0 1 1-1.06 1.06L12 9.56z"></path><path fill="currentColor" d="M9.53 16.03a.75.75 0 0 1-1.06-1.06l3-3a.75.75 0 0 1 1.06 0l3 3a.75.75 0 1 1-1.06 1.06L12 13.56z"></path></svg></span><span>回到顶部</span></a></div>
+</widget>
+
+
+</div></div></div></div></aside>
+</div><button type="button" class="site-scrim" data-shell-action="dismiss-drawer" aria-label="Close navigation" tabindex="-1"></button><div data-stellar-runtime-region="" class="site-dock" role="group" aria-label="Layout panels">
+  <button type="button" class="site-dock__button site-dock__button--rightbar ui-interactive" aria-label="Open rightbar" aria-controls="rightbar-region" aria-expanded="false" data-shell-action="toggle-rightbar-drawer">
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6h11m-11 6h11m-11 6h11M4 6h1v4m-1 0h2m0 8H4c0-1 2-2 2-3s-1-1.5-2-1"></path></svg>
+  </button>
+  <button type="button" class="site-dock__button site-dock__button--leftbar ui-interactive" aria-label="Open leftbar" aria-controls="leftbar-region" aria-expanded="false" data-shell-action="toggle-leftbar-drawer">
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 11c0-3.771 0-5.657 1.172-6.828C4.343 3 6.229 3 10 3h4c3.771 0 5.657 0 6.828 1.172C22 5.343 22 7.229 22 11v2c0 3.771 0 5.657-1.172 6.828C19.657 21 17.771 21 14 21h-4c-3.771 0-5.657 0-6.828-1.172C2 18.657 2 16.771 2 13z"></path><path id="sep" stroke-linecap="round" d="M5.5 10h6m-5 4h4m4.5 7V3"></path></g></svg>
+  </button>
+</div>
+
+<dialog data-stellar-runtime-region="" class="search-dialog" id="site-search-dialog" aria-labelledby="site-search-title">
+  <div class="search-dialog__panel search-wrapper" id="site-search-wrapper" searching="false">
+    <div class="search-dialog__header">
+      <div class="search-form" role="search">
+        <span class="search-button" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Adapted from Google Material Icons by Material Design Authors - https://github.com/material-icons/material-icons/blob/master/LICENSE --><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3M3 13h3M3 18h8M16.83 13.83l3.76 3.76"></path><circle cx="14" cy="11" r="4"></circle></g></svg></span>
+        <input type="search" class="search-input" id="site-search-input" aria-labelledby="site-search-title" placeholder="搜索">
+      </div>
+      <button type="button" class="search-dialog__close" data-shell-action="close-search" aria-label="关闭搜索">×</button>
+    </div>
+    
+      <div class="search-dialog__scope" role="radiogroup" aria-labelledby="site-search-title" hidden="">
+        <label class="search-dialog__scope-option" data-search-scope-option="all">
+          <input class="ui-radio" type="radio" name="site-search-scope" value="all">
+          <span>全站</span>
+        </label>
+        <label class="search-dialog__scope-option" data-search-scope-option="blog" hidden="">
+          <input class="ui-radio" type="radio" name="site-search-scope" value="blog">
+          <span>博客</span>
+        </label>
+        <label class="search-dialog__scope-option" data-search-scope-option="current" hidden="">
+          <input class="ui-radio" type="radio" name="site-search-scope" value="current">
+          <span data-search-scope-current-label=""></span>
+        </label>
+      </div>
+    
+    <h2 class="search-dialog__title" id="site-search-title">站内搜索</h2>
+    <div class="search-result" id="site-search-result"></div>
+    <div class="search-no-result">没有找到内容！</div>
+  </div>
+</dialog>
+</div><div class="site-scripts">
+<script data-stellar-script="core" src="/js/stellar-icons.js?v=39c6ac17e854ffe2"></script>
+
+<script data-stellar-script="defines">
+  window.canonical = window.stellarClientData.canonical;
+  const ctx = window.stellarClientData.ctx;
+  window.canonical.param = {permalink: "http://janiszzz.github.io/2026/12/15/etf-gate-parameter-stability/", checklink: ctx.services.video.js};
+  ctx.date_suffix = {"just":"刚刚","min":"分钟前","hour":"小时前","day":"天前"};
+  if (ctx.search) Object.assign(ctx.search, {"more":"更多","no_more":"没有更多了"});
+  const def = window.stellarClientData.def;
+  window.ctx = ctx;
+  window.def = def;
+</script>
+
+
+<!-- core: 迁移期 DOM/资源兼容工具；Extension 注册与生命周期由 ESM runtime 所有 -->
+<script data-stellar-script="core" src="/js/utils.js?v=2.0.0"></script>
+<script data-stellar-script="core" src="/js/main.js?v=2.0.0" defer=""></script>
+<script data-stellar-script="core" defer="" src="/js/profile.js?v=2.0.0"></script>
+
+
+
+
+
+<script data-stellar-script="core" type="application/json" id="stellar-runtime-config">{"version":1,"root":"/","policy":{"cache":{"enabled":true,"defaultTtl":3600,"ttl":{"giscus":600,"waline":600,"artalk":600,"memos":600,"memos-user":86400,"sites":86400,"friends":86400,"friends_and_posts":86400,"siteinfo":86400},"maxEntries":200},"request":{"retries":2,"timeoutMs":5000,"idleTimeoutMs":3000,"maxCacheEntryBytes":204800},"features":{"codeCopyToastMs":2500},"providers":{"linkPrefetch":"flying_pages","lightbox":"fancybox","diagrams":"mermaid"}},"extensions":[{"id":"pin-slider","module":"/js/runtime/extensions/pin-slider.js","scope":"region","when":{"selector":".pin-slider"},"config":{}},{"id":"page-controls","module":"/js/runtime/extensions/page-controls.js","scope":"region","when":{"always":true},"config":{"highlight":"/js/search/highlight.js","tagtree":"/js/tagtree.js"}},{"id":"partial-navigation","module":"/js/runtime/extensions/partial-navigation.js","scope":"document","when":{"always":true},"config":{}},{"id":"search","module":"/js/runtime/extensions/search.js","scope":"document","when":{"selector":".search-input"},"config":{"provider":"local","options":{"scope":"all","includeContent":true,"cacheTtlSeconds":86400},"assets":{"client":null,"provider":"/js/search/local-search.js","shortcut":"/js/search/shortcut.js"}}},{"id":"hero-parallax","module":"/js/runtime/extensions/hero-parallax.js","scope":"region","when":{"selector":".wiki-hero"},"config":{}},{"id":"hero-effect","module":"/js/runtime/extensions/hero-effect.js","scope":"region","when":{"selector":"canvas[data-hero-effect]"},"config":{}},{"id":"lazy-loading","module":"/js/runtime/extensions/lazy-loading.js","scope":"document","when":{"always":true},"config":{"asset":"https://gcore.jsdelivr.net/npm/vanilla-lazyload@19.1/dist/lazyload.min.js"}},{"id":"deferred-icons","module":"/js/runtime/extensions/deferred-icons.js","scope":"region","when":{"selector":"svg.icon[data-icon]"},"config":{}},{"id":"dropdown","module":"/js/runtime/extensions/dropdown.js","scope":"region","when":{"selector":"details.dropdown"},"config":{}},{"id":"services","module":"/js/runtime/extensions/services.js","scope":"region","when":{"selector":"#artalk_container, #twikoo_container, #waline_container, .data-service, [class*='ds-'], a[cardlink], a[data-md-link][data-siteinfo-api], .site-card [data-siteinfo-api], .voice\u003eaudio, .video\u003evideo, .chat-file"},"config":{"marked":"https://gcore.jsdelivr.net/npm/marked@13.0/lib/marked.umd.min.js"}},{"id":"settings","module":"/js/runtime/extensions/settings.js","scope":"region","when":{"selector":".settings-page"},"config":{}},{"id":"link-prefetch","module":"/js/runtime/extensions/link-prefetch.js","scope":"document","when":{"always":true},"config":{"asset":"https://gcore.jsdelivr.net/npm/flying-pages@2/flying-pages.min.js"}},{"id":"lightbox","module":"/js/runtime/extensions/lightbox.js","scope":"region","when":{"selector":"[data-fancybox]:not(.error), .with-fancybox, .ds-memos, .timenode p\u003eimg"},"config":{"enabled":true,"selector":".timenode p\u003eimg","assets":{"localCss":"/css/plugins/fancybox.css","js":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js","css":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css"}}},{"id":"reveal","module":"/js/runtime/extensions/reveal.js","scope":"region","when":{"selector":".slide-up"},"config":{"enabled":true,"duration":800,"interval":200,"distance":8,"blur":4}},{"id":"code-copy","module":"/js/runtime/extensions/code-copy.js","scope":"region","when":{"selector":".code"},"config":{"assets":{"js":"/js/plugins/copycode.js"},"messages":{"label":"复制","copied":"复制成功","denied":"未获得剪贴板权限","unsupported":"当前浏览器不支持剪贴板或页面不是 HTTPS"}}},{"id":"adaptive-text","module":"/js/runtime/extensions/adaptive-text.js","scope":"region","when":{"selector":"[data-text-adaptive]"},"config":{"assets":{"colorJs":"/js/color.js","js":"/js/plugins/adaptive-text.js"}}},{"id":"swiper","module":"/js/runtime/extensions/swiper.js","scope":"region","when":{"selector":"#swiper-api"},"config":{"assets":{"localCss":"/css/plugins/swiper.css","js":"https://unpkg.com/swiper@10.3/swiper-bundle.min.js","css":"https://unpkg.com/swiper@10.3/swiper-bundle.min.css"}}}]}</script>
+<script data-stellar-script="core" type="module" src="/js/runtime/index.js?v=2.0.0&amp;runtime=1"></script>
+
+
+<!-- inject -->
+
+
+<script data-stellar-script="core" defer="" src="/js/navigation-init.js?v=2.0.0"></script>
+</div>
+
+<script type="application/json" id="stellar-navigation-config">{"collection":"[\"post\",\"post\"]","url":"http://janiszzz.github.io/2026/12/15/etf-gate-parameter-stability/","signature":"ff080c96b791de9042896ecb8fa694481a95d0e7639d5b4ab250d4dbb3d09a59"}</script></body></html>

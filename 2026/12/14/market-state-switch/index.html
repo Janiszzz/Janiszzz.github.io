@@ -1,0 +1,873 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="dark"><head>
+  
+  <meta charset="utf-8">
+  <meta name="hexo-theme" content="https://github.com/xaoxuu/hexo-theme-stellar/tree/2.0.0" theme-name="Stellar" theme-version="2.0.0">
+  
+  
+  <meta name="generator" content="Hexo 8.1.2">
+  <meta http-equiv="x-dns-prefetch-control" content="on">
+  
+  <meta name="renderer" content="webkit">
+  <meta name="force-rendering" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+  <meta name="HandheldFriendly" content="True">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000">
+  <meta name="theme-color" content="#f9fafb">
+  <title data-stellar-page-meta="">市场换了，策略也该换吗？ - Janiszzz's Blog</title>
+  <script data-stellar-script="core">
+    (function () {
+      var key = 'stellar:v2:leftbar-state';
+      var fallback = "expanded";
+      try {
+        var value = localStorage.getItem(key);
+        document.documentElement.dataset.leftbarState = value === 'collapsed' || value === 'expanded' ? value : fallback;
+      } catch (error) {
+        document.documentElement.dataset.leftbarState = fallback;
+      }
+    })();
+  </script>
+
+  <meta name="description" content="分别用沪深 300、中证 500 和中证 1000 判断市场状态，逐年看十项特征与收益分布，再用过去三年选择中证全指的动量或反转、国证成长或国证价值。" data-stellar-page-meta="">
+<meta property="og:type" content="article" data-stellar-page-meta="">
+<meta property="og:title" content="市场换了，策略也该换吗？" data-stellar-page-meta="">
+<meta property="og:url" content="http://janiszzz.github.io/2026/12/14/market-state-switch/" data-stellar-page-meta="">
+<meta property="og:site_name" content="Janiszzz's Blog" data-stellar-page-meta="">
+<meta property="og:description" content="分别用沪深 300、中证 500 和中证 1000 判断市场状态，逐年看十项特征与收益分布，再用过去三年选择中证全指的动量或反转、国证成长或国证价值。" data-stellar-page-meta="">
+<meta property="og:locale" content="zh_CN" data-stellar-page-meta="">
+<meta property="og:image" content="http://janiszzz.github.io/image/market-state-switch/wins.png" data-stellar-page-meta="">
+<meta property="article:author" content="Janiszzz" data-stellar-page-meta="">
+<meta property="article:published_time" content="2026-12-14T13:39:00.000Z" data-stellar-page-meta="">
+<meta property="article:modified_time" content="2026-12-14T13:39:00.000Z" data-stellar-page-meta="">
+<meta property="article:tag" content="动量与反转" data-stellar-page-meta="">
+<meta property="article:tag" content="市场状态" data-stellar-page-meta="">
+<meta property="article:tag" content="择时策略" data-stellar-page-meta="">
+<meta property="article:tag" content="滚动回测" data-stellar-page-meta="">
+<meta property="article:tag" content="风格轮动" data-stellar-page-meta="">
+<meta name="twitter:card" content="summary_large_image" data-stellar-page-meta="">
+<meta name="twitter:image" content="http://janiszzz.github.io/image/market-state-switch/wins.png" data-stellar-page-meta=""><meta name="twitter:title" content="市场换了，策略也该换吗？" data-stellar-page-meta="">
+  
+  
+  <meta name="keywords" content="市场状态,择时策略,风格轮动,动量与反转,滚动回测" data-stellar-page-meta="">
+
+  <!-- feed -->
+  
+
+  <link rel="preload" href="/css/main.css?v=2.0.0" as="style">
+  <link rel="stylesheet" href="/css/main.css?v=2.0.0">
+  <style>:root{--text-loading:"正在加载";--text-loading-error:"加载失败，请稍后重试。"}</style>
+
+
+  
+
+  
+
+  <script type="application/ld+json" data-stellar-page-meta="">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Janiszzz","sameAs":[],"image":"https://avatars.githubusercontent.com/u/23077509?v=4"},"dateCreated":"2026-12-14T21:39:00+08:00","dateModified":"2026-12-14T21:39:00+08:00","datePublished":"2026-12-14T21:39:00+08:00","description":"沪深 300 胜率在第 4 档时，中证全指反转策略日均赚 4.81 个基点。只看刚从第 3 档升上来的 59 天，它却日均亏了 10.32 个基点。历史成绩单该怎么用？","headline":"市场换了，策略也该换吗？","mainEntityOfPage":{"@type":"WebPage","@id":"http://janiszzz.github.io/2026/12/14/market-state-switch/"},"publisher":{"@type":"Organization","name":"Janiszzz","sameAs":[],"image":"https://avatars.githubusercontent.com/u/23077509?v=4","logo":{"@type":"ImageObject","url":"https://avatars.githubusercontent.com/u/23077509?v=4"}},"url":"http://janiszzz.github.io/2026/12/14/market-state-switch/","image":["/image/market-state-switch/wins.png"],"keywords":"市场状态, 择时策略, 风格轮动, 动量与反转, 滚动回测","thumbnailUrl":"/image/market-state-switch/wins.png"}</script>
+  
+
+  <link rel="stylesheet" href="/css/stellar-icons.css?v=7c185ad1a9a79674">
+  <link rel="preload" as="script" href="/js/stellar-icons.js?v=39c6ac17e854ffe2">
+  
+  
+</head>
+<body data-page-type="content" data-page-layout="post" data-article-style="tech"><div data-stellar-runtime-region="" id="site-cover" class="site-cover"></div><div class="site-shell" id="start" data-regions="leftbar rightbar"><div class="site-workspace">
+<aside data-stellar-runtime-region="" id="leftbar-region" class="site-region site-region--leftbar" data-region="leftbar" aria-label="Leftbar"><div class="site-region__surface ui-surface"><div class="site-region__decoration" aria-hidden="true"></div><div class="site-region__viewport"><header class="site-region__header site-region__zone site-region__zone--top">
+    <div class="widget-instance widget-instance--brand" data-widget-id="leftbar:fixed:brand" data-presentation="leftbar" data-leftbar-rail="">
+<header class="brand-header brand-header--regular brand-header--site"><div class="brand-wrap"><a class="brand-image brand-image--avatar" href="/"><img no-lazy="" src="https://avatars.githubusercontent.com/u/23077509?v=4" alt="" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;"></a><a class="brand-title" href="/"><div class="brand-name">Janiszzz's Blog</div><div class="brand-tagline cap">2026Ver. | 用产出对抗孤独。</div></a></div><div class="brand-search">
+
+<div class="ui-collection" data-layout="list" data-variant="nav" data-density="auto">
+  
+    
+<button class="ui-collection__item ui-interactive card-hover card-hover--spotlight search-trigger has-hover-surface" type="button" title="搜索" aria-label="搜索" data-shell-action="open-search" data-search-instance="leftbar-brand-search" data-search-domain="blog" data-search-domain-label="博客" data-search-domain-blog="true">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Adapted from Google Material Icons by Material Design Authors - https://github.com/material-icons/material-icons/blob/master/LICENSE --><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3M3 13h3M3 18h8M16.83 13.83l3.76 3.76"></path><circle cx="14" cy="11" r="4"></circle></g></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">搜索</span>
+      
+      
+    </span>
+  
+  <kbd class="search-shortcut" aria-hidden="true">⌘K</kbd>
+
+  
+</button>
+
+  
+</div>
+
+
+</div></header>
+</div>
+  </header>
+  <div class="site-region__body site-region__zone site-region__zone--body">
+    <div class="widget-instance widget-instance--menu" data-widget-id="leftbar:fixed:menu" data-presentation="leftbar" data-leftbar-rail="">
+
+
+<nav class="menu dis-select">
+<div class="ui-collection" data-layout="grid" data-variant="icon" data-density="auto" style="--ui-columns:4">
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-active is-themed" href="/" title="博客" aria-current="page" style="--item-theme:#4db6ac;" aria-label="博客">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M5.87868 2.87868C5 3.75736 5 5.17157 5 8V16C5 18.8284 5 20.2426 5.87868 21.1213C6.75736 22 8.17157 22 11 22H13C15.8284 22 17.2426 22 18.1213 21.1213C19 20.2426 19 18.8284 19 16V8C19 5.17157 19 3.75736 18.1213 2.87868C17.2426 2 15.8284 2 13 2H11C8.17157 2 6.75736 2 5.87868 2.87868ZM8.25 17C8.25 16.5858 8.58579 16.25 9 16.25H12C12.4142 16.25 12.75 16.5858 12.75 17C12.75 17.4142 12.4142 17.75 12 17.75H9C8.58579 17.75 8.25 17.4142 8.25 17ZM9 12.25C8.58579 12.25 8.25 12.5858 8.25 13C8.25 13.4142 8.58579 13.75 9 13.75H15C15.4142 13.75 15.75 13.4142 15.75 13C15.75 12.5858 15.4142 12.25 15 12.25H9ZM8.25 9C8.25 8.58579 8.58579 8.25 9 8.25H15C15.4142 8.25 15.75 8.58579 15.75 9C15.75 9.41421 15.4142 9.75 15 9.75H9C8.58579 9.75 8.25 9.41421 8.25 9Z" clip-rule="evenodd"></path><path d="M5.23525 4.05811C5 4.94139 5 6.17689 5 7.99985V15.9999C5 17.8229 5 19.0584 5.23527 19.9417L5 19.9238C4.02491 19.8279 3.36857 19.6111 2.87868 19.1212C2 18.2425 2 16.8283 2 13.9999V9.99991C2 7.17148 2 5.75726 2.87868 4.87859C3.36857 4.3887 4.02491 4.17194 5 4.07602L5.23525 4.05811Z" opacity=".5"></path><path d="M18.7646 19.9417C18.9999 19.0584 18.9999 17.8229 18.9999 15.9999V7.99985C18.9999 6.17689 18.9999 4.94139 18.7647 4.05811L18.9999 4.07602C19.975 4.17194 20.6314 4.3887 21.1212 4.87859C21.9999 5.75726 21.9999 7.17148 21.9999 9.99991V13.9999C21.9999 16.8283 21.9999 18.2425 21.1212 19.1212C20.6314 19.6111 19.975 19.8279 18.9999 19.9238L18.7646 19.9417Z" opacity=".5"></path></g></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">博客</span>
+      
+      
+    </span>
+  
+  
+  <span class="ui-collection__indicator"></span>
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-themed" href="/wiki/betalens/" title="教程" style="--item-theme:#7e57c2;" aria-label="教程">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="currentColor"><path d="M12 20.0283V18H8L8 20.0283C8 20.3054 8 20.444 8.09485 20.5C8.18971 20.556 8.31943 20.494 8.57888 20.3701L9.82112 19.7766C9.9089 19.7347 9.95279 19.7138 10 19.7138C10.0472 19.7138 10.0911 19.7347 10.1789 19.7767L11.4211 20.3701C11.6806 20.494 11.8103 20.556 11.9051 20.5C12 20.444 12 20.3054 12 20.0283Z" opacity=".5"></path><path d="M8 18H7.42598C6.34236 18 5.96352 18.0057 5.67321 18.0681C5.15982 18.1785 4.71351 18.4151 4.38811 18.7347C4.27837 18.8425 4.22351 18.8964 4.09696 19.2397C3.97041 19.5831 3.99045 19.7288 4.03053 20.02C4.03761 20.0714 4.04522 20.1216 4.05343 20.1706C4.16271 20.8228 4.36259 21.1682 4.66916 21.4142C4.97573 21.6602 5.40616 21.8206 6.21896 21.9083C7.05566 21.9986 8.1646 22 9.75461 22H14.1854C15.7754 22 16.8844 21.9986 17.7211 21.9083C18.5339 21.8206 18.9643 21.6602 19.2709 21.4142C19.5774 21.1682 19.7773 20.8228 19.8866 20.1706C19.9784 19.6228 19.9965 18.9296 20 18H12V20.0283C12 20.3054 12 20.444 11.9051 20.5C11.8103 20.556 11.6806 20.494 11.4211 20.3701L10.1789 19.7767C10.0911 19.7347 10.0472 19.7138 10 19.7138C9.95279 19.7138 9.9089 19.7347 9.82112 19.7766L8.57888 20.3701C8.31943 20.494 8.18971 20.556 8.09485 20.5C8 20.444 8 20.3054 8 20.0283V18Z"></path><path d="M4.72718 2.73332C5.03258 2.42535 5.46135 2.22456 6.27103 2.11478C7.10452 2.00177 8.2092 2 9.7931 2H14.2069C15.7908 2 16.8955 2.00177 17.729 2.11478C18.5387 2.22456 18.9674 2.42535 19.2728 2.73332C19.5782 3.0413 19.7773 3.47368 19.8862 4.2902C19.9982 5.13073 20 6.24474 20 7.84202L20 18H7.42598C6.34236 18 5.96352 18.0057 5.67321 18.0681C5.15982 18.1785 4.71351 18.4151 4.38811 18.7347C4.27837 18.8425 4.22351 18.8964 4.09696 19.2397C4.02435 19.4367 4 19.5687 4 19.7003V7.84202C4 6.24474 4.00176 5.13073 4.11382 4.2902C4.22268 3.47368 4.42179 3.0413 4.72718 2.73332Z" opacity=".5"></path><path d="M7.25 7C7.25 6.58579 7.58579 6.25 8 6.25H16C16.4142 6.25 16.75 6.58579 16.75 7C16.75 7.41421 16.4142 7.75 16 7.75H8C7.58579 7.75 7.25 7.41421 7.25 7Z"></path><path d="M8 9.75C7.58579 9.75 7.25 10.0858 7.25 10.5C7.25 10.9142 7.58579 11.25 8 11.25H13C13.4142 11.25 13.75 10.9142 13.75 10.5C13.75 10.0858 13.4142 9.75 13 9.75H8Z"></path></g></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">教程</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-themed" href="/about/" title="关于" style="--item-theme:#81c784;" aria-label="关于">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="currentColor"><path d="M20 12C20 16.4183 16.4183 20 12 20C7.58172 20 4 16.4183 4 12C4 7.58172 7.58172 4 12 4C16.4183 4 20 7.58172 20 12Z" opacity=".5"></path><path d="M17.7124 5.45331C18.7593 5.25995 19.7184 5.19444 20.5094 5.30066C21.2797 5.40411 22.0451 5.69443 22.4649 6.36546C22.9112 7.07875 22.7767 7.90702 22.4527 8.62306C22.1234 9.35067 21.5345 10.1218 20.7806 10.8912C19.2652 12.4379 16.9446 14.1173 14.1835 15.5883C11.4214 17.0599 8.68924 18.0721 6.49015 18.5079C5.39463 18.7249 4.39197 18.807 3.56745 18.709C2.76731 18.614 1.96779 18.3262 1.53503 17.6345C1.06423 16.882 1.23859 16.0043 1.60462 15.2551C1.97963 14.4875 2.63744 13.6693 3.47686 12.8522L4 12.4165C4 12.6349 4.08336 13.1257 4.16811 13.5624C4.21263 13.7918 4.25753 14.0062 4.29093 14.1584C3.6391 14.8237 3.19304 15.421 2.95236 15.9136C2.67513 16.481 2.74418 16.7391 2.80665 16.8389C2.87948 16.9553 3.1117 17.1443 3.74441 17.2195C4.35275 17.2918 5.18406 17.2375 6.1986 17.0365C8.21962 16.636 10.8118 15.685 13.4782 14.2644C16.1457 12.8433 18.3298 11.2493 19.7092 9.84143C20.4027 9.13359 20.8587 8.50726 21.0861 8.00467C21.3187 7.4905 21.2526 7.25586 21.1933 7.16105C21.1231 7.04882 20.9042 6.86715 20.3097 6.78731C19.7683 6.7146 19.0378 6.74602 18.1466 6.89948L16.8697 5.65597C17.2085 5.55454 17.5278 5.48526 17.7124 5.45331Z"></path></g></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">关于</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-themed" href="/album/" title="相册" style="--item-theme:#ef9a9a;" aria-label="相册">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="currentColor"><path d="M13.6288 20.4718L13.0867 21.3877C12.6035 22.204 11.3965 22.204 10.9133 21.3877L10.3712 20.4718C9.95073 19.7614 9.74049 19.4063 9.40279 19.2098C9.06509 19.0134 8.63992 19.0061 7.78958 18.9915C6.53422 18.9698 5.74689 18.8929 5.08658 18.6194C3.86144 18.1119 2.88807 17.1386 2.3806 15.9134C2 14.9946 2 13.8297 2 11.5V10.5C2 7.22657 2 5.58985 2.7368 4.38751C3.14908 3.71473 3.71473 3.14908 4.38751 2.7368C5.58985 2 7.22657 2 10.5 2H13.5C16.7734 2 18.4101 2 19.6125 2.7368C20.2853 3.14908 20.8509 3.71473 21.2632 4.38751C22 5.58985 22 7.22657 22 10.5V11.5C22 13.8297 22 14.9946 21.6194 15.9134C21.1119 17.1386 20.1386 18.1119 18.9134 18.6194C18.2531 18.8929 17.4658 18.9698 16.2104 18.9915C15.36 19.0061 14.9349 19.0134 14.5972 19.2098C14.2595 19.4062 14.0492 19.7614 13.6288 20.4718Z" opacity=".5"></path><path d="M10.9901 14.3082C9.6633 13.3304 7.5 11.4674 7.5 9.71476C7.5 7.03759 9.97507 6.03807 12 8.10615C14.0249 6.03807 16.5 7.03759 16.5 9.71475C16.5 11.4674 14.3367 13.3304 13.0099 14.3082C12.5558 14.643 12.3287 14.8103 12 14.8103C11.6713 14.8103 11.4442 14.643 10.9901 14.3082Z"></path></g></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">相册</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+</div>
+
+</nav>
+
+</div>
+    <div class="widgets widget-stack widget-stack--leftbar widget-stack--body"><div class="widget-instance widget-instance--recent" data-widget-id="leftbar:1:recent" data-presentation="leftbar">
+
+<widget class="widget-wrapper slide-up recent-widget">
+  
+    <div class="widget-header dis-select">
+      <span class="name">最近更新</span>
+      
+    </div>
+  
+  <div class="widget-body"><div class="ui-collection" data-layout="list" data-variant="nav" data-density="compact">
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/12/16/cnn-price-trends-fixed-training/" title="模型不再更新之后：A 股 CNN 价格趋势因子的固定训练实验" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">模</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">模型不再更新之后：A 股 CNN 价格趋势因子的固定训练实验</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/12/15/etf-gate-parameter-stability/" title="ETF门控择时：参数变化以后，收益还稳定吗？" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">E</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">ETF门控择时：参数变化以后，收益还稳定吗？</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/12/12/betalens-cnn-trend/" title="看错涨跌，为什么还能选股？A 股 CNN 价格趋势因子复现" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">看</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">看错涨跌，为什么还能选股？A 股 CNN 价格趋势因子复现</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/12/09/market-state-sharpe-rules/" title="从门控到仓位切换：赔率怎样改变双均线与动量？" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">从</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">从门控到仓位切换：赔率怎样改变双均线与动量？</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/12/14/market-state-switch/" title="市场换了，策略也该换吗？" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">市</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">市场换了，策略也该换吗？</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/12/09/analyst-attention-and-earnings/" title="分析师预测的两重信息：盈利修正与机构关注" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">分</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">分析师预测的两重信息：盈利修正与机构关注</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/12/09/informed-trading-and-manipulation/" title="订单流中的信息、流动性与收益预测：市场微观结构与实证资产定价文献综述" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">订</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">订单流中的信息、流动性与收益预测：市场微观结构与实证资产定价文献综述</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/10/26/market-tail-risk-review/" title="市场尾部风险综述：从极端损失的度量到风险溢价与组合管理" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">市</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">市场尾部风险综述：从极端损失的度量到风险溢价与组合管理</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/10/11/%E6%96%87%E7%8C%AE%E7%BB%BC%E8%BF%B0-%E6%8B%A9%E6%97%B6%E7%AD%96%E7%95%A5%E6%95%88%E6%9E%9C%E8%AF%84%E4%BB%B7%E4%BD%93%E7%B3%BB/" title="从高 Sharpe 到可信择时：量化金融择时策略的效果评价体系" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">从</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">从高 Sharpe 到可信择时：量化金融择时策略的效果评价体系</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/2026/08/30/Alpha12%E5%8F%82%E6%95%B0%E6%8C%96%E6%8E%98%E5%88%86%E6%9E%90-%E9%87%8F%E4%BB%B7%E8%83%8C%E7%A6%BB%E5%9B%A0%E5%AD%90%E7%9A%84%E5%8F%82%E6%95%B0%E6%95%8F%E6%84%9F%E6%80%A7%E7%A0%94%E7%A9%B6/" title="Alpha12参数挖掘分析：量价背离因子的参数敏感性研究" data-stellar-navigation="">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">A</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">Alpha12参数挖掘分析：量价背离因子的参数敏感性研究</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+</div></div>
+  
+</widget>
+
+
+</div></div>
+  </div>
+  <footer class="site-region__footer">
+    
+    <div class="site-region__system ui-collection" data-layout="inline" data-variant="nav" data-density="compact">
+      <div class="site-region__settings"><div class="widget-instance widget-instance--settings" data-widget-id="leftbar:fixed:settings" data-presentation="leftbar" data-leftbar-rail="">
+<a class="settings-widget ui-collection__item ui-interactive card-hover card-hover--spotlight" href="/settings/" data-profile-provider="" data-profile-identity-enabled="false" data-profile-fallback-avatar="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/avatar/round/3442075.svg" data-settings-placement="leftbar" data-settings-label="设置" aria-label="设置" title="设置">
+  <span class="settings-widget__avatar" aria-hidden="true">
+    <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M12.4277 2C11.3139 2 10.2995 2.6007 8.27081 3.80211L7.58466 4.20846C5.55594 5.40987 4.54158 6.01057 3.98466 7C3.42773 7.98943 3.42773 9.19084 3.42773 11.5937V12.4063C3.42773 14.8092 3.42773 16.0106 3.98466 17C4.54158 17.9894 5.55594 18.5901 7.58466 19.7915L8.27081 20.1979C10.2995 21.3993 11.3139 22 12.4277 22C13.5416 22 14.5559 21.3993 16.5847 20.1979L17.2708 19.7915C19.2995 18.5901 20.3139 17.9894 20.8708 17C21.4277 16.0106 21.4277 14.8092 21.4277 12.4063V11.5937C21.4277 9.19084 21.4277 7.98943 20.8708 7C20.3139 6.01057 19.2995 5.40987 17.2708 4.20846L16.5847 3.80211C14.5559 2.6007 13.5416 2 12.4277 2Z" clip-rule="evenodd" opacity=".5"></path><path d="M12.4277 8.25C10.3567 8.25 8.67773 9.92893 8.67773 12C8.67773 14.0711 10.3567 15.75 12.4277 15.75C14.4988 15.75 16.1777 14.0711 16.1777 12C16.1777 9.92893 14.4988 8.25 12.4277 8.25Z"></path></g></svg></span>
+  </span>
+  <span class="settings-widget__name ui-collection__title">设置</span>
+</a>
+</div></div>
+      <button type="button" class="leftbar-state-toggle ui-collection__item ui-interactive card-hover card-hover--spotlight is-icon-only" aria-label="Collapse leftbar" aria-expanded="true" data-shell-action="toggle-leftbar"><span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M3.172 4.172C2 5.343 2 7.229 2 11v2c0 3.771 0 5.657 1.172 6.828S6.229 21 10 21h5V3h-5C6.229 3 4.343 3 3.172 4.172" clip-rule="evenodd" opacity=".5"></path><path fill="currentColor" d="M5.5 9.25a.75.75 0 0 0 0 1.5h6a.75.75 0 0 0 0-1.5zm1 4a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 0-1.5zM22 13v-2c0-3.771 0-5.657-1.172-6.828c-.974-.975-3.192-1.139-5.828-1.166v17.988c2.636-.027 4.854-.191 5.828-1.166C22 18.657 22 16.771 22 13"></path></svg></span></button>
+    </div>
+  </footer></div></div></aside>
+<main data-stellar-runtime-region="" class="site-main" id="main">
+
+
+<div class="article-banner-wrap slide-up"><div class="article banner top" style="--bg-url:url('/image/market-state-switch/wins.png')"><img class="lazy bg" data-src="/image/market-state-switch/wins.png" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1660" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[81.1416,7.9239,87.6105,1]}" data-stellar-image-source="/image/market-state-switch/wins.png">
+  <div class="content" data-text-adaptive="split">
+    <div class="banner-mask banner-mask-top" aria-hidden="true"></div><div class="banner-mask banner-mask-bottom" aria-hidden="true"></div>
+    <div class="top bread-nav footnote"><div class="top-row"><div class="left" id="breadcrumb"><a class="cap breadcrumb" href="/">主页</a>
+<span class="sep"></span><a class="cap breadcrumb" href="/">文章</a><span class="sep"></span><a class="cap breadcrumb-link" href="/categories/%E9%87%8F%E5%8C%96%E7%A0%94%E7%A9%B6/">量化研究</a>
+</div></div><div class="meta-row">
+<div class="flex-row" id="post-meta"><span class="text created">发布于：<time datetime="2026-12-14T13:39:00.000Z">2026年12月14日</time></span><span class="sep updated"></span><span class="text updated">更新于：<time datetime="2026-12-14T13:39:00.000Z">2026年12月14日</time></span></div>
+</div></div>
+    
+    <div class="bottom only-title">
+      
+      <div class="text-area">
+        <h1 class="text title"><span>市场换了，策略也该换吗？</span></h1>
+        
+      </div>
+    </div>
+    
+  </div>
+  </div></div>
+<article class="md-text content slide-up"><h2 id="一、过去涨得更勤，下一天未必更赚钱"><a href="#一、过去涨得更勤，下一天未必更赚钱" class="headerlink" title="一、过去涨得更勤，下一天未必更赚钱" data-stellar-navigation=""></a>一、过去涨得更勤，下一天未必更赚钱</h2><p>过去 60 个交易日里，上涨的日子占多少？我把沪深 300 的这个比例叫作胜率，按它在自己历史中的位置分成五档，再看每一档里买入中证全指，持有到下一次开盘能赚多少。</p>
+<p>结果排在前面的是第 3 档。451 个交易日，平均每次赚 13.59 个基点。再往上一档，买入中证全指平均亏 3.01 个基点。要是只在中证全指最近五天下跌时才买，同样这批日子，平均又能赚 4.81 个基点。</p>
+<p><strong>从第 3 档走到第 4 档，值不值得把钱从一直持有的账户转给逢跌买入的账户？</strong> 我先把这两档里的每一笔收益翻出来看了看。</p>
+<!--more-->
+
+
+<link id="gate-tables" rel="stylesheet" href="/css/market-state-sharpe-rules.css">
+
+
+<h3 id="中等胜率的高收益被两笔急涨抬高"><a href="#中等胜率的高收益被两笔急涨抬高" class="headerlink" title="中等胜率的高收益被两笔急涨抬高" data-stellar-navigation=""></a>中等胜率的高收益被两笔急涨抬高</h3><p>2024 年 9 月 27 日收盘，沪深 300 在过去 60 个交易日里涨了 28 天，胜率 46.67%。在此之前的 756 个交易日里，胜率的四条分位线分别是 40%、43.33%、48.33% 和 51.67%。46.67% 落在中间，所以下一个交易日，9 月 30 日开盘，我们给市场记上第 3 档。</p>
+<p>假如这时买入中证全指，一直拿到下一个开盘，也就是国庆假期后的 10 月 8 日，收益是 17.43%。它就落在下面热图第 3 行最右边那一格。这里的「一天」指相邻两次开盘之间，碰上长假也算一笔。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/freq.png" alt="沪深 300 胜率五档与中证全指九个收益区间的联合分布，附胜率轨迹和滚动分位线" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1660" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[204.3383,17.18,86.6816,1]}" data-stellar-image-source="/image/market-state-switch/freq.png"></p>
+<p><em>2017 年 1 月 3 日至 2026 年 12 月 7 日。黑线是前一收盘的读数，彩线是当时的分界。蓝色深浅表示该收益区间占本行的比例。左侧标出的数值是期末分界，历史上的每一天按当时的分界入档。</em></p>
+<p>这一格里有 21 笔涨幅超过 2% 的收益，占第 3 档的 4.66%。它们平均涨 3.68%，样本方差为 11.76 平方百分点，最小约 2.0003%，最大 17.43%。往左看到这一行的另一端，跌幅至少 2% 的有 19 笔，平均跌 3.05%。</p>
+<p>两端各二十笔左右，单看次数，差别不大。那笔 17.43% 却足以把平均数往上抬一截。再算上前一个开盘区间的 7.23%，这两笔都在第 3 档。暂时拿掉它们，<strong>日均收益从 13.59 bp 降到 8.16 bp</strong>。这个例子也是我把分布图和均值放在一起的原因。1 bp 等于 0.01 个百分点。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/wins-pdf.png" alt="沪深 300 胜率轨迹与中证全指买入持有的收益柱状图、概率密度曲线" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1920" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[65.762,7.1061,92.0522,1]}" data-stellar-image-source="/image/market-state-switch/wins-pdf.png"></p>
+<p><em>柱高是各区间的实际占比。右侧为非零收益的概率密度（PDF），先看 −4% 到 +4% 的部分。尾部的观测也参与估计，交互图可以展开两端。</em></p>
+<h3 id="反转在胜率第四档赚钱，刚升入时却亏损"><a href="#反转在胜率第四档赚钱，刚升入时却亏损" class="headerlink" title="反转在胜率第四档赚钱，刚升入时却亏损" data-stellar-navigation=""></a>反转在胜率第四档赚钱，刚升入时却亏损</h3><p>我设了六个模拟账户，前四个只交易中证全指。一个一直持有，一个在 20 日均线高于 60 日均线时持有，一个在收盘价高于 60 天前时持有，最后一个在收盘价低于 5 天前时持有。后三种做法分别叫双均线、动量、反转，条件不满足就拿现金。另外两个账户分别一直持有国证成长、国证价值。</p>
+<p>每天收盘看信号，下一交易日开盘照做。空仓日收益记零。这样，读同一行时，六个账户经历的行情完全一样。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/wins.png" alt="沪深 300 胜率与中证全指四种持仓方式、国证成长和国证价值的日均收益及中间八成区间" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1660" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[81.1416,7.9239,87.6105,1]}" data-stellar-image-source="/image/market-state-switch/wins.png"></p>
+<p><em>大字是该档所有交易日的平均收益，小字是第 10 至第 90 百分位。青色表示盈利，橙色表示亏损。</em></p>
+<p>第 3 档六个账户都赚钱，直接持有中证全指的 13.59 bp 已经超过动量的 9.58 bp 和反转的 4.99 bp。在这 451 天里，动量有 188 天拿着现金，反转有 255 天拿着现金。</p>
+<p>到第 4 档，动量平均亏 8.75 bp，反转平均赚 4.81 bp。看下面的灰柱就知道两者参与得有多不一样。509 天里，动量有 390 天持仓，反转只持有了 219 天。反转的收益分布更窄。它的中间八成收益落在 −0.65% 到 1.01%，动量的范围是 −1.31% 到 1.12%。</p>
+<details class="tag-plugin colorful folding"><summary><p>对照动量、反转各自的收益分布和六个账户的方差</p>
+</summary><div class="body"><p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/momentum.png" alt="沪深 300 胜率分档与中证全指 60 日动量账户的收益分布" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1920" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[71.0848,7.1469,93.3253,1]}" data-stellar-image-source="/image/market-state-switch/momentum.png"></p> <p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/reversal.png" alt="沪深 300 胜率分档与中证全指 5 日反转账户的收益分布" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1920" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[72.7057,6.8853,93.1545,1]}" data-stellar-image-source="/image/market-state-switch/reversal.png"></p> <p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/var.png" alt="沪深 300 胜率五档对应六个账户的样本方差与中间八成收益区间" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1660" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[201.9993,14.849,87.1433,1]}" data-stellar-image-source="/image/market-state-switch/var.png"></p> <p>第 4 档反转的样本方差是 0.756 平方百分点，动量是 1.230。方差计入了所有空仓日。右边的密度线只用非零收益，每条曲线单独归一，能看出真正有盈亏时分布有多宽。零收益的概率留在灰柱上。</p> </div></details>
+
+<p>我又把 509 天筛了一遍，只留下前一天还在第 3 档、当天刚升进第 4 档的日子。这样的交易日只有 59 个。持有中证全指日均亏 32.82 bp，反转日均亏 10.32 bp。换过去能少亏，但前面看到的 4.81 bp 盈利也消失了。<strong>「在第 4 档」和「刚从第 3 档升上来」，说的是两批不同的交易日。</strong></p>
+<h3 id="每个状态的平均收益都能追溯到具体交易日"><a href="#每个状态的平均收益都能追溯到具体交易日" class="headerlink" title="每个状态的平均收益都能追溯到具体交易日" data-stellar-navigation=""></a>每个状态的平均收益都能追溯到具体交易日</h3><p>下面的图默认显示「沪深 300 的胜率」和「买入持有中证全指」。点第 3 行最右边一格，就能查到前面那 21 笔收益。把「热图横纵轴」换成「状态档 × 六个账户」，点任一格，下方会切到这个账户的柱图和密度曲线。想固定账户比较十个特征，选第三种视图。</p>
+
+<div id="state-map" style="scroll-margin-top:86px"><iframe title="逐年查询市场状态和策略收益分布" loading="lazy" style="display:block;width:100%;height:1090px;aspect-ratio:auto;border:0;border-radius:8px" srcdoc="<!doctype html><html lang='zh-CN'><meta charset='utf-8'><body><script src='/linkdocs/market-state-switch/heatmap.js'></script></body></html>"></iframe></div>
+
+
+<details class="tag-plugin colorful folding"><summary><p>十项特征、分档和收益区间怎么算？</p>
+</summary><div class="body"><p><a href="/2026/12/09/market-state-sharpe-rules/" data-md-link="" data-stellar-navigation=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>上一篇</a>把指标写成了买卖条件。这里保留每天的原始读数。沪深 300、中证 500 和中证 1000 都用自己的收盘价独立计算。</p> <div class="md-table-scroll"><table> <thead> <tr> <th>特征</th> <th>窗口</th> <th>计算方法与含义</th> </tr> </thead> <tbody><tr> <td>胜率</td> <td>60 日</td> <td>上涨日数除以 60。只记录上涨频率，暂不设买卖条件</td> </tr> <tr> <td>赔率</td> <td>60 日</td> <td>上涨日平均涨幅除以下跌日平均跌幅绝对值。涨跌两边各需至少 5 天</td> </tr> <tr> <td>上涨集中度</td> <td>60 日</td> <td>最大三笔正日对数收益之和占全部正日对数收益的比例。至少要有 5 个上涨日</td> </tr> <tr> <td>信息离散度</td> <td>60 日</td> <td>区间累计收益的符号乘以「下跌日占比减上涨日占比」。值为正时，多数涨跌日的方向与累计涨跌相反</td> </tr> <tr> <td>前高距离</td> <td>前 120 日</td> <td>观察日前的最高收盘价除以当日收盘价再减 1。当天突破旧高，距离为负</td> </tr> <tr> <td>趋势幅度</td> <td>60 日</td> <td>用时间拟合对数收盘价，把拟合线首尾两点还原成价格，计算涨跌幅</td> </tr> <tr> <td>趋势拟合度</td> <td>60 日</td> <td>同一条拟合线的决定系数。下跌很顺畅时，拟合度也可以很高</td> </tr> <tr> <td>波动率</td> <td>60 日</td> <td>日简单收益的样本标准差乘以 252 的平方根，涨跌都计入</td> </tr> <tr> <td>均衡空间</td> <td>252 日</td> <td>对数收盘价拟合一阶自回归，用模型均衡价除以现价再减 1。正值表示估计的均衡价更高</td> </tr> <tr> <td>半衰期</td> <td>252 日</td> <td>同一模型下，对数价格与均衡值的偏离预计缩小一半所需的交易日数</td> </tr> </tbody></table></div> <p>每个读数都和此前 756 个交易日比较，观察日自己不进窗口，至少要有 252 个有效读数。以 P20、P40、P60、P80 为界分五档，等于分界时归低档。胜率有很多并列值，五档的天数也会相差很大。均衡空间和半衰期只在自回归系数介于 0 和 1 之间时估计，均衡价还需通过数值检查。读数无效时，该项不入样也不投票。</p> <p>收益在零点两侧分别以 0.5%、1%、2% 为界，零单列。非零区间左开右闭，紧挨零的两段都不含零。每格记录样本数、算术均值、样本方差、最小值、P10、P90 和最大值。没有观测留空，只有一笔不算方差。密度曲线用高斯核估计，带宽为 0.20 个百分点，非零观测不足 10 笔不画线。</p> </div></details>
+
+<h3 id="小盘低胜率时，全市场随后仍可能上涨"><a href="#小盘低胜率时，全市场随后仍可能上涨" class="headerlink" title="小盘低胜率时，全市场随后仍可能上涨" data-stellar-navigation=""></a>小盘低胜率时，全市场随后仍可能上涨</h3><p>先让每个指数自己出题，自己答。用沪深 300 的胜率给沪深 300 的收益分组，日均收益最高的是第 3 档，11.04 bp。中证 500 的高点在第 2 档，16.26 bp。中证 1000 又移到了第 4 档，5.61 bp。</p>
+<details class="tag-plugin colorful folding"><summary><p>沪深 300、中证 500、中证 1000 各自的胜率与持有收益，逐一看热图和 PDF</p>
+</summary><div class="body"><p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/selfheat-0.png" alt="沪深 300 胜率与自身持有收益分布热图" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1660" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[204.1192,17.1168,86.8599,1]}" data-stellar-image-source="/image/market-state-switch/selfheat-0.png"></p> <p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/self-0.png" alt="沪深 300 胜率与自身持有收益柱图及概率密度" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1920" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[64.7529,7.1164,92.0516,1]}" data-stellar-image-source="/image/market-state-switch/self-0.png"></p> <p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/selfheat-1.png" alt="中证 500 胜率与自身持有收益分布热图" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1660" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[204.5541,17.1594,86.4877,1]}" data-stellar-image-source="/image/market-state-switch/selfheat-1.png"></p> <p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/self-1.png" alt="中证 500 胜率与自身持有收益柱图及概率密度" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1920" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[67.2534,6.6094,91.1211,1]}" data-stellar-image-source="/image/market-state-switch/self-1.png"></p> <p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/selfheat-2.png" alt="中证 1000 胜率与自身持有收益分布热图" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1660" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[204.2275,17.1936,86.348,1]}" data-stellar-image-source="/image/market-state-switch/selfheat-2.png"></p> <p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/self-2.png" alt="中证 1000 胜率与自身持有收益柱图及概率密度" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1920" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[67.7663,6.6802,91.0589,1]}" data-stellar-image-source="/image/market-state-switch/self-2.png"></p> </div></details>
+
+<p>换个问法。手里一直拿着中证全指，只换用来判断市场的指数，会怎样？沪深 300 胜率处在最低档时，中证全指日均亏 6.67 bp。用中证 500 判断，亏 5.33 bp。用中证 1000 判断，反倒赚 2.97 bp。这三个「最低档」分别有 683、809、598 天，挑出来的日期不同。小盘股最近跌得勤，不能据此断定市场其他部分也在跌。</p>
+<p>还有两张图值得单看。中证 500 的赔率在第 4 档时，买入持有中证 500 日均亏 11.09 bp，升到第 5 档却赚 4.49 bp。中证 1000 离前高最远时，持有它日均赚 8.81 bp，次远一档却亏 5.97 bp。把相邻两档合起来叫作「赔率偏高」或「距离前高较远」，就把方向相反的结果混在了一起。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/mid.png" alt="中证 500 的 60 日赔率轨迹与中证 500 买入持有收益分布" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1920" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[60.7451,7.355,91.4574,1]}" data-stellar-image-source="/image/market-state-switch/mid.png"></p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/small.png" alt="中证 1000 距前高的幅度与中证 1000 买入持有收益分布" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1920" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[63.9689,7.0753,91.2855,1]}" data-stellar-image-source="/image/market-state-switch/small.png"></p>
+<h3 id="高离散度时，动量和反转都输给一直持有"><a href="#高离散度时，动量和反转都输给一直持有" class="headerlink" title="高离散度时，动量和反转都输给一直持有" data-stellar-navigation=""></a>高离散度时，动量和反转都输给一直持有</h3><p>把观察对象固定回沪深 300。下面每张图的六列账户都相同，方便把单个特征从头到尾读完。</p>
+<p><strong>赔率</strong>。上涨日的平均涨幅相对下跌日越大，动量就越好吗？第 5 档动量日均赚 3.92 bp，反转亏 2.49 bp。到第 3 档，动量亏 8.40 bp，反转却赚 1.08 bp。只凭赔率走到两端，很难给两套策略下同一道离场令。</p>
+<details class="tag-plugin colorful folding"><summary><p>查看赔率的轨迹和分档收益</p>
+</summary><div class="body"><p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/state-1.png" alt="沪深 300 赔率和六个账户的收益热图" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1660" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[79.1033,8.2821,89.5138,1]}" data-stellar-image-source="/image/market-state-switch/state-1.png"></p> </div></details>
+
+<p><strong>上涨集中度</strong>。涨幅最集中时，直接持有全指日均赚 4.36 bp，双均线却亏 2.06 bp。只靠少数几天拉起来的行情，慢一些的信号可能赶不上。</p>
+<details class="tag-plugin colorful folding"><summary><p>查看上涨集中度的轨迹和分档收益</p>
+</summary><div class="body"><p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/state-2.png" alt="沪深 300 上涨集中度和六个账户的收益热图" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1660" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[74.9373,8.2024,88.6301,1]}" data-stellar-image-source="/image/market-state-switch/state-2.png"></p> </div></details>
+
+<p><strong>信息离散度</strong>。涨跌天数和累计涨跌方向最不一致的第 5 档，全指日均赚 18.47 bp，动量赚 7.56 bp，反转赚 8.64 bp。两套策略都赚钱，也都没赶上持有。</p>
+<details class="tag-plugin colorful folding"><summary><p>查看信息离散度的轨迹和分档收益</p>
+</summary><div class="body"><p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/state-3.png" alt="沪深 300 信息离散度和六个账户的收益热图" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1660" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[88.2105,6.763,86.2886,1]}" data-stellar-image-source="/image/market-state-switch/state-3.png"></p> </div></details>
+
+<p><strong>前高距离</strong>。沪深 300 离前高最远的 295 天里，持有它日均赚 3.09 bp，中证全指却亏 3.07 bp。两者离开各自高点的时间和幅度不同。</p>
+<details class="tag-plugin colorful folding"><summary><p>查看前高距离的轨迹和分档收益</p>
+</summary><div class="body"><p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/state-4.png" alt="沪深 300 前高距离和六个账户的收益热图" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1660" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[85.7484,8.2656,89.8284,1]}" data-stellar-image-source="/image/market-state-switch/state-4.png"></p> </div></details>
+
+<p><strong>趋势幅度</strong>。趋势向上最强时，国证成长日均涨 5.05 bp，价值跌 1.95 bp。最低档里价值涨 6.01 bp，成长只涨 1.14 bp。</p>
+<details class="tag-plugin colorful folding"><summary><p>查看趋势幅度的轨迹和分档收益</p>
+</summary><div class="body"><p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/state-5.png" alt="沪深 300 趋势幅度和六个账户的收益热图" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1660" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[82.462,8.6464,89.962,1]}" data-stellar-image-source="/image/market-state-switch/state-5.png"></p> </div></details>
+
+<p><strong>趋势拟合度</strong>。走势最贴近直线的第 5 档，动量日均赚 4.92 bp，反转亏 2.74 bp。指数一路下跌时，拟合度同样可以很高，所以还要对照趋势方向。</p>
+<details class="tag-plugin colorful folding"><summary><p>查看拟合度的轨迹和分档收益</p>
+</summary><div class="body"><p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/state-6.png" alt="沪深 300 拟合度和六个账户的收益热图" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1660" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[85.2388,7.487,87.3659,1]}" data-stellar-image-source="/image/market-state-switch/state-6.png"></p> </div></details>
+
+<p><strong>波动率</strong>。第 4 档国证成长日均涨 11.22 bp，价值涨 5.10 bp。升到第 5 档，两者日均收益都接近零。成长的日收益标准差却有 2.03%，高于价值的 1.43%。</p>
+<details class="tag-plugin colorful folding"><summary><p>查看波动率的轨迹和分档收益</p>
+</summary><div class="body"><p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/state-7.png" alt="沪深 300 波动率和六个账户的收益热图" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1660" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[73.7491,8.483,89.2597,1]}" data-stellar-image-source="/image/market-state-switch/state-7.png"></p> <p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/growth.png" alt="沪深 300 波动率与国证成长持有收益密度" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1920" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[61.5307,7.8089,92.4548,1]}" data-stellar-image-source="/image/market-state-switch/growth.png"></p> <p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/value.png" alt="沪深 300 波动率与国证价值持有收益密度" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1920" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[62.4589,7.8201,92.4865,1]}" data-stellar-image-source="/image/market-state-switch/value.png"></p> </div></details>
+
+<p><strong>均衡空间</strong>。模型估出的均衡价相对现价越高，常让人觉得越便宜。偏偏在最高档，持有沪深 300 日均亏了 5.33 bp。均衡价是模型估计值，价格未必会往那儿走。</p>
+<details class="tag-plugin colorful folding"><summary><p>查看均衡空间的轨迹和分档收益</p>
+</summary><div class="body"><p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/state-8.png" alt="沪深 300 均衡空间和六个账户的收益热图" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1660" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[84.0128,8.7761,89.2821,1]}" data-stellar-image-source="/image/market-state-switch/state-8.png"></p> </div></details>
+
+<p><strong>半衰期</strong>。预计回归最快的第 1 档，反转日均亏 3.41 bp。第 2 档赚 11.09 bp，但持有全指赚了 24.62 bp。只看反转挣了多少钱，很容易把市场本身的涨幅当成择时本事。</p>
+<details class="tag-plugin colorful folding"><summary><p>查看半衰期的轨迹和分档收益</p>
+</summary><div class="body"><p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/state-9.png" alt="沪深 300 半衰期和六个账户的收益热图" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1660" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[70.6607,7.812,87.6756,1]}" data-stellar-image-source="/image/market-state-switch/state-9.png"></p> </div></details>
+
+<h2 id="二、高胜率后的收益，在牛熊年份正负相反"><a href="#二、高胜率后的收益，在牛熊年份正负相反" class="headerlink" title="二、高胜率后的收益，在牛熊年份正负相反" data-stellar-navigation=""></a>二、高胜率后的收益，在牛熊年份正负相反</h2><p>按年份拆开，我才发现第 3 档的 451 天里，2018 年只贡献了 4 天，2020 年贡献了 91 天。把全年数据混在一起，2020 年在这个均值里说话的分量，是 2018 年的二十多倍。</p>
+<p>为方便复盘，我按中证全指从上年末收盘到当年末收盘的涨跌幅，把涨幅达到 20% 的 2019、2020、2025 年归为牛市年，把跌幅达到 20% 的 2018、2022 年归为熊市年。其余完整年份另列。2026 年只到 12 月 7 日，暂不归类。这种划法会把年中的急跌和反弹归到同一年，适合看年份之间的差异，不能用来确定牛熊转折日。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/years.png" alt="各年沪深 300 胜率档位占比、交易日数与中证全指日均持有收益" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1360" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[55.659,6.7521,80.6836,1]}" data-stellar-image-source="/image/market-state-switch/years.png"></p>
+<p><em>沿一行看，深色集中在哪几档，就知道这一年市场常处在哪种状态。沿一列看，小字是同一状态下各年的收益。</em></p>
+<p><strong>牛市年和熊市年有两处差别。</strong> 一处是各档出现的频率。三个牛市年共 730 天，沪深 300 胜率最低档只占 9.9%。两个熊市年共 485 天，最低档占了 64.5%。另一处是到了同一档，后面的行情也不同。最高档在牛市年共 169 天，持有中证全指日均赚 13.77 bp。在熊市年共 56 天，日均亏 25.11 bp。</p>
+<h3 id="2018-年高胜率时，动量大多仍在空仓"><a href="#2018-年高胜率时，动量大多仍在空仓" class="headerlink" title="2018 年高胜率时，动量大多仍在空仓" data-stellar-navigation=""></a>2018 年高胜率时，动量大多仍在空仓</h3><p>2018 年 7 月 6 日，美国开始对首批约 340 亿美元的中国进口商品<a target="_blank" rel="noopener" href="https://ustr.gov/about-us/policy-offices/press-office/press-releases/2018/june/ustr-issues-tariffs-chinese-products" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>加征关税</a>。这一年中证全指跌了 29.94%。沪深 300 胜率有 162 天落在第 1 档。反转在这 162 天里买了 102 天，动量只买了 1 天。读到动量的日均亏损只有 1.68 bp，得记住，几乎整段时间它都在场外。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/wins-2018.png" alt="2018 年沪深 300 胜率时间线及六个账户的分档收益热图" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1660" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[38.261,13.8825,87.2309,1]}" data-stellar-image-source="/image/market-state-switch/wins-2018.png"></p>
+<p>2020 年 3 月 15 日，疫情冲击之下，<a target="_blank" rel="noopener" href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20200315a.htm" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>美联储把联邦基金利率目标区间降至 0 至 0.25%</a>。中证全指全年上涨 24.92%。沪深 300 胜率一次也没落到最低档，最高档则有 64 天。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/wins-2020.png" alt="2020 年沪深 300 胜率时间线及六个账户的分档收益热图" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1660" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[71.1402,8.8327,87.5887,1]}" data-stellar-image-source="/image/market-state-switch/wins-2020.png"></p>
+<p>把两张图最下面一行对起来。2018 年的 47 个高胜率日，中证全指动量只买了 9 天，摊到 47 天日均亏 8.75 bp。2020 年的 64 个高胜率日，动量每天都满仓，日均赚 21.35 bp。沪深 300 最近常涨和中证全指已经涨过 60 天前的价格，有时一起发生，有时各走各的。</p>
+<details class="tag-plugin colorful folding"><summary><p>同一个动量账户在两年的持仓痕迹与收益分布</p>
+</summary><div class="body"><p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/mom-2018.png" alt="2018 年沪深 300 胜率分档与中证全指动量收益，最高档仅九笔非零观测" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1920" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[67.4954,6.884,94.2943,1]}" data-stellar-image-source="/image/market-state-switch/mom-2018.png"></p> <p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/mom-2020.png" alt="2020 年沪深 300 胜率分档与中证全指动量收益，最高档六十四天均持仓" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1920" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[59.355,9.5846,93.9601,1]}" data-stellar-image-source="/image/market-state-switch/mom-2020.png"></p> <p><em>2018 年第 5 档只有 9 笔非零收益，所以只画柱子。2020 年第 1 档完全没有观测，整行留空。</em></p> </div></details>
+
+<h3 id="2022-年换到价值股，只能少亏、不能避跌"><a href="#2022-年换到价值股，只能少亏、不能避跌" class="headerlink" title="2022 年换到价值股，只能少亏、不能避跌" data-stellar-navigation=""></a>2022 年换到价值股，只能少亏、不能避跌</h3><p>2020 年沪深 300 的趋势幅度有 94 天在第 5 档。这些日子，国证成长日均涨 10.44 bp，国证价值日均跌 10.05 bp。同期持有中证全指，日均还微亏 0.83 bp。大盘股的趋势很强，这两个风格里只有成长赚到了钱。</p>
+<p>到了 2022 年 12 月 14 日，<a target="_blank" rel="noopener" href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20221214a.htm" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>美联储把利率目标区间上调至 4.25% 至 4.50%</a>。这一年，中证全指跌了 20.32%，沪深 300 的趋势幅度有 131 天在最低档。动量这 131 天全部空仓，反转日均亏 9.19 bp。成长和价值都下跌，日均各亏 11.42 和 9.56 bp。选价值能少亏一些，依然得承受股票下跌的风险。</p>
+<details class="tag-plugin colorful folding"><summary><p>对照两年的趋势幅度，以及 2022 年胜率各档的分布</p>
+</summary><div class="body"><p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/trend-2020.png" alt="2020 年沪深 300 趋势幅度与六账户收益" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1660" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[99.0079,8.0359,87.3535,1]}" data-stellar-image-source="/image/market-state-switch/trend-2020.png"></p> <p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/trend-2022.png" alt="2022 年沪深 300 趋势幅度与六账户收益" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1660" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[30.2355,19.6749,88.3161,1]}" data-stellar-image-source="/image/market-state-switch/trend-2022.png"></p> <p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/wins-2022.png" alt="2022 年沪深 300 胜率与六账户收益" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1660" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[27.6321,22.3788,88.7919,1]}" data-stellar-image-source="/image/market-state-switch/wins-2022.png"></p> </div></details>
+
+<h3 id="2024-年两笔急涨都发生在中等胜率时"><a href="#2024-年两笔急涨都发生在中等胜率时" class="headerlink" title="2024 年两笔急涨都发生在中等胜率时" data-stellar-navigation=""></a>2024 年两笔急涨都发生在中等胜率时</h3><p>9 月 23 日至 9 月 30 日收盘，中证全指从 3,736.57 点涨到 4,706.77 点。沪深 300 的 60 日胜率却挪得很慢。即使当天大涨，只要窗口另一头恰好也移出去一个上涨日，胜率就原地不动。9 月 27 日、9 月 30 日开盘能看到的读数分别是 45% 和 46.67%，都在第 3 档。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/wins-2024.png" alt="2024 年沪深 300 胜率轨迹和策略热图，两笔大涨均在第 3 档" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1660" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[65.4596,8.8405,87.7156,1]}" data-stellar-image-source="/image/market-state-switch/wins-2024.png"></p>
+<p>2024 年第 3 档的 53 天，中证全指日均涨 52.93 bp，到了第 5 档的 56 天却日均跌 20.45 bp。再往后一年，最高档占了全年 42%，中证全指在这 102 天里日均涨 14.14 bp。要是拿 2024 年的成绩单给 2025 年定一条「高胜率就空仓」的规矩，恰好躲开了很大一段上涨。</p>
+<details class="tag-plugin colorful folding"><summary><p>查看 2025 年的胜率轨迹与六个账户的收益</p>
+</summary><div class="body"><p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/wins-2025.png" alt="2025 年沪深 300 胜率与持有和择时账户收益分布" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1660" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[102.9492,9.2652,91.4338,1]}" data-stellar-image-source="/image/market-state-switch/wins-2025.png"></p> </div></details>
+
+<p>以上事件只用来标明当时的市场背景。按全年涨跌划分牛熊，本身就用到了这些日收益，正负差异有一部分来自分组方法。更何况，所谓 169 个牛市高胜率日，大都集中在两年里。真到每天开盘，手上只有过去的行情。</p>
+<h2 id="三、按过去三年切换策略，六组结果都输给各买一半"><a href="#三、按过去三年切换策略，六组结果都输给各买一半" class="headerlink" title="三、按过去三年切换策略，六组结果都输给各买一半" data-stellar-navigation=""></a>三、按过去三年切换策略，六组结果都输给各买一半</h2><p>回到 2024 年 9 月 30 日早晨。我们知道沪深 300 的胜率在第 3 档，还不知道下一次开盘能涨 17.43%。此时能用来选策略的，只有年初已经做好的那张表。</p>
+<p>我查了 2021 年 1 月 4 日开盘至 2023 年 12 月 29 日开盘的记录。沪深 300 胜率在第 3 档一共有 80 天，中证全指动量日均赚 5.59 bp，反转赚 3.68 bp。所以，这天胜率投动量一票。赔率、上涨集中度和均衡空间也投动量，另外六项都投反转。反转要求中证全指低于五天前的收盘价，当时不满足。票数是 4 比 6，账户空仓。</p>
+<p>把同一套计算换到中证 500 上，动量以 7 比 3 胜出，账户满仓。用中证 1000 判断，仍是 4 比 6，空仓。<strong>同一笔行情，三套账户依次赚了 0、17.43% 和 0。</strong> 如果资金平分给动量和反转，这一笔赚 8.72%。</p>
+<h3 id="每天按状态换策略，依据仍是前三年收益"><a href="#每天按状态换策略，依据仍是前三年收益" class="headerlink" title="每天按状态换策略，依据仍是前三年收益" data-stellar-navigation=""></a>每天按状态换策略，依据仍是前三年收益</h3><p>每个状态指数单独做两张表，一张为中证全指选动量或反转，另一张选国证成长或国证价值。每张表十行五列。每格把两套策略各自的日均收益放在一起，较高的那套得票。少于 30 天、读数缺失或两者打平时，这一项弃票。</p>
+<p>每年只用前三个自然年已经结束的开盘区间填表。比如 2024 年的表，最后一笔从 2023 年 12 月 28 日开盘算到次日开盘。再下一笔得等到 2024 年开盘才知道结果，训练时删掉。表里的选择一年不变，每项特征落在哪一档仍然每天重算。</p>
+<p>十项合计，票多的一边拿到全部资金，平票各配 50%。择时账户执行获选策略的买卖信号，风格账户始终持有股票。我还留了两种简单的做法作对照。一种每天开盘都把钱平分给两套策略，另一种只看前三年总体日均收益，年初选一次，全年跟着这一套走。</p>
+<h3 id="仓位都约五成，动态切换的回撤多了-11-个百分点"><a href="#仓位都约五成，动态切换的回撤多了-11-个百分点" class="headerlink" title="仓位都约五成，动态切换的回撤多了 11 个百分点" data-stellar-navigation=""></a>仓位都约五成，动态切换的回撤多了 11 个百分点</h3><p><em>2017 年 1 月 3 日至 2026 年 12 月 7 日，共 2,410 个交易日。交易标的为中证全指。净值从 1 起算，年换手单位为倍，不扣费。</em></p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>中证全指择时</th>
+<th>期末净值</th>
+<th>年化收益</th>
+<th>年化波动</th>
+<th>最大回撤</th>
+<th>夏普</th>
+<th>卡玛</th>
+<th>年换手</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>持有中证全指</td>
+<td>1.023</td>
+<td>0.24%</td>
+<td>20.01%</td>
+<td>39.33%</td>
+<td>0.112</td>
+<td>0.006</td>
+<td>0.10</td>
+</tr>
+<tr>
+<td>双均线</td>
+<td>0.795</td>
+<td>−2.37%</td>
+<td>14.01%</td>
+<td>35.35%</td>
+<td>−0.100</td>
+<td>−0.067</td>
+<td>5.02</td>
+</tr>
+<tr>
+<td>动量</td>
+<td>0.887</td>
+<td>−1.25%</td>
+<td>13.81%</td>
+<td>33.62%</td>
+<td>−0.022</td>
+<td>−0.037</td>
+<td>18.19</td>
+</tr>
+<tr>
+<td>反转</td>
+<td>1.185</td>
+<td>1.79%</td>
+<td>15.29%</td>
+<td>28.61%</td>
+<td>0.193</td>
+<td>0.062</td>
+<td>51.76</td>
+</tr>
+<tr>
+<td>每日各配一半</td>
+<td>1.060</td>
+<td>0.61%</td>
+<td>12.22%</td>
+<td>19.77%</td>
+<td>0.112</td>
+<td>0.031</td>
+<td>32.17</td>
+</tr>
+<tr>
+<td>每年只选一次</td>
+<td>1.041</td>
+<td>0.42%</td>
+<td>14.56%</td>
+<td>28.61%</td>
+<td>0.102</td>
+<td>0.015</td>
+<td>44.13</td>
+</tr>
+<tr>
+<td>沪深 300 判断</td>
+<td>0.838</td>
+<td>−1.83%</td>
+<td>14.60%</td>
+<td>31.17%</td>
+<td>−0.053</td>
+<td>−0.059</td>
+<td>52.84</td>
+</tr>
+<tr>
+<td>中证 500 判断</td>
+<td>0.949</td>
+<td>−0.55%</td>
+<td>15.43%</td>
+<td>34.12%</td>
+<td>0.042</td>
+<td>−0.016</td>
+<td>54.14</td>
+</tr>
+<tr>
+<td>中证 1000 判断</td>
+<td>0.983</td>
+<td>−0.18%</td>
+<td>14.76%</td>
+<td>32.16%</td>
+<td>0.062</td>
+<td>−0.006</td>
+<td>53.53</td>
+</tr>
+</tbody></table></div>
+<p>三种切换方式里，按中证 1000 判断，期末净值最高，也只有 0.983。每日平分资金是 1.060。换成沪深 300 判断，平均仓位是 49.23%，与平分资金的 48.07% 相近，最大回撤却从 19.77% 加深到 31.17%。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/nav-0-0.png" alt="沪深 300 判断状态时，中证全指动量与反转切换、固定策略和持有净值及实际指数仓位" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1300" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[41.2442,7.608,89.6431,1]}" data-stellar-image-source="/image/market-state-switch/nav-0-0.png"></p>
+<p><em>底色与第一行色带对应，表示资金交给哪套策略。第二行是开盘后的中证全指仓位。选了反转，可能满仓，也可能一股都不买。</em></p>
+<p>看 2022 年那一整段橙色。年初的 50 格中，39 格支持反转，10 格支持动量，1 格弃票。全年 242 天，投票结果天天是反转。其中有 134 天买入中证全指。那年反转亏了 20.23%，动量亏了 10.45%，平分亏了 15.21%。十项指标有不少都在描述同一段涨跌，票多也可能只是同一段行情被算了好几次。</p>
+<details class="tag-plugin colorful folding"><summary><p>看中证 500 和中证 1000 各自指导的择时净值与仓位</p>
+</summary><div class="body"><p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/nav-1-0.png" alt="中证 500 判断状态时，中证全指动量与反转切换的净值、选择与仓位" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1300" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[38.7314,8.5487,89.5935,1]}" data-stellar-image-source="/image/market-state-switch/nav-1-0.png"></p> <p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/nav-2-0.png" alt="中证 1000 判断状态时，中证全指动量与反转切换的净值、选择与仓位" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1300" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[39.4749,8.9401,89.5279,1]}" data-stellar-image-source="/image/market-state-switch/nav-2-0.png"></p> </div></details>
+
+<h3 id="风格轮动赢了一半年份，期末仍输给各买一半"><a href="#风格轮动赢了一半年份，期末仍输给各买一半" class="headerlink" title="风格轮动赢了一半年份，期末仍输给各买一半" data-stellar-navigation=""></a>风格轮动赢了一半年份，期末仍输给各买一半</h3><p><em>2017 年 1 月 3 日至 2026 年 12 月 7 日。国证成长和国证价值合计满仓，年换手单位为倍，不扣费。</em></p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>国证风格配置</th>
+<th>期末净值</th>
+<th>年化收益</th>
+<th>年化波动</th>
+<th>最大回撤</th>
+<th>夏普</th>
+<th>卡玛</th>
+<th>年换手</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>国证成长</td>
+<td>1.030</td>
+<td>0.31%</td>
+<td>22.96%</td>
+<td>56.98%</td>
+<td>0.128</td>
+<td>0.005</td>
+<td>0.10</td>
+</tr>
+<tr>
+<td>国证价值</td>
+<td>1.293</td>
+<td>2.72%</td>
+<td>16.64%</td>
+<td>30.25%</td>
+<td>0.245</td>
+<td>0.090</td>
+<td>0.10</td>
+</tr>
+<tr>
+<td>每日各配一半</td>
+<td>1.196</td>
+<td>1.89%</td>
+<td>18.22%</td>
+<td>41.02%</td>
+<td>0.194</td>
+<td>0.046</td>
+<td>1.08</td>
+</tr>
+<tr>
+<td>每年只选一次</td>
+<td>0.966</td>
+<td>−0.36%</td>
+<td>18.31%</td>
+<td>49.50%</td>
+<td>0.072</td>
+<td>−0.007</td>
+<td>0.52</td>
+</tr>
+<tr>
+<td>沪深 300 判断</td>
+<td>1.092</td>
+<td>0.93%</td>
+<td>19.07%</td>
+<td>48.53%</td>
+<td>0.144</td>
+<td>0.019</td>
+<td>38.43</td>
+</tr>
+<tr>
+<td>中证 500 判断</td>
+<td>0.932</td>
+<td>−0.74%</td>
+<td>19.39%</td>
+<td>48.47%</td>
+<td>0.059</td>
+<td>−0.015</td>
+<td>31.83</td>
+</tr>
+<tr>
+<td>中证 1000 判断</td>
+<td>0.867</td>
+<td>−1.48%</td>
+<td>19.39%</td>
+<td>52.49%</td>
+<td>0.020</td>
+<td>−0.028</td>
+<td>38.85</td>
+</tr>
+</tbody></table></div>
+<p>2020 年，国证成长涨了 48.57%，国证价值涨了 4.87%。按沪深 300 判断状态，243 天里有 182 天全仓价值，只有 25 天全仓成长，余下 36 天平分。账户全年赚了 4.63%，每天各买一半却赚了 25.18%。</p>
+<p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/nav-0-1.png" alt="沪深 300 判断状态时，国证成长和国证价值切换的净值、策略选择与成长权重" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1300" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[60.6142,4.279,89.753,1]}" data-stellar-image-source="/image/market-state-switch/nav-0-1.png"></p>
+<p><em>下方第二条色带标出成长权重，剩余资金都在价值上。成长权重为零时，账户仍然满仓。</em></p>
+<p>等到 2022 年，按中证 500 或中证 1000 判断，全年 242 天又都选了成长。成长跌了 27.47%，价值跌了 13.99%。过去三年表现突出的那一边，在下一年未必还能保护账户。</p>
+<details class="tag-plugin colorful folding"><summary><p>看中证 500 和中证 1000 各自指导的风格轮动</p>
+</summary><div class="body"><p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/nav-1-1.png" alt="中证 500 判断状态时，国证成长与国证价值的切换净值和成长权重" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1300" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[87.0845,3.5186,89.7902,1]}" data-stellar-image-source="/image/market-state-switch/nav-1-1.png"></p> <p><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="/image/market-state-switch/nav-2-1.png" alt="中证 1000 判断状态时，国证成长与国证价值的切换净值和成长权重" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;" width="1920" height="1300" data-stellar-image-dimensions="true" data-stellar-image-color="{&quot;size&quot;:64,&quot;hsla&quot;:[95.0572,3.5499,89.8321,1]}" data-stellar-image-source="/image/market-state-switch/nav-2-1.png"></p> </div></details>
+
+<p>按沪深 300 判断的风格账户，十段年度记录里有五段超过了每日等权组合。可到样本结束，净值仍只有 1.092，低于每日等权的 1.196。它的夏普从等权的 0.194 降到 0.144，卡玛从 0.046 降到 0.019。那几个落后幅度很大的年份，靠其他年份的小胜还没补回来。</p>
+<details class="tag-plugin colorful folding"><summary><p>查看六组切换与每日等权的逐年表现，以及改用两年、四年训练的结果</p>
+</summary><div class="body"><p><em>2017 年 1 月 3 日至 2026 年 12 月 7 日，表内为当年累计收益。300、500、1000 指各自用于判断状态的指数，2026 年只计至 12 月 7 日。</em></p> <p><strong>中证全指择时</strong></p> <div class="md-table-scroll"><table> <thead> <tr> <th>年份</th> <th>每日各配一半</th> <th>沪深 300</th> <th>中证 500</th> <th>中证 1000</th> </tr> </thead> <tbody><tr> <td>2017</td> <td>3.19%</td> <td>1.29%</td> <td>7.54%</td> <td>8.90%</td> </tr> <tr> <td>2018</td> <td>−8.80%</td> <td>−12.87%</td> <td>−11.09%</td> <td>−10.96%</td> </tr> <tr> <td>2019</td> <td>12.86%</td> <td>14.36%</td> <td>13.14%</td> <td>13.45%</td> </tr> <tr> <td>2020</td> <td>5.79%</td> <td>3.18%</td> <td>11.99%</td> <td>7.50%</td> </tr> <tr> <td>2021</td> <td>4.08%</td> <td>7.94%</td> <td>−1.41%</td> <td>0.75%</td> </tr> <tr> <td>2022</td> <td>−15.21%</td> <td>−20.23%</td> <td>−20.23%</td> <td>−20.23%</td> </tr> <tr> <td>2023</td> <td>1.70%</td> <td>−5.78%</td> <td>−4.24%</td> <td>2.20%</td> </tr> <tr> <td>2024</td> <td>5.90%</td> <td>6.51%</td> <td>12.72%</td> <td>10.62%</td> </tr> <tr> <td>2025</td> <td>10.33%</td> <td>4.77%</td> <td>1.94%</td> <td>7.29%</td> </tr> <tr> <td>2026</td> <td>−10.00%</td> <td>−11.10%</td> <td>−9.48%</td> <td>−14.74%</td> </tr> </tbody></table></div> <p><strong>国证风格轮动</strong></p> <div class="md-table-scroll"><table> <thead> <tr> <th>年份</th> <th>每日各配一半</th> <th>沪深 300</th> <th>中证 500</th> <th>中证 1000</th> </tr> </thead> <tbody><tr> <td>2017</td> <td>13.41%</td> <td>16.61%</td> <td>16.09%</td> <td>11.57%</td> </tr> <tr> <td>2018</td> <td>−27.96%</td> <td>−22.32%</td> <td>−29.91%</td> <td>−25.38%</td> </tr> <tr> <td>2019</td> <td>34.23%</td> <td>24.01%</td> <td>24.26%</td> <td>23.69%</td> </tr> <tr> <td>2020</td> <td>25.18%</td> <td>4.63%</td> <td>7.87%</td> <td>19.23%</td> </tr> <tr> <td>2021</td> <td>2.53%</td> <td>5.60%</td> <td>5.43%</td> <td>2.60%</td> </tr> <tr> <td>2022</td> <td>−20.67%</td> <td>−26.47%</td> <td>−27.47%</td> <td>−27.47%</td> </tr> <tr> <td>2023</td> <td>−10.92%</td> <td>−14.94%</td> <td>−15.23%</td> <td>−17.61%</td> </tr> <tr> <td>2024</td> <td>11.97%</td> <td>13.91%</td> <td>23.80%</td> <td>18.65%</td> </tr> <tr> <td>2025</td> <td>20.25%</td> <td>12.24%</td> <td>12.18%</td> <td>10.47%</td> </tr> <tr> <td>2026</td> <td>−10.72%</td> <td>10.05%</td> <td>−5.10%</td> <td>−12.13%</td> </tr> </tbody></table></div> <p><em>回测区间同为 2017 年 1 月 3 日至 2026 年 12 月 7 日。只改变训练窗口，表内为期末净值。</em></p> <div class="md-table-scroll"><table> <thead> <tr> <th>账户</th> <th>状态指数</th> <th>两年训练</th> <th>三年训练</th> <th>四年训练</th> </tr> </thead> <tbody><tr> <td>中证全指择时</td> <td>沪深 300</td> <td>0.968</td> <td>0.838</td> <td>0.920</td> </tr> <tr> <td>中证全指择时</td> <td>中证 500</td> <td>0.949</td> <td>0.949</td> <td>1.440</td> </tr> <tr> <td>中证全指择时</td> <td>中证 1000</td> <td>1.125</td> <td>0.983</td> <td>1.060</td> </tr> <tr> <td>国证风格轮动</td> <td>沪深 300</td> <td>1.218</td> <td>1.092</td> <td>1.025</td> </tr> <tr> <td>国证风格轮动</td> <td>中证 500</td> <td>1.312</td> <td>0.932</td> <td>0.827</td> </tr> <tr> <td>国证风格轮动</td> <td>中证 1000</td> <td>1.143</td> <td>0.867</td> <td>0.753</td> </tr> </tbody></table></div> </div></details>
+
+<p>把训练窗口从三年改成四年，按中证 500 判断的择时账户净值从 0.949 升到 1.440，风格账户却从 0.932 降到 0.827。这个变化提醒我，三年窗口的结果不能推广到所有按状态选策略的办法。看完这些数字再挑四年窗口，也得留一段新行情验证。</p>
+<p>回到开头的问题。沪深 300 胜率从第 3 档走到第 4 档，我会先看反转会把仓位降到多少，还留着多少仓位参与反弹。这次回测中，第 4 档的反转确实赚了钱。但真按前三年逐日挑选，两类账户、三个状态指数，六组结果都没超过每天各配一半，最大回撤还都更深。<strong>我愿意用这张图弄清自己承担了什么风险，还没有足够的理由靠它把钱全部换到另一边。</strong></p>
+<h3 id="回测使用价格指数，不含分红与交易费用"><a href="#回测使用价格指数，不含分红与交易费用" class="headerlink" title="回测使用价格指数，不含分红与交易费用" data-stellar-navigation=""></a>回测使用价格指数，不含分红与交易费用</h3><ul>
+<li><a href="#state-map" data-stellar-navigation="">交互热图与概率密度曲线</a>可换年份、状态指数、特征和收益账户，也可以叠加第二个特征。图中共有 22 条实际账户收益序列。</li>
+<li><a href="/linkdocs/market-state-switch/switch.xlsx" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>回测工作簿</a>包含分年训练记录、牛熊分组、逐日阈值、仓位、净值和风险收益指标。</li>
+<li><a href="/linkdocs/market-state-switch/switch-atlas.zip" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>全期与逐年图集</a>按年份收录三个指数各自的十项特征热图、持有收益分布、时序与 PDF、六组净值和仓位图。</li>
+<li><a href="/linkdocs/market-state-switch/switch-data.zip" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>离线交互图和完整数据</a>包含九个收益区间的逐格统计、全部 45 对特征的交叉统计，以及逐日信号、投票、交易和账户记录。</li>
+</ul>
+<p>行情取自 Betalens 本地库。沪深 300（000300.SH）、中证 500（000905.SH）、中证 1000（000852.SH）独立提供市场状态。择时交易中证全指（000985.CSI），风格轮动用国证成长（399370.SZ）和国证价值（399371.SZ）。全部采用价格指数，不含分红。回测假设能按开盘价成交，现金无息，不做空，未计滑点和交易费用，未核实历史行情逐日发布与修订记录。</p>
+<p>热图按开盘日归年，年末最后一笔可以跨年，样本末笔截至 2026 年 12 月 7 日收盘。业绩按连续收盘净值计算，跨年隔夜归原仓位。年度净值图从年初首个开盘归一。换手为买卖金额绝对值之和除以账户资产，含首次建仓。从全仓成长换成全仓价值，卖出和买入合计约 2 倍。</p>
+<p>年化收益按 252 个交易日复利折算。夏普比率用日收益均值除以日收益样本标准差，再乘以 252 的平方根，无风险利率取零。卡玛比率用年化复合收益除以最大回撤绝对值。两者分子不同，收益接近零时，夏普和卡玛可能一正一负。</p>
+</article>
+<div class="article-tags slide-up"><a class="tag" href="/tags/%E5%B8%82%E5%9C%BA%E7%8A%B6%E6%80%81/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>市场状态</a><a class="tag" href="/tags/%E6%8B%A9%E6%97%B6%E7%AD%96%E7%95%A5/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>择时策略</a><a class="tag" href="/tags/%E6%BB%9A%E5%8A%A8%E5%9B%9E%E6%B5%8B/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>滚动回测</a><a class="tag" href="/tags/%E9%A3%8E%E6%A0%BC%E8%BD%AE%E5%8A%A8/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>风格轮动</a><a class="tag" href="/tags/%E5%8A%A8%E9%87%8F%E4%B8%8E%E5%8F%8D%E8%BD%AC/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>动量与反转</a></div>
+
+
+  <div class="article-share slide-up" id="share">
+    <div class="body">
+      <div class="social-wrap dis-select"><a class="social share-item qrcode ui-interactive is-icon-only" onclick="util.toggle(&quot;share-qrcode&quot;)" aria-label="分享文章: QR Code" title="分享文章: QR Code"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" d="M10.553 13.447c-.424-.424-.95-.596-1.535-.675c-.553-.074-1.25-.074-2.086-.074H5.827c-.58 0-1.065 0-1.459.037c-.411.04-.795.124-1.146.34c-.345.21-.634.5-.845.844c-.216.352-.3.735-.34 1.147C2 15.459 2 15.944 2 16.525v.068c0 .884 0 1.597.055 2.17c.056.592.175 1.108.459 1.571c.288.47.682.864 1.152 1.152c.463.284.979.403 1.57.46C5.81 22 6.524 22 7.407 22h.07c.58 0 1.064 0 1.458-.037c.412-.04.795-.124 1.147-.34c.344-.21.633-.5.844-.844c.216-.352.3-.736.34-1.147c.037-.394.037-.879.037-1.46v-1.104c0-.836 0-1.533-.074-2.086c-.079-.584-.251-1.111-.675-1.535m-1.62-11.41c.412.04.795.124 1.147.34c.344.21.633.5.844.845c.216.351.3.735.34 1.146c.037.394.037.879.037 1.46v1.104c0 .836 0 1.533-.074 2.086c-.079.584-.251 1.111-.675 1.535s-.95.596-1.535.675c-.553.074-1.25.074-2.086.074H5.827c-.58 0-1.065 0-1.459-.037c-.411-.04-.795-.124-1.146-.34a2.56 2.56 0 0 1-.845-.844c-.216-.352-.3-.735-.34-1.147C2 8.54 2 8.056 2 7.475v-.068c0-.884 0-1.597.055-2.17c.056-.592.175-1.108.459-1.571c.288-.47.682-.864 1.152-1.152c.463-.284.979-.403 1.57-.46C5.81 2 6.524 2 7.407 2h.07c.58 0 1.064 0 1.458.037M16.593 2h-.068c-.58 0-1.065 0-1.46.037c-.41.04-.794.124-1.146.34c-.344.21-.633.5-.844.845c-.216.351-.3.735-.34 1.146c-.037.394-.037.879-.037 1.46v1.104c0 .836 0 1.533.074 2.086c.079.584.251 1.111.675 1.535s.95.596 1.535.675c.553.074 1.25.074 2.086.074h1.105c.58 0 1.065 0 1.459-.037c.411-.04.795-.124 1.146-.34c.345-.21.634-.5.845-.844c.216-.352.3-.735.34-1.147C22 8.54 22 8.056 22 7.475v-.068c0-.884 0-1.597-.055-2.17c-.056-.592-.175-1.108-.459-1.571a3.5 3.5 0 0 0-1.152-1.152c-.463-.284-.979-.403-1.57-.46C18.19 2 17.477 2 16.594 2" opacity=".5"></path><path fill="currentColor" d="M14.093 21.302a.698.698 0 1 1-1.396 0v-2.79h1.396z" opacity=".4"></path><path fill="currentColor" d="M21.302 12.698a.7.7 0 0 0-.697.697v3.256H22v-3.256a.7.7 0 0 0-.698-.697" opacity=".5"></path><path fill="currentColor" d="M16.076 16.617c-.076.184-.076.417-.076.883s0 .699.076.883a1 1 0 0 0 .541.54c.184.077.417.077.883.077s.699 0 .883-.076a1 1 0 0 0 .54-.541c.077-.184.077-.417.077-.883s0-.699-.076-.883a1 1 0 0 0-.541-.54C18.199 16 17.966 16 17.5 16s-.699 0-.883.076a1 1 0 0 0-.54.541"></path><path fill="currentColor" d="M22 18.535v-.023h-1.396c0 .443 0 .74-.016.97c-.015.224-.043.333-.073.405a1.16 1.16 0 0 1-.629.63c-.072.029-.18.056-.405.072c-.23.015-.527.016-.97.016h-1.86V22h1.883c.414 0 .759 0 1.042-.02a2.6 2.6 0 0 0 .844-.175a2.56 2.56 0 0 0 1.384-1.384c.112-.27.156-.549.176-.844c.02-.283.02-.628.02-1.042" opacity=".7"></path><path fill="currentColor" d="M12.697 16.616v.035h1.396c0-.668 0-1.116.035-1.458c.034-.33.093-.482.16-.583a1.2 1.2 0 0 1 .321-.32c.101-.068.254-.128.584-.161c.342-.035.79-.036 1.458-.036h1.86v-1.395h-1.896c-.623 0-1.142 0-1.563.043c-.44.044-.85.142-1.218.388c-.28.187-.519.426-.706.706c-.246.368-.343.777-.388 1.217c-.043.421-.043.94-.043 1.564" opacity=".6"></path><path fill="currentColor" d="M5.508 18.69c.219.155.528.155 1.146.155c.619 0 .928 0 1.146-.155a.8.8 0 0 0 .2-.199c.154-.218.154-.527.154-1.146s0-.927-.155-1.146A.8.8 0 0 0 7.8 16c-.218-.155-.527-.155-1.146-.155s-.927 0-1.146.155a.8.8 0 0 0-.199.2c-.155.218-.155.527-.155 1.145c0 .619 0 .928.155 1.146a.8.8 0 0 0 .2.2M6.654 8.155c-.618 0-.927 0-1.146-.155a.8.8 0 0 1-.199-.2c-.155-.217-.155-.527-.155-1.145c0-.619 0-.928.155-1.146a.8.8 0 0 1 .2-.2c.218-.154.527-.154 1.145-.154c.619 0 .928 0 1.146.155a.8.8 0 0 1 .2.199c.154.218.154.527.154 1.146s0 .928-.155 1.146A.8.8 0 0 1 7.8 8c-.218.155-.527.155-1.146.155M16.2 8c.218.155.527.155 1.146.155s.927 0 1.146-.155a.8.8 0 0 0 .199-.199c.155-.218.155-.528.155-1.146c0-.619 0-.928-.155-1.146a.8.8 0 0 0-.2-.2c-.218-.154-.527-.154-1.145-.154c-.619 0-.928 0-1.146.155a.8.8 0 0 0-.2.199c-.154.218-.154.527-.154 1.146s0 .928.155 1.146A.8.8 0 0 0 16.2 8"></path></svg></span></a><a class="social share-item weibo ui-interactive is-icon-only" href="https://service.weibo.com/share/share.php?url=http%3A%2F%2Fjaniszzz.github.io%2F2026%2F12%2F14%2Fmarket-state-switch%2F&amp;title=%E5%B8%82%E5%9C%BA%E6%8D%A2%E4%BA%86%EF%BC%8C%E7%AD%96%E7%95%A5%E4%B9%9F%E8%AF%A5%E6%8D%A2%E5%90%97%EF%BC%9F%20-%20Janiszzz's%20Blog&amp;pics=%2Fimage%2Fmarket-state-switch%2Fwins.png&amp;summary=%E5%88%86%E5%88%AB%E7%94%A8%E6%B2%AA%E6%B7%B1%20300%E3%80%81%E4%B8%AD%E8%AF%81%20500%20%E5%92%8C%E4%B8%AD%E8%AF%81%201000%20%E5%88%A4%E6%96%AD%E5%B8%82%E5%9C%BA%E7%8A%B6%E6%80%81%EF%BC%8C%E9%80%90%E5%B9%B4%E7%9C%8B%E5%8D%81%E9%A1%B9%E7%89%B9%E5%BE%81%E4%B8%8E%E6%94%B6%E7%9B%8A%E5%88%86%E5%B8%83%EF%BC%8C%E5%86%8D%E7%94%A8%E8%BF%87%E5%8E%BB%E4%B8%89%E5%B9%B4%E9%80%89%E6%8B%A9%E4%B8%AD%E8%AF%81%E5%85%A8%E6%8C%87%E7%9A%84%E5%8A%A8%E9%87%8F%E6%88%96%E5%8F%8D%E8%BD%AC%E3%80%81%E5%9B%BD%E8%AF%81%E6%88%90%E9%95%BF%E6%88%96%E5%9B%BD%E8%AF%81%E4%BB%B7%E5%80%BC%E3%80%82" target="_blank" rel="external nofollow noopener noreferrer" aria-label="分享文章: Weibo" title="分享文章: Weibo"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Simple Icons - https://creativecommons.org/publicdomain/zero/1.0/ --><path fill="currentColor" d="M10.098 20.323c-3.977.391-7.414-1.406-7.672-4.02-.259-2.609 2.759-5.047 6.74-5.441 3.979-.394 7.413 1.404 7.671 4.018.259 2.6-2.759 5.049-6.737 5.439l-.002.004zM9.05 17.219c-.384.616-1.208.884-1.829.602-.612-.279-.793-.991-.406-1.593.379-.595 1.176-.861 1.793-.601.622.263.82.972.442 1.592zm1.27-1.627c-.141.237-.449.353-.689.253-.236-.09-.313-.361-.177-.586.138-.227.436-.346.672-.24.239.09.315.36.18.601l.014-.028zm.176-2.719c-1.893-.493-4.033.45-4.857 2.118-.836 1.704-.026 3.591 1.886 4.21 1.983.64 4.318-.341 5.132-2.179.8-1.793-.201-3.642-2.161-4.149zm7.563-1.224c-.346-.105-.57-.18-.405-.615.375-.977.42-1.804 0-2.404-.781-1.112-2.915-1.053-5.364-.03 0 0-.766.331-.571-.271.376-1.217.315-2.224-.27-2.809-1.338-1.337-4.869.045-7.888 3.08C1.309 10.87 0 13.273 0 15.348c0 3.981 5.099 6.395 10.086 6.395 6.536 0 10.888-3.801 10.888-6.82 0-1.822-1.547-2.854-2.915-3.284v.01zm1.908-5.092c-.766-.856-1.908-1.187-2.96-.962-.436.09-.706.511-.616.932.09.42.511.691.932.602.511-.105 1.067.044 1.442.465.376.421.466.977.316 1.473-.136.406.089.856.51.992.405.119.857-.105.992-.512.33-1.021.12-2.178-.646-3.035l.03.045zm2.418-2.195c-1.576-1.757-3.905-2.419-6.054-1.968-.496.104-.812.587-.706 1.081.104.496.586.813 1.082.707 1.532-.331 3.185.15 4.296 1.383 1.112 1.246 1.429 2.943.947 4.416-.165.48.106 1.007.586 1.157.479.165.991-.104 1.157-.586.675-2.088.241-4.478-1.338-6.235l.03.045z"></path></svg></span></a><a class="social share-item x ui-interactive is-icon-only" href="https://x.com/intent/tweet?text=%E5%B8%82%E5%9C%BA%E6%8D%A2%E4%BA%86%EF%BC%8C%E7%AD%96%E7%95%A5%E4%B9%9F%E8%AF%A5%E6%8D%A2%E5%90%97%EF%BC%9F%20-%20Janiszzz's%20Blog&amp;url=http%3A%2F%2Fjaniszzz.github.io%2F2026%2F12%2F14%2Fmarket-state-switch%2F" target="_blank" rel="external nofollow noopener noreferrer" aria-label="分享文章: X" title="分享文章: X"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Simple Icons - https://creativecommons.org/publicdomain/zero/1.0/ --><path fill="currentColor" d="M14.234 10.162L22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299l-.929-1.329L3.076 1.56h3.182l5.965 8.532l.929 1.329l7.754 11.09h-3.182z"></path></svg></span></a><a class="social share-item telegram ui-interactive is-icon-only" href="https://t.me/share/url?url=http%3A%2F%2Fjaniszzz.github.io%2F2026%2F12%2F14%2Fmarket-state-switch%2F&amp;text=%E5%B8%82%E5%9C%BA%E6%8D%A2%E4%BA%86%EF%BC%8C%E7%AD%96%E7%95%A5%E4%B9%9F%E8%AF%A5%E6%8D%A2%E5%90%97%EF%BC%9F%20-%20Janiszzz's%20Blog" target="_blank" rel="external nofollow noopener noreferrer" aria-label="分享文章: Telegram" title="分享文章: Telegram"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Simple Icons - https://creativecommons.org/publicdomain/zero/1.0/ --><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12a12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.5.5 0 0 1 .171.325c.016.093.036.306.02.472c-.18 1.898-.962 6.502-1.36 8.627c-.168.9-.499 1.201-.82 1.23c-.696.065-1.225-.46-1.9-.902c-1.056-.693-1.653-1.124-2.678-1.8c-1.185-.78-.417-1.21.258-1.91c.177-.184 3.247-2.977 3.307-3.23c.007-.032.014-.15-.056-.212s-.174-.041-.249-.024q-.159.037-5.061 3.345q-.72.495-1.302.48c-.428-.008-1.252-.241-1.865-.44c-.752-.245-1.349-.374-1.297-.789q.04-.324.893-.663q5.247-2.286 6.998-3.014c3.332-1.386 4.025-1.627 4.476-1.635"></path></svg></span></a><a class="social share-item whatsapp ui-interactive is-icon-only" href="https://wa.me/?text=%E5%B8%82%E5%9C%BA%E6%8D%A2%E4%BA%86%EF%BC%8C%E7%AD%96%E7%95%A5%E4%B9%9F%E8%AF%A5%E6%8D%A2%E5%90%97%EF%BC%9F%20-%20Janiszzz's%20Blog%0Ahttp%3A%2F%2Fjaniszzz.github.io%2F2026%2F12%2F14%2Fmarket-state-switch%2F" target="_blank" rel="external nofollow noopener noreferrer" aria-label="分享文章: WhatsApp" title="分享文章: WhatsApp"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Simple Icons - https://creativecommons.org/publicdomain/zero/1.0/ --><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967c-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884c2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"></path></svg></span></a><a class="social share-item email ui-interactive is-icon-only" href="mailto:?subject=%E5%B8%82%E5%9C%BA%E6%8D%A2%E4%BA%86%EF%BC%8C%E7%AD%96%E7%95%A5%E4%B9%9F%E8%AF%A5%E6%8D%A2%E5%90%97%EF%BC%9F%20-%20Janiszzz's%20Blog&amp;body=http%3A%2F%2Fjaniszzz.github.io%2F2026%2F12%2F14%2Fmarket-state-switch%2F" aria-label="分享文章: Email" title="分享文章: Email"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" fill-rule="evenodd" d="M3.172 5.172C2 6.343 2 8.229 2 12s0 5.657 1.172 6.828C4.343 20 6.229 20 10 20h4c3.771 0 5.657 0 6.828-1.172C22 17.657 22 15.771 22 12s0-5.657-1.172-6.828C19.657 4 17.771 4 14 4h-4C6.229 4 4.343 4 3.172 5.172m15.404 2.348a.75.75 0 0 1-.096 1.056l-2.196 1.83c-.887.739-1.605 1.338-2.24 1.746-.66.424-1.303.693-2.044.693s-1.384-.269-2.045-.693c-.634-.408-1.352-1.007-2.239-1.745L5.52 8.576a.75.75 0 1 1 .96-1.152l2.159 1.799c.933.777 1.58 1.315 2.128 1.667.529.34.888.455 1.233.455s.704-.115 1.233-.455c.547-.352 1.195-.89 2.128-1.667l2.159-1.8a.75.75 0 0 1 1.056.097" clip-rule="evenodd"></path></svg></span></a></div>
+      <div class="share-qrcode" id="share-qrcode" style="opacity:0;height:0"><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://api.qrserver.com/v1/create-qr-code/?size=256x256&amp;data=http%3A%2F%2Fjaniszzz.github.io%2F2026%2F12%2F14%2Fmarket-state-switch%2F" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;"></div>
+    </div>
+  </div>
+
+<div class="article-footer slide-up">
+    <section id="license">
+      <div class="header"><span>许可协议</span></div>
+      <div class="body"><p>本文采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">署名-非商业性使用-相同方式共享 4.0 国际</a> 许可协议，转载请注明出处。</p>
+</div>
+    </section></div>
+
+<div class="related-wrap slide-up" id="read-next"><section class="body"><div class="item" id="prev"><div class="note"><svg class="icon" viewBox="0 0 1 1" data-icon="default:arrow-left" aria-hidden="true"></svg> 较新文章</div><a href="/2026/12/15/etf-gate-parameter-stability/" data-stellar-navigation="">ETF门控择时：参数变化以后，收益还稳定吗？</a></div><div class="item" id="next"><div class="note">较早文章 <svg class="icon" viewBox="0 0 1 1" data-icon="default:arrow-right" aria-hidden="true"></svg></div><a href="/2026/12/12/betalens-cnn-trend/" data-stellar-navigation="">看错涨跌，为什么还能选股？A 股 CNN 价格趋势因子复现</a></div></section></div>
+
+
+
+
+
+
+<footer class="page-footer slide-up footnote"><hr><div class="text"><p>本站由 <a href="/">Janiszzz</a> 使用 <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar/tree/2.0.0">Stellar 2.0.0</a> 主题创建。<br>本博客所有文章除特别声明外，均采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 许可协议，转载请注明出处。</p>
+</div></footer>
+</main>
+<aside data-stellar-runtime-region="" id="rightbar-region" class="site-region site-region--rightbar" data-region="rightbar" aria-label="Rightbar"><div class="site-region__surface ui-drawer-surface"><div class="site-region__viewport"><div class="widgets widget-stack widget-stack--rightbar widget-stack--rightbar"><div class="widget-instance widget-instance--ghuser" data-widget-id="rightbar:0:ghuser" data-presentation="rightbar">
+<widget class="widget-wrapper slide-up user-card ghuser"><div class="widget-body data-service ds-ghinfo" data-api="https://api.github.com/users/Janiszzz"><div class="avatar"><img no-lazy="" type="img" id="avatar_url" src="https://avatars.githubusercontent.com/u/23077509?v=4" onerror="this.onerror=null;this.src=&quot;/images/stellar-error.491ee870f4940739.svg&quot;"></div><p class="username" type="text" id="name">&nbsp;</p><p class="bio" type="text" id="bio">&nbsp;</p><div class="buttons"><a class="btn" target="_blank" rel="noopener" href="https://github.com/Janiszzz?tab=followers"><span class="title" type="text" id="followers">0</span><span class="desc">followers</span></a><a class="btn" target="_blank" rel="noopener" href="https://github.com/Janiszzz?tab=following"><span class="title" type="text" id="following">0</span><span class="desc">following</span></a><a class="btn" target="_blank" rel="noopener" href="https://github.com/Janiszzz?tab=repositories"><span class="title" type="text" id="public_repos">0</span><span class="desc">repos</span></a></div></div></widget>
+</div><div class="widget-instance widget-instance--toc" data-widget-id="rightbar:1:toc" data-presentation="rightbar">
+
+
+<widget class="widget-wrapper slide-up toc" id="data-toc" collapse="false">
+  
+    <div class="widget-header dis-select">
+      <span class="name">本文目录</span>
+      <button type="button" class="cap-action ui-interactive card-hover card-hover--spotlight" data-shell-action="toggle-toc" aria-label="Toggle table of contents" aria-pressed="false"><span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6h11m-11 6h11m-11 6h11M4 6h1v4m-1 0h2m0 8H4c0-1 2-2 2-3s-1-1.5-2-1"></path></svg></span></button>
+    </div>
+  
+  <div class="widget-body"><ol class="toc ui-collection-adapter"><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E4%B8%80%E3%80%81%E8%BF%87%E5%8E%BB%E6%B6%A8%E5%BE%97%E6%9B%B4%E5%8B%A4%EF%BC%8C%E4%B8%8B%E4%B8%80%E5%A4%A9%E6%9C%AA%E5%BF%85%E6%9B%B4%E8%B5%9A%E9%92%B1" data-stellar-navigation=""><span class="toc-text">一、过去涨得更勤，下一天未必更赚钱</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E4%B8%AD%E7%AD%89%E8%83%9C%E7%8E%87%E7%9A%84%E9%AB%98%E6%94%B6%E7%9B%8A%E8%A2%AB%E4%B8%A4%E7%AC%94%E6%80%A5%E6%B6%A8%E6%8A%AC%E9%AB%98" data-stellar-navigation=""><span class="toc-text">中等胜率的高收益被两笔急涨抬高</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E5%8F%8D%E8%BD%AC%E5%9C%A8%E8%83%9C%E7%8E%87%E7%AC%AC%E5%9B%9B%E6%A1%A3%E8%B5%9A%E9%92%B1%EF%BC%8C%E5%88%9A%E5%8D%87%E5%85%A5%E6%97%B6%E5%8D%B4%E4%BA%8F%E6%8D%9F" data-stellar-navigation=""><span class="toc-text">反转在胜率第四档赚钱，刚升入时却亏损</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E6%AF%8F%E4%B8%AA%E7%8A%B6%E6%80%81%E7%9A%84%E5%B9%B3%E5%9D%87%E6%94%B6%E7%9B%8A%E9%83%BD%E8%83%BD%E8%BF%BD%E6%BA%AF%E5%88%B0%E5%85%B7%E4%BD%93%E4%BA%A4%E6%98%93%E6%97%A5" data-stellar-navigation=""><span class="toc-text">每个状态的平均收益都能追溯到具体交易日</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E5%B0%8F%E7%9B%98%E4%BD%8E%E8%83%9C%E7%8E%87%E6%97%B6%EF%BC%8C%E5%85%A8%E5%B8%82%E5%9C%BA%E9%9A%8F%E5%90%8E%E4%BB%8D%E5%8F%AF%E8%83%BD%E4%B8%8A%E6%B6%A8" data-stellar-navigation=""><span class="toc-text">小盘低胜率时，全市场随后仍可能上涨</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E9%AB%98%E7%A6%BB%E6%95%A3%E5%BA%A6%E6%97%B6%EF%BC%8C%E5%8A%A8%E9%87%8F%E5%92%8C%E5%8F%8D%E8%BD%AC%E9%83%BD%E8%BE%93%E7%BB%99%E4%B8%80%E7%9B%B4%E6%8C%81%E6%9C%89" data-stellar-navigation=""><span class="toc-text">高离散度时，动量和反转都输给一直持有</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E4%BA%8C%E3%80%81%E9%AB%98%E8%83%9C%E7%8E%87%E5%90%8E%E7%9A%84%E6%94%B6%E7%9B%8A%EF%BC%8C%E5%9C%A8%E7%89%9B%E7%86%8A%E5%B9%B4%E4%BB%BD%E6%AD%A3%E8%B4%9F%E7%9B%B8%E5%8F%8D" data-stellar-navigation=""><span class="toc-text">二、高胜率后的收益，在牛熊年份正负相反</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#2018-%E5%B9%B4%E9%AB%98%E8%83%9C%E7%8E%87%E6%97%B6%EF%BC%8C%E5%8A%A8%E9%87%8F%E5%A4%A7%E5%A4%9A%E4%BB%8D%E5%9C%A8%E7%A9%BA%E4%BB%93" data-stellar-navigation=""><span class="toc-text">2018 年高胜率时，动量大多仍在空仓</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#2022-%E5%B9%B4%E6%8D%A2%E5%88%B0%E4%BB%B7%E5%80%BC%E8%82%A1%EF%BC%8C%E5%8F%AA%E8%83%BD%E5%B0%91%E4%BA%8F%E3%80%81%E4%B8%8D%E8%83%BD%E9%81%BF%E8%B7%8C" data-stellar-navigation=""><span class="toc-text">2022 年换到价值股，只能少亏、不能避跌</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#2024-%E5%B9%B4%E4%B8%A4%E7%AC%94%E6%80%A5%E6%B6%A8%E9%83%BD%E5%8F%91%E7%94%9F%E5%9C%A8%E4%B8%AD%E7%AD%89%E8%83%9C%E7%8E%87%E6%97%B6" data-stellar-navigation=""><span class="toc-text">2024 年两笔急涨都发生在中等胜率时</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E4%B8%89%E3%80%81%E6%8C%89%E8%BF%87%E5%8E%BB%E4%B8%89%E5%B9%B4%E5%88%87%E6%8D%A2%E7%AD%96%E7%95%A5%EF%BC%8C%E5%85%AD%E7%BB%84%E7%BB%93%E6%9E%9C%E9%83%BD%E8%BE%93%E7%BB%99%E5%90%84%E4%B9%B0%E4%B8%80%E5%8D%8A" data-stellar-navigation=""><span class="toc-text">三、按过去三年切换策略，六组结果都输给各买一半</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E6%AF%8F%E5%A4%A9%E6%8C%89%E7%8A%B6%E6%80%81%E6%8D%A2%E7%AD%96%E7%95%A5%EF%BC%8C%E4%BE%9D%E6%8D%AE%E4%BB%8D%E6%98%AF%E5%89%8D%E4%B8%89%E5%B9%B4%E6%94%B6%E7%9B%8A" data-stellar-navigation=""><span class="toc-text">每天按状态换策略，依据仍是前三年收益</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E4%BB%93%E4%BD%8D%E9%83%BD%E7%BA%A6%E4%BA%94%E6%88%90%EF%BC%8C%E5%8A%A8%E6%80%81%E5%88%87%E6%8D%A2%E7%9A%84%E5%9B%9E%E6%92%A4%E5%A4%9A%E4%BA%86-11-%E4%B8%AA%E7%99%BE%E5%88%86%E7%82%B9" data-stellar-navigation=""><span class="toc-text">仓位都约五成，动态切换的回撤多了 11 个百分点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E9%A3%8E%E6%A0%BC%E8%BD%AE%E5%8A%A8%E8%B5%A2%E4%BA%86%E4%B8%80%E5%8D%8A%E5%B9%B4%E4%BB%BD%EF%BC%8C%E6%9C%9F%E6%9C%AB%E4%BB%8D%E8%BE%93%E7%BB%99%E5%90%84%E4%B9%B0%E4%B8%80%E5%8D%8A" data-stellar-navigation=""><span class="toc-text">风格轮动赢了一半年份，期末仍输给各买一半</span></a></li><li class="toc-item toc-level-3"><a class="toc-link ui-interactive" href="#%E5%9B%9E%E6%B5%8B%E4%BD%BF%E7%94%A8%E4%BB%B7%E6%A0%BC%E6%8C%87%E6%95%B0%EF%BC%8C%E4%B8%8D%E5%90%AB%E5%88%86%E7%BA%A2%E4%B8%8E%E4%BA%A4%E6%98%93%E8%B4%B9%E7%94%A8" data-stellar-navigation=""><span class="toc-text">回测使用价格指数，不含分红与交易费用</span></a></li></ol></li></ol></div>
+  <div class="widget-footer"><a class="top ui-interactive" onclick="util.scrollTop()"><span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" d="M20.536 3.464C22 4.93 22 7.286 22 12s0 7.071-1.465 8.535C19.072 22 16.714 22 12 22s-7.071 0-8.536-1.465C2 19.072 2 16.714 2 12s0-7.071 1.464-8.536C4.93 2 7.286 2 12 2s7.071 0 8.535 1.464" opacity=".5"></path><path fill="currentColor" d="M9.53 12.03a.75.75 0 0 1-1.06-1.06l3-3a.75.75 0 0 1 1.06 0l3 3a.75.75 0 1 1-1.06 1.06L12 9.56z"></path><path fill="currentColor" d="M9.53 16.03a.75.75 0 0 1-1.06-1.06l3-3a.75.75 0 0 1 1.06 0l3 3a.75.75 0 1 1-1.06 1.06L12 13.56z"></path></svg></span><span>回到顶部</span></a></div>
+</widget>
+
+
+</div></div></div></div></aside>
+</div><button type="button" class="site-scrim" data-shell-action="dismiss-drawer" aria-label="Close navigation" tabindex="-1"></button><div data-stellar-runtime-region="" class="site-dock" role="group" aria-label="Layout panels">
+  <button type="button" class="site-dock__button site-dock__button--rightbar ui-interactive" aria-label="Open rightbar" aria-controls="rightbar-region" aria-expanded="false" data-shell-action="toggle-rightbar-drawer">
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6h11m-11 6h11m-11 6h11M4 6h1v4m-1 0h2m0 8H4c0-1 2-2 2-3s-1-1.5-2-1"></path></svg>
+  </button>
+  <button type="button" class="site-dock__button site-dock__button--leftbar ui-interactive" aria-label="Open leftbar" aria-controls="leftbar-region" aria-expanded="false" data-shell-action="toggle-leftbar-drawer">
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 11c0-3.771 0-5.657 1.172-6.828C4.343 3 6.229 3 10 3h4c3.771 0 5.657 0 6.828 1.172C22 5.343 22 7.229 22 11v2c0 3.771 0 5.657-1.172 6.828C19.657 21 17.771 21 14 21h-4c-3.771 0-5.657 0-6.828-1.172C2 18.657 2 16.771 2 13z"></path><path id="sep" stroke-linecap="round" d="M5.5 10h6m-5 4h4m4.5 7V3"></path></g></svg>
+  </button>
+</div>
+
+<dialog data-stellar-runtime-region="" class="search-dialog" id="site-search-dialog" aria-labelledby="site-search-title">
+  <div class="search-dialog__panel search-wrapper" id="site-search-wrapper" searching="false">
+    <div class="search-dialog__header">
+      <div class="search-form" role="search">
+        <span class="search-button" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Adapted from Google Material Icons by Material Design Authors - https://github.com/material-icons/material-icons/blob/master/LICENSE --><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3M3 13h3M3 18h8M16.83 13.83l3.76 3.76"></path><circle cx="14" cy="11" r="4"></circle></g></svg></span>
+        <input type="search" class="search-input" id="site-search-input" aria-labelledby="site-search-title" placeholder="搜索">
+      </div>
+      <button type="button" class="search-dialog__close" data-shell-action="close-search" aria-label="关闭搜索">×</button>
+    </div>
+    
+      <div class="search-dialog__scope" role="radiogroup" aria-labelledby="site-search-title" hidden="">
+        <label class="search-dialog__scope-option" data-search-scope-option="all">
+          <input class="ui-radio" type="radio" name="site-search-scope" value="all">
+          <span>全站</span>
+        </label>
+        <label class="search-dialog__scope-option" data-search-scope-option="blog" hidden="">
+          <input class="ui-radio" type="radio" name="site-search-scope" value="blog">
+          <span>博客</span>
+        </label>
+        <label class="search-dialog__scope-option" data-search-scope-option="current" hidden="">
+          <input class="ui-radio" type="radio" name="site-search-scope" value="current">
+          <span data-search-scope-current-label=""></span>
+        </label>
+      </div>
+    
+    <h2 class="search-dialog__title" id="site-search-title">站内搜索</h2>
+    <div class="search-result" id="site-search-result"></div>
+    <div class="search-no-result">没有找到内容！</div>
+  </div>
+</dialog>
+</div><div class="site-scripts">
+<script data-stellar-script="core" src="/js/stellar-icons.js?v=39c6ac17e854ffe2"></script>
+
+<script data-stellar-script="defines">
+  window.canonical = window.stellarClientData.canonical;
+  const ctx = window.stellarClientData.ctx;
+  window.canonical.param = {permalink: "http://janiszzz.github.io/2026/12/14/market-state-switch/", checklink: ctx.services.video.js};
+  ctx.date_suffix = {"just":"刚刚","min":"分钟前","hour":"小时前","day":"天前"};
+  if (ctx.search) Object.assign(ctx.search, {"more":"更多","no_more":"没有更多了"});
+  const def = window.stellarClientData.def;
+  window.ctx = ctx;
+  window.def = def;
+</script>
+
+
+<!-- core: 迁移期 DOM/资源兼容工具；Extension 注册与生命周期由 ESM runtime 所有 -->
+<script data-stellar-script="core" src="/js/utils.js?v=2.0.0"></script>
+<script data-stellar-script="core" src="/js/main.js?v=2.0.0" defer=""></script>
+<script data-stellar-script="core" defer="" src="/js/profile.js?v=2.0.0"></script>
+
+
+
+
+
+<script data-stellar-script="core" type="application/json" id="stellar-runtime-config">{"version":1,"root":"/","policy":{"cache":{"enabled":true,"defaultTtl":3600,"ttl":{"giscus":600,"waline":600,"artalk":600,"memos":600,"memos-user":86400,"sites":86400,"friends":86400,"friends_and_posts":86400,"siteinfo":86400},"maxEntries":200},"request":{"retries":2,"timeoutMs":5000,"idleTimeoutMs":3000,"maxCacheEntryBytes":204800},"features":{"codeCopyToastMs":2500},"providers":{"linkPrefetch":"flying_pages","lightbox":"fancybox","diagrams":"mermaid"}},"extensions":[{"id":"pin-slider","module":"/js/runtime/extensions/pin-slider.js","scope":"region","when":{"selector":".pin-slider"},"config":{}},{"id":"page-controls","module":"/js/runtime/extensions/page-controls.js","scope":"region","when":{"always":true},"config":{"highlight":"/js/search/highlight.js","tagtree":"/js/tagtree.js"}},{"id":"partial-navigation","module":"/js/runtime/extensions/partial-navigation.js","scope":"document","when":{"always":true},"config":{}},{"id":"search","module":"/js/runtime/extensions/search.js","scope":"document","when":{"selector":".search-input"},"config":{"provider":"local","options":{"scope":"all","includeContent":true,"cacheTtlSeconds":86400},"assets":{"client":null,"provider":"/js/search/local-search.js","shortcut":"/js/search/shortcut.js"}}},{"id":"hero-parallax","module":"/js/runtime/extensions/hero-parallax.js","scope":"region","when":{"selector":".wiki-hero"},"config":{}},{"id":"hero-effect","module":"/js/runtime/extensions/hero-effect.js","scope":"region","when":{"selector":"canvas[data-hero-effect]"},"config":{}},{"id":"lazy-loading","module":"/js/runtime/extensions/lazy-loading.js","scope":"document","when":{"always":true},"config":{"asset":"https://gcore.jsdelivr.net/npm/vanilla-lazyload@19.1/dist/lazyload.min.js"}},{"id":"deferred-icons","module":"/js/runtime/extensions/deferred-icons.js","scope":"region","when":{"selector":"svg.icon[data-icon]"},"config":{}},{"id":"dropdown","module":"/js/runtime/extensions/dropdown.js","scope":"region","when":{"selector":"details.dropdown"},"config":{}},{"id":"services","module":"/js/runtime/extensions/services.js","scope":"region","when":{"selector":"#artalk_container, #twikoo_container, #waline_container, .data-service, [class*='ds-'], a[cardlink], a[data-md-link][data-siteinfo-api], .site-card [data-siteinfo-api], .voice\u003eaudio, .video\u003evideo, .chat-file"},"config":{"marked":"https://gcore.jsdelivr.net/npm/marked@13.0/lib/marked.umd.min.js"}},{"id":"settings","module":"/js/runtime/extensions/settings.js","scope":"region","when":{"selector":".settings-page"},"config":{}},{"id":"link-prefetch","module":"/js/runtime/extensions/link-prefetch.js","scope":"document","when":{"always":true},"config":{"asset":"https://gcore.jsdelivr.net/npm/flying-pages@2/flying-pages.min.js"}},{"id":"lightbox","module":"/js/runtime/extensions/lightbox.js","scope":"region","when":{"selector":"[data-fancybox]:not(.error), .with-fancybox, .ds-memos, .timenode p\u003eimg"},"config":{"enabled":true,"selector":".timenode p\u003eimg","assets":{"localCss":"/css/plugins/fancybox.css","js":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js","css":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css"}}},{"id":"reveal","module":"/js/runtime/extensions/reveal.js","scope":"region","when":{"selector":".slide-up"},"config":{"enabled":true,"duration":800,"interval":200,"distance":8,"blur":4}},{"id":"code-copy","module":"/js/runtime/extensions/code-copy.js","scope":"region","when":{"selector":".code"},"config":{"assets":{"js":"/js/plugins/copycode.js"},"messages":{"label":"复制","copied":"复制成功","denied":"未获得剪贴板权限","unsupported":"当前浏览器不支持剪贴板或页面不是 HTTPS"}}},{"id":"adaptive-text","module":"/js/runtime/extensions/adaptive-text.js","scope":"region","when":{"selector":"[data-text-adaptive]"},"config":{"assets":{"colorJs":"/js/color.js","js":"/js/plugins/adaptive-text.js"}}},{"id":"swiper","module":"/js/runtime/extensions/swiper.js","scope":"region","when":{"selector":"#swiper-api"},"config":{"assets":{"localCss":"/css/plugins/swiper.css","js":"https://unpkg.com/swiper@10.3/swiper-bundle.min.js","css":"https://unpkg.com/swiper@10.3/swiper-bundle.min.css"}}}]}</script>
+<script data-stellar-script="core" type="module" src="/js/runtime/index.js?v=2.0.0&amp;runtime=1"></script>
+
+
+<!-- inject -->
+
+
+<script data-stellar-script="core" defer="" src="/js/navigation-init.js?v=2.0.0"></script>
+</div>
+
+<script type="application/json" id="stellar-navigation-config">{"collection":"[\"post\",\"post\"]","url":"http://janiszzz.github.io/2026/12/14/market-state-switch/","signature":"ff080c96b791de9042896ecb8fa694481a95d0e7639d5b4ab250d4dbb3d09a59"}</script></body></html>

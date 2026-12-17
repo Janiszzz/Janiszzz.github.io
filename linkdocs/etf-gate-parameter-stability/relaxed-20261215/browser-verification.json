@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "etfs": 511,
+  "annual_zero_holding_cells": 353,
+  "held_days_view": true,
+  "mobile_no_overflow": true,
+  "all_figure_files_load": true,
+  "errors": []
+}

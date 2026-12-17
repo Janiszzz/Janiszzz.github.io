@@ -1,0 +1,30 @@
+# 新研究字段与分区
+
+全部账户start/end或训练/测试起止列给出实际区间。年化252交易日。原策略按base对应。
+原实验字段详见runtime/batches/etf_gates_20261215/data_dictionary.md。
+
+| 文件/字段 | 含义 |
+|---|---|
+| scan_full/CODE.parquet | 全样本进入初筛的各base、family_index、param_index的密扫结果 |
+| scan_train/CODE.parquet | 各执行year对应的前三完整自然年独立细扫 |
+| parameter / parameter_upper | 原生阈值 / 仅赔率使用的上阈值。分位点用1—99整数 |
+| family_index / base | 十条规则0—9顺序见protocol。base为独立、均线或动量 |
+| valid | 样本、持仓日、入场次数、仓位及与原策略差异天数达标 |
+| stable / boundary | 中心通过邻域条件 / 该中心位于排除的扫描边界 |
+| local_r2_sharpe / local_r2_return | 阈值变动对邻域绩效的线性解释程度 |
+| flat_sharpe / flat_return | 跨度足够小，按平坦区间通过 |
+| neighborhood_good / neighborhood_q25 / neighborhood_spread | 合格比例 / 邻域夏普增量P25 / 夏普P90−P10 |
+| component / component_size / component_score | 连续区域编号 / 通过的中心个数 / 邻域P25增量的中位数 |
+| annual/ | 固定全样本参数，计算各自然年收益和夏普 |
+| holding_grid/ | 全样本每一参数各期限任意入场的描述统计 |
+| selected_daily/ | 事后全样本选参的日仓位。与walk_daily分开 |
+| walk_daily/ | 历史滚动选择后真实执行的仓位p_0..2、base_0..2及开收盘 |
+| walk_results及final_pass | 693账户完整绩效。final_pass须quality_ok及全部绩效门槛 |
+| incremental_q_hac20 | 全693账户中有效双侧HAC20增量p值BH/FDR校正 |
+| rolling/ | entry/exit、horizon、strategy_return/base_return/hold_return及excess_base/excess_equal |
+| rolling_summary/ | 每期限完整窗口数、均值、中位数、P5/P95、最差及跑赢比例 |
+| quality_ok | 全历史质量事后检查，只约束最终展示。年度筛选仅用已发生行情缺失 |
+| status/coverage_only | 历史较短的基金、货币基金等仅保留覆盖情况 |
+
+价格用后复权开收盘。持仓t以开盘至次开盘为执行区间，末日截至收盘。账户绩效以每日收盘估值。
+持仓零收益保留。持仓均值仅取实际持仓日。HAC残差得分留在原交易日历。收益、仓位均用小数，换手为倍/年。

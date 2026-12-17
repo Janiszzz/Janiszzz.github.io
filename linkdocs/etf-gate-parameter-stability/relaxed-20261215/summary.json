@@ -1,0 +1,19 @@
+{
+  "data_end": "2026-12-07",
+  "deduplicated_etfs": 586,
+  "initial_tested_etfs": 511,
+  "coarse_accounts": 47523,
+  "coarse_eligible": 23613,
+  "coarse_eligible_etfs": 375,
+  "full_shortlisted_groups": 2387,
+  "full_scan_etfs": 363,
+  "full_stable_combinations": 873,
+  "full_stable_etfs": 355,
+  "walk_etfs": 250,
+  "walk_accounts": 750,
+  "walk_folds": 3198,
+  "fallback_folds": 1116,
+  "final_pass": 51,
+  "final_pass_etfs": 42,
+  "scanned_accounts": 4240521
+}

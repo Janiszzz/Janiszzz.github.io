@@ -1,0 +1,1 @@
+window.RESEARCH_ASSET_READY=new Response(new Blob([Uint8Array.from(atob("H4sIAAAAAAAAA6tWSs5PSVWyUjI1M7A0M9AL9lDSUcpLzAUJPZu48tmCnU92rH2xvvH5os1AxtNJPWYGriFuQDXFyYl5xUpW0bFAZmpOanJJagqEV56Ykx1fXJJYApXNyM9JycxLh3DSgByweC0AtLKIHnkAAAA="),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream("gzip"))).json().then(x=>(window.RESEARCH_ASSET=x));

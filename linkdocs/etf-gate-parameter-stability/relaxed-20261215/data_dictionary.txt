@@ -1,0 +1,17 @@
+字段与计算口径
+start/end、train_start/train_end、test_start/test_end分别给出实际评价、训练和测试区间。
+quality_ok：旧实验的历史标记；新实验将缺失行情、复权缺口、零成交比例全部保留为记录。
+ranking_eligible：原始持仓样本条件及至少504个评价日。
+final_pass：测试年份、日数、入场次数、夏普改善、回撤、等仓收益和持有期表现综合筛选。
+fallback_reason：selected采用规则，coarse_screen沿用原策略（初筛），stability沿用原策略（稳定性）。
+held_t_iid/held_t_hac20：实际持仓开盘至下一开盘收益的t值，末日截至收盘，保留零收益。
+incremental_t_hac20：门控与原策略每日收盘收益差的t值。
+incremental_q_hac20：全部750个滚动账户中有效双侧增量检验的BH校正结果。
+scan_full/scan_train：全样本与各年训练期逐档阈值、绩效与稳定区域。
+annual：参数固定时每年的年化收益、held_days持仓天数、exposure平均仓位。
+walk_daily：逐年选择后的p_0至p_2实际仓位、base_0至base_2原策略、nav_0至nav_2净值。
+rolling/rolling_summary：各起点与持有期限的累计收益、超额收益与分布统计。
+blog_revision/case_accounts.csv：正文例子的hold、original、equal_original、gate四类账户。
+blog_revision/attribution.csv：removed_days与added_days是被删去及新增的持仓日数，return是相应日期组的复利收益。
+blog_revision/cost.csv：rate是买入或卖出的单边综合费率，gate/original/edge为扣费后年化及差值。
+单位：收益和仓位用小数，年换手为倍，卡玛=几何年化收益/最大回撤。
